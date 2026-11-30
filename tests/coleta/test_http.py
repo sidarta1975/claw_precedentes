@@ -133,3 +133,21 @@ def test_403_sem_desafio_nao_e_bloqueio(tmp_path: Path) -> None:
     cliente, _ = _cliente(tmp_path, {"https://x.invalid/a": [httpx.Response(403)]}, [])
     with cliente:
         assert cliente.obter("https://x.invalid/a").status_code == 403
+
+
+def test_postar_respeita_robots_e_nao_reenvia_cookie(tmp_path: Path) -> None:
+    rotas = {
+        "https://x.invalid/robots.txt": [httpx.Response(200, text="User-agent: *\nDisallow: /p")],
+        "https://x.invalid/dados": [
+            httpx.Response(200, json=[1], headers={"Set-Cookie": "sessao=abc; Path=/"})
+        ],
+    }
+    cliente, pedidos = _cliente(tmp_path, rotas, [])
+    with cliente:
+        assert cliente.postar("https://x.invalid/dados", {"tipo": "com"}).json() == [1]
+        cliente.postar("https://x.invalid/dados", {"tipo": "sem"})
+        with pytest.raises(AcessoProibido):
+            cliente.postar("https://x.invalid/proibido", {"a": "b"})
+    posts = [p for p in pedidos if p.method == "POST"]
+    assert [p.content for p in posts] == [b"tipo=com", b"tipo=sem"]
+    assert all("cookie" not in p.headers for p in posts)

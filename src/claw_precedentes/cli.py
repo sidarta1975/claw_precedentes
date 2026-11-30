@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 from collections.abc import Sequence
+from typing import Any
 
 from claw_precedentes import __version__
 from claw_precedentes.banco.conexao import abrir, abrir_para_migracao
@@ -17,8 +18,13 @@ from claw_precedentes.coleta.http import (
     FalhaDeAcesso,
 )
 from claw_precedentes.config import Config, carregar_config
+from claw_precedentes.fontes import (
+    stf_repercussao_geral,
+    stf_sumulas,
+    stf_sumulas_vinculantes,
+    stj_sumulas_pdf,
+)
 from claw_precedentes.fontes import stj_precedentes_qualificados as stj
-from claw_precedentes.fontes import stj_sumulas_pdf
 from claw_precedentes.registro_log import configurar_log
 
 NOME_BANCO = "claw_precedentes.db"
@@ -51,13 +57,13 @@ def _iniciar_banco(_: argparse.Namespace) -> int:
     return 0
 
 
-def mensagem_de_acesso(erro: AcessoProibido | FalhaDeAcesso) -> str:
+def mensagem_de_acesso(erro: AcessoProibido | FalhaDeAcesso, tribunal: str = "STJ") -> str:
     """Mensagem curta, em português, para a fonte pulada por falha de acesso."""
     if isinstance(erro, AcessoBloqueado):
-        return f"STJ pulado: o site bloqueia acesso automático em {erro}"
+        return f"{tribunal} pulado: o site bloqueia acesso automático em {erro}"
     if isinstance(erro, AcessoProibido):
-        return f"STJ pulado: o robots.txt do site proíbe o endereço {erro}"
-    return f"STJ pulado: o site não respondeu como esperado ({erro})"
+        return f"{tribunal} pulado: o robots.txt do site proíbe o endereço {erro}"
+    return f"{tribunal} pulado: o site não respondeu como esperado ({erro})"
 
 
 def _coletar_stj(args: argparse.Namespace) -> int:
@@ -144,6 +150,62 @@ def _executar_coleta_stj_sumulas_pdf(args: argparse.Namespace) -> int:
     return 0
 
 
+FONTES_STF: dict[str, Any] = {
+    stf_sumulas_vinculantes.FONTE_ID: stf_sumulas_vinculantes,
+    stf_sumulas.FONTE_ID: stf_sumulas,
+    stf_repercussao_geral.FONTE_ID: stf_repercussao_geral,
+}
+CONTAGENS_STF = (
+    "enunciados_novos",
+    "versoes_novas",
+    "mudancas_situacao",
+    "saltos_novos",
+    "sem_texto",
+    "itens_com_erro",
+    "eventos_erro_novos",
+)
+
+
+def _coletar_stf(args: argparse.Namespace) -> int:
+    try:
+        return _executar_coleta_stf(args)
+    except (AcessoProibido, FalhaDeAcesso) as erro:
+        print(mensagem_de_acesso(erro, "STF"), file=sys.stderr)
+        return SAIDA_FONTE_PULADA
+
+
+def _executar_coleta_stf(args: argparse.Namespace) -> int:
+    fonte = FONTES_STF[args.fonte]
+    config = carregar_config()
+    configurar_log(config)
+    with ClienteHttp(config) as cliente:
+        if args.inspecionar:
+            relatorio = fonte.inspecionar(cliente)
+            print(json.dumps(relatorio, ensure_ascii=False, indent=2))
+            return 0
+        _preparar_banco(config)
+        conexao = abrir(config.pasta_dados / NOME_BANCO)
+        try:
+            resultado: dict[str, Any] = fonte.coletar(conexao, config.pasta_dados, cliente)
+        finally:
+            conexao.close()
+    pasta = config.pasta_dados / "relatorios"
+    pasta.mkdir(parents=True, exist_ok=True)
+    destino = pasta / f"coleta_{resultado['execucao_id']}.json"
+    destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    contagens = resultado["contagens"]
+    lidos = contagens.get("sumulas_lidas", contagens.get("temas_lidos", 0))
+    print(f"lidos: {lidos}")
+    if "itens_na_lista" in contagens:
+        print(f"itens_na_lista: {contagens['itens_na_lista']}")
+    print(f"maior_numero: {resultado['maior_numero']}")
+    for chave in CONTAGENS_STF:
+        print(f"{chave}: {contagens.get(chave, 0)}")
+    print(f"relatório: {destino}")
+    print(f"log: {config.pasta_dados / 'logs' / 'claw_precedentes.log'}")
+    return 0
+
+
 def montar_parser() -> argparse.ArgumentParser:
     """Monta o parser com os subcomandos disponíveis."""
     parser = argparse.ArgumentParser(prog="claw_precedentes")
@@ -171,6 +233,19 @@ def montar_parser() -> argparse.ArgumentParser:
         help="só lê o PDF e mostra estrutura, total e exemplos, sem gravar no banco",
     )
     p_sumulas.set_defaults(funcao=_coletar_stj_sumulas_pdf)
+    ajudas = {
+        stf_sumulas_vinculantes.FONTE_ID: "STF: súmulas vinculantes pela página oficial",
+        stf_sumulas.FONTE_ID: "STF: súmulas pela página oficial",
+        stf_repercussao_geral.FONTE_ID: "STF: teses de repercussão geral (JSON oficial)",
+    }
+    for fonte_id, ajuda in ajudas.items():
+        p_stf = fontes.add_parser(fonte_id, help=ajuda)
+        p_stf.add_argument(
+            "--inspecionar",
+            action="store_true",
+            help="só lê a fonte e mostra estrutura, totais e exemplos, sem gravar no banco",
+        )
+        p_stf.set_defaults(funcao=_coletar_stf)
     return parser
 
 

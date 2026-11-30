@@ -99,15 +99,20 @@ class ClienteHttp:
         except (TypeError, ValueError):
             return 0.0
 
-    def _tentar(self, url: str) -> httpx.Response:
+    def _tentar(self, url: str, dados: dict[str, str] | None = None) -> httpx.Response:
         dominio = urlsplit(url).netloc
         tentativas = max(1, self._config.tentativas)
         ultimo_erro = ""
         for n in range(tentativas):
             self._esperar_vez(dominio)
             espera = ESPERAS_S[min(n, len(ESPERAS_S) - 1)]
+            cliente = self._cliente(dominio)
+            cliente.cookies.clear()  # nenhum cookie é reenviado ao site
             try:
-                resposta = self._cliente(dominio).get(url)
+                if dados is None:
+                    resposta = cliente.get(url)
+                else:
+                    resposta = cliente.post(url, data=dados)
             except httpx.TransportError as erro:
                 ultimo_erro = f"{type(erro).__name__}: {erro}"
             else:
@@ -142,9 +147,16 @@ class ClienteHttp:
 
     def obter(self, url: str) -> httpx.Response:
         """GET educado. Levanta ``AcessoProibido`` ou ``FalhaDeAcesso``."""
+        return self._pedir(url, None)
+
+    def postar(self, url: str, dados: dict[str, str]) -> httpx.Response:
+        """POST de formulário, com as mesmas regras do GET (robots, intervalo, desafio)."""
+        return self._pedir(url, dados)
+
+    def _pedir(self, url: str, dados: dict[str, str] | None) -> httpx.Response:
         if not self._robots_do(url).can_fetch(self.agente, url):
             raise AcessoProibido(url)
-        resposta = self._tentar(url)
+        resposta = self._tentar(url, dados)
         if _e_desafio(resposta):
             raise AcessoBloqueado(f"{url} (HTTP {resposta.status_code}, desafio anti-robô)")
         return resposta

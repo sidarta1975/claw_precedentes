@@ -1,6 +1,6 @@
 {
-  "versao": "1.2",
-  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30; marcas do rótulo do PDF de enunciados de súmulas do STJ (VerbetesSTJ.pdf) em 2026-11-30",
+  "versao": "1.3",
+  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30; marcas do rótulo do PDF de enunciados de súmulas do STJ (VerbetesSTJ.pdf) em 2026-11-30; STF: marcas das listas oficiais de súmulas e súmulas vinculantes e listas de teses de repercussão geral em 2026-11-30",
   "observacao": "null = a situação não diz se há tese em vigor (controvérsia ligada a tema, sem processo, prejudicada, pedido de suspensão sem tese); fica sem precedent_status",
   "familias": {
     "STJ": {
@@ -34,6 +34,16 @@
     "SÚMULA CANCELADA": "cancelado",
     "SÚMULA ALTERADA": "alterado",
     "SÚMULA REVOGADA": "cancelado"
+    },
+    "STF": {
+      "Em vigor (lista oficial do STF)": "vigente",
+      "(cancelada)": "cancelado",
+      "(cance\u200blada)": "cancelado",
+      "(revogada)": "cancelado",
+      "(superada)": "superado",
+      "(alterada)": "alterado",
+      "Com repercussão geral (lista de teses)": "vigente",
+      "Sem repercussão geral (lista de teses)": "vigente"
     }
   }
 }

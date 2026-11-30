@@ -22,7 +22,7 @@ from typing import Any
 
 import httpx
 
-from claw_precedentes import execucao
+from claw_precedentes import execucao, registro
 from claw_precedentes.banco.conexao import agora_utc, mais_recente
 from claw_precedentes.coleta.captura import guardar
 from claw_precedentes.coleta.http import AcessoProibido, ClienteHttp, FalhaDeAcesso
@@ -194,34 +194,10 @@ def _campos(item: ItemSumula) -> dict[str, Any]:
 
 
 def registrar_saltos(conexao: sqlite3.Connection, numeros: set[int], data: str) -> list[int]:
-    """Grava em ``salto_numeracao`` os números ausentes entre 1 e o maior lido, sem repetir."""
-    if not numeros:
-        return []
-    novos: list[int] = []
-    for numero in range(1, max(numeros) + 1):
-        if numero in numeros:
-            continue
-        existente = conexao.execute(
-            "SELECT 1 FROM salto_numeracao WHERE court_name = ? AND especie = ?"
-            " AND orgao IS NULL AND numero = ? AND explicacao LIKE ? LIMIT 1",
-            (TRIBUNAL, ESPECIE, str(numero), EXPLICACAO_SALTO + " em %"),
-        ).fetchone()
-        if existente is not None:
-            continue
-        conexao.execute(
-            "INSERT INTO salto_numeracao (criado_em, ferramenta, court_name, especie, orgao,"
-            " numero, explicacao) VALUES (?, ?, ?, ?, NULL, ?, ?)",
-            (
-                agora_utc(),
-                "fontes.stj_sumulas_pdf",
-                TRIBUNAL,
-                ESPECIE,
-                str(numero),
-                f"{EXPLICACAO_SALTO} em {data}",
-            ),
-        )
-        novos.append(numero)
-    return novos
+    """Saltos das súmulas do STJ no PDF, pela função comum de ``registro``."""
+    return registro.registrar_saltos(
+        conexao, TRIBUNAL, ESPECIE, numeros, EXPLICACAO_SALTO, data, "fontes.stj_sumulas_pdf"
+    )
 
 
 def _registrar_fonte(conexao: sqlite3.Connection) -> None:

@@ -103,6 +103,48 @@ def registrar_rejeicao(
     return True
 
 
+def registrar_saltos(
+    conexao: sqlite3.Connection,
+    court_name: str,
+    especie: str,
+    numeros: set[int],
+    explicacao_base: str,
+    data: str,
+    ferramenta: str,
+) -> list[int]:
+    """Grava os números ausentes entre 1 e o maior lido, sem repetir a mesma explicação-base.
+
+    A explicação gravada é ``<explicacao_base> em <data>``.
+    """
+    if not numeros:
+        return []
+    novos: list[int] = []
+    for numero in range(1, max(numeros) + 1):
+        if numero in numeros:
+            continue
+        existente = conexao.execute(
+            "SELECT 1 FROM salto_numeracao WHERE court_name = ? AND especie = ?"
+            " AND orgao IS NULL AND numero = ? AND explicacao LIKE ? LIMIT 1",
+            (court_name, especie, str(numero), explicacao_base + " em %"),
+        ).fetchone()
+        if existente is not None:
+            continue
+        conexao.execute(
+            "INSERT INTO salto_numeracao (criado_em, ferramenta, court_name, especie, orgao,"
+            " numero, explicacao) VALUES (?, ?, ?, ?, NULL, ?, ?)",
+            (
+                agora_utc(),
+                ferramenta,
+                court_name,
+                especie,
+                str(numero),
+                f"{explicacao_base} em {data}",
+            ),
+        )
+        novos.append(numero)
+    return novos
+
+
 def _ultima_situacao(conexao: sqlite3.Connection, external_id: str) -> str | None:
     linha = conexao.execute(
         "SELECT dados_json FROM evento WHERE external_id = ?"
@@ -137,6 +179,66 @@ def _gravar_txt(pasta_dados: Path, enunciado: Enunciado, sha: str, texto: str) -
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_bytes(texto.encode("utf-8"))
     return relativo
+
+
+def registrar_sem_texto(
+    conexao: sqlite3.Connection,
+    enunciado: Enunciado,
+    captura_id: int,
+    execucao_id: str,
+    situacao: str | None = None,
+) -> ResultadoRegistro:
+    """Enunciado que a fonte mostra sem texto: ``COLETA`` com ``sem_texto``, sem versão."""
+    resultado = ResultadoRegistro()
+    ext = enunciado.external_id
+    if mais_recente(conexao, "enunciado", "external_id", ext) is None:
+        conexao.execute(
+            "INSERT INTO enunciado (criado_em, ferramenta, external_id, court_name, especie,"
+            " orgao, numero) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (
+                agora_utc(),
+                FERRAMENTA,
+                ext,
+                enunciado.court_name,
+                enunciado.especie,
+                enunciado.orgao,
+                enunciado.numero,
+            ),
+        )
+        gravar_evento(
+            conexao,
+            "COLETA",
+            {
+                "situacao": situacao,
+                "situacao_convertida": _converter(enunciado.court_name, situacao),
+                "sem_texto": True,
+            },
+            execucao_id,
+            ext,
+            enunciado.fonte_id,
+            captura_id,
+        )
+        resultado.novo_enunciado = True
+        resultado.eventos.append("COLETA")
+        return resultado
+    anterior = _ultima_situacao(conexao, ext)
+    if situacao != anterior:
+        gravar_evento(
+            conexao,
+            "MUDANCA_SITUACAO",
+            {
+                "situacao_anterior": anterior,
+                "situacao_nova": situacao,
+                "situacao_convertida": _converter(enunciado.court_name, situacao),
+            },
+            execucao_id,
+            ext,
+            enunciado.fonte_id,
+            captura_id,
+        )
+        resultado.mudanca_situacao = True
+        resultado.eventos.append("MUDANCA_SITUACAO")
+    return resultado
 
 
 def registrar_versao(
