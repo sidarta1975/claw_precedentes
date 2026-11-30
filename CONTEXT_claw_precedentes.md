@@ -1,0 +1,24 @@
+# CONTEXT — claw_precedentes
+
+Histórico resumido do desenvolvimento. Só recebe acréscimos: entrada antiga não se reescreve, se corrige com entrada nova.
+
+## Frentes
+
+| Frente | Assunto | Situação |
+|---|---|---|
+| Única | Coletor nacional de precedentes | ativa |
+
+## Frente única
+
+| Data | Brief ou evento | O que entregou ou o que aconteceu | Decisão relevante | Commit |
+|---|---|---|---|---|
+| 2026-11-28 | Evento: criação do projeto | Plano versão 4 (`docs/plano_claw_precedentes_v4_2026-11-28.md`), avaliado em duas rodadas por cinco IAs e adequado aos padrões de `referencias`, `porteiro_local`, `jurimetria_comum` e `pandora_96` | Banco próprio e independente, no padrão de dados e de classificação do `pandora_96`; escala de hierarquia e lista de vinculantes do dono | — |
+| 2026-11-28 | Evento: ajustes do plano 4.1 | Tamanho de contexto do modelo fixado e registrado; nota de incerteza sobre a força da decisão que nega a relevância do recurso especial | Entram nos briefs de classificação e no anexo B | — |
+| 2026-11-28 | Evento: briefs 001 a 006 escritos | Esqueleto, código copiado do `jurimetria_comum`, vocabulários, banco, identificador estável e primeira fatia (temas do STJ) | Formato do identificador: `TRIBUNAL:ESPECIE[:ORGAO]:NUMERO` | — |
+| 2026-11-29 | Brief 001 | Esqueleto: `pyproject.toml`, `verificar.sh`, `scripts/fechar_tarefa.sh`, configuração TOML, log, CLI `versao`, testes de guarda | Python 3.12 via `uv`; gate = ruff + mypy estrito + pytest | — |
+| 2026-11-29 | Brief 002 | Cópia de `texto` 0.2 e `llm` 0.1 do `jurimetria_comum` (commit 8821d62) em `comum/` | `extracao.py` não copiado: depende de módulos fora do escopo | — |
+| 2026-11-29 | Brief 003 | Vocabulários do `pandora_96` (commit 910b69b2) e tabelas de conversão de espécie e situação | TNU, TRU, TJM, `tese`, `enunciado` e `precedent_status` já existem no pandora: todos marcados disponíveis | — |
+| 2026-11-29 | Brief 004 | Banco SQLite com nove tabelas, migrações e conexão que recusa UPDATE, DELETE, DROP e ALTER | Proibido `INSERT OR REPLACE` no código de gravação (o SQLite não avisa esse apagamento) | — |
+| 2026-11-29 | Brief 005 | Identificador estável e `docs/contrato_identificador_v1.md` | Órgão em segmento próprio: `TST:OJ:SDI1:1` (o plano mostrava `TST:OJ_SDI1:1`); só existe uma grafia válida de cada identificador | — |
+| 2026-11-29 | Brief 006 | Cliente HTTP educado, captura dos bytes, padronização igual à do pandora, registro de versões e eventos, coleta dos temas do STJ, CLI `coletar` | Recurso padrão: o `Temas.csv` mais recente; `--inspecionar` compara os dois; identificador repetido no mesmo arquivo vira evento `DUPLICIDADE` | — |
+| 2026-11-30 | Evento: fechamento pelo Claude Code | `AGENTS` seções 2 e 8: o Claude Code roda `verificar.sh` e `fechar_tarefa.sh`; hook `.claude/hooks/bloquear_git_direto.sh` bloqueia commit, push, merge, reset e rebase fora do script; `fechar_tarefa.sh --inicial` para o primeiro commit | Commit só pelo script, agora rodado pelo Claude Code | — |
