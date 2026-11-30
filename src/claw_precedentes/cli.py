@@ -1,0 +1,124 @@
+"""Comando de linha de comando do claw_precedentes."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Sequence
+
+from claw_precedentes import __version__
+from claw_precedentes.banco.conexao import abrir, abrir_para_migracao
+from claw_precedentes.banco.migracoes import aplicar
+from claw_precedentes.coleta.http import AcessoProibido, ClienteHttp, FalhaDeAcesso
+from claw_precedentes.config import Config, carregar_config
+from claw_precedentes.fontes import stj_precedentes_qualificados as stj
+from claw_precedentes.registro_log import configurar_log
+
+NOME_BANCO = "claw_precedentes.db"
+SAIDA_FONTE_PULADA = 2
+
+
+def _versao(_: argparse.Namespace) -> int:
+    config = carregar_config()
+    print(f"claw_precedentes {__version__}")
+    print(f"pasta de dados: {config.pasta_dados}")
+    return 0
+
+
+def _preparar_banco(config: Config) -> list[str]:
+    conexao = abrir_para_migracao(config.pasta_dados / NOME_BANCO)
+    try:
+        return aplicar(conexao)
+    finally:
+        conexao.close()
+
+
+def _iniciar_banco(_: argparse.Namespace) -> int:
+    config = carregar_config()
+    caminho = config.pasta_dados / NOME_BANCO
+    aplicadas = _preparar_banco(config)
+    print(f"banco: {caminho}")
+    print(f"migrações aplicadas agora: {len(aplicadas)}")
+    for nome in aplicadas:
+        print(f"  {nome}")
+    return 0
+
+
+def mensagem_de_acesso(erro: AcessoProibido | FalhaDeAcesso) -> str:
+    """Mensagem curta, em português, para a fonte pulada por falha de acesso."""
+    if isinstance(erro, AcessoProibido):
+        return f"STJ pulado: o robots.txt do site proíbe o endereço {erro}"
+    return f"STJ pulado: o site não respondeu como esperado ({erro})"
+
+
+def _coletar_stj(args: argparse.Namespace) -> int:
+    try:
+        return _executar_coleta_stj(args)
+    except (AcessoProibido, FalhaDeAcesso) as erro:
+        print(mensagem_de_acesso(erro), file=sys.stderr)
+        return SAIDA_FONTE_PULADA
+
+
+def _executar_coleta_stj(args: argparse.Namespace) -> int:
+    config = carregar_config()
+    configurar_log(config)
+    with ClienteHttp(config) as cliente:
+        if args.inspecionar:
+            relatorio = stj.inspecionar(cliente)
+            print(json.dumps(relatorio, ensure_ascii=False, indent=2))
+            return 0
+        _preparar_banco(config)
+        conexao = abrir(config.pasta_dados / NOME_BANCO)
+        try:
+            resultado = stj.coletar(conexao, config.pasta_dados, cliente, args.recurso)
+        finally:
+            conexao.close()
+    pasta = config.pasta_dados / "relatorios"
+    pasta.mkdir(parents=True, exist_ok=True)
+    destino = pasta / f"coleta_{resultado['execucao_id']}.json"
+    destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    contagens = resultado["contagens"]
+    for chave in (
+        "linhas_lidas",
+        "enunciados_novos",
+        "versoes_novas",
+        "mudancas_situacao",
+        "linhas_com_erro",
+    ):
+        print(f"{chave}: {contagens.get(chave, 0)}")
+    print(f"relatório: {destino}")
+    print(f"log: {config.pasta_dados / 'logs' / 'claw_precedentes.log'}")
+    return 0
+
+
+def montar_parser() -> argparse.ArgumentParser:
+    """Monta o parser com os subcomandos disponíveis."""
+    parser = argparse.ArgumentParser(prog="claw_precedentes")
+    sub = parser.add_subparsers(dest="comando", required=True)
+    p_versao = sub.add_parser("versao", help="mostra a versão e a pasta de dados")
+    p_versao.set_defaults(funcao=_versao)
+    p_banco = sub.add_parser("iniciar-banco", help="cria o banco e aplica as migrações")
+    p_banco.set_defaults(funcao=_iniciar_banco)
+    p_coletar = sub.add_parser("coletar", help="coleta uma fonte")
+    fontes = p_coletar.add_subparsers(dest="fonte", required=True)
+    p_stj = fontes.add_parser(stj.FONTE_ID, help="STJ dados abertos: precedentes qualificados")
+    p_stj.add_argument("--recurso", help="id do recurso Temas.csv (padrão: o mais recente)")
+    p_stj.add_argument(
+        "--inspecionar",
+        action="store_true",
+        help="só compara os Temas.csv disponíveis, sem gravar no banco",
+    )
+    p_stj.set_defaults(funcao=_coletar_stj)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Executa o subcomando pedido e devolve o código de saída."""
+    args = montar_parser().parse_args(argv)
+    resultado: int = args.funcao(args)
+    return resultado
+
+
+if __name__ == "__main__":
+    sys.exit(main())

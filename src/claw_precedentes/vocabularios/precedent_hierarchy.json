@@ -1,0 +1,191 @@
+{
+  "versao": "1.0",
+  "origem": "pandora_96/packs/sample/schemas/metadados_all.csv, commit 910b69b2",
+  "valores": [
+    {
+      "codigo": "1_ADI_STF",
+      "nome": "1 ADI STF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "1_ADC_STF",
+      "nome": "1 ADC STF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "1_ADPF_STF",
+      "nome": "1 ADPF STF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "1_ADO_STF",
+      "nome": "1 ADO STF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "2_Sumula_Vinculante_STF",
+      "nome": "2 Sumula Vinculante STF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "3_Repercussao_Geral_STF",
+      "nome": "3 Repercussao Geral STF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "4_Recurso_Repetitivo_STJ",
+      "nome": "4 Recurso Repetitivo STJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "4_Recurso_Repetitivo_TST",
+      "nome": "4 Recurso Repetitivo TST",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "4_Recurso_Repetitivo_STM",
+      "nome": "4 Recurso Repetitivo STM",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "4_IRDR_STJ",
+      "nome": "4 IRDR STJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "4_IAC_STJ",
+      "nome": "4 IAC STJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "5_IRDR_TRF",
+      "nome": "5 IRDR TRF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "5_IRDR_TJ",
+      "nome": "5 IRDR TJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "5_IRDR_TRT",
+      "nome": "5 IRDR TRT",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "5_IRDR_TJME",
+      "nome": "5 IRDR TJME",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "5_IAC_TRF",
+      "nome": "5 IAC TRF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "5_IAC_TJ",
+      "nome": "5 IAC TJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "5_IAC_TRT",
+      "nome": "5 IAC TRT",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "5_IAC_TJME",
+      "nome": "5 IAC TJME",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "6_Sumula_Persuasiva_STF",
+      "nome": "6 Sumula Persuasiva STF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "6_Sumula_Persuasiva_STJ",
+      "nome": "6 Sumula Persuasiva STJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "6_OJ_TST",
+      "nome": "6 OJ TST",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "7_Acordao_STF",
+      "nome": "7 Acordao STF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "7_Acordao_STJ",
+      "nome": "7 Acordao STJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "7_Acordao_TST",
+      "nome": "7 Acordao TST",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "7_Acordao_TSE",
+      "nome": "7 Acordao TSE",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "7_Acordao_STM",
+      "nome": "7 Acordao STM",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "8_Acordao_TRF",
+      "nome": "8 Acordao TRF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "8_Acordao_TJ",
+      "nome": "8 Acordao TJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "8_Acordao_TRT",
+      "nome": "8 Acordao TRT",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "8_Acordao_TRE",
+      "nome": "8 Acordao TRE",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "8_Acordao_TJME",
+      "nome": "8 Acordao TJME",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "9_Sumula_TNU",
+      "nome": "9 Sumula TNU",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "9_Enunciado_FONAJE",
+      "nome": "9 Enunciado FONAJE",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "10_Sumula_TRU",
+      "nome": "10 Sumula TRU",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "10_Enunciado_Colegio_Recursal",
+      "nome": "10 Enunciado Colegio Recursal",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "11_Acordao_Juizado_Especial",
+      "nome": "11 Acordao Juizado Especial",
+      "disponivel_no_pandora": true
+    }
+  ]
+}

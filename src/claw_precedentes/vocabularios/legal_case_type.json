@@ -1,0 +1,66 @@
+{
+  "versao": "1.0",
+  "origem": "pandora_96/packs/sample/schemas/metadados_all.csv, commit 910b69b2",
+  "valores": [
+    {
+      "codigo": "acordao",
+      "nome": "acordao",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "decisao_monocratica",
+      "nome": "decisao monocratica",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "sentenca",
+      "nome": "sentenca",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "decisao_interlocutoria",
+      "nome": "decisao interlocutoria",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "sumula",
+      "nome": "sumula",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "recurso_repetitivo",
+      "nome": "recurso repetitivo",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "irdr",
+      "nome": "irdr",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "arguicao_inconstitucionalidade",
+      "nome": "arguicao inconstitucionalidade",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "orientacao_jurisprudencial",
+      "nome": "orientacao jurisprudencial",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "precedente_normativo",
+      "nome": "precedente normativo",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "tese",
+      "nome": "tese",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "enunciado",
+      "nome": "enunciado",
+      "disponivel_no_pandora": true
+    }
+  ]
+}

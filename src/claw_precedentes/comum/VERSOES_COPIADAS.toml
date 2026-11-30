@@ -1,0 +1,16 @@
+# Versões do jurimetria_comum copiadas para este projeto.
+# Atualização só por brief, quando a VERSAO de origem mudar.
+
+[texto]
+versao = "0.2"
+commit = "8821d62"
+data = "2026-11-28"
+modulos = ["normalizacao", "shingles", "minhash", "lsh"]
+
+[llm]
+versao = "0.1"
+commit = "8821d62"
+data = "2026-11-28"
+modulos = ["provedor", "json_reparo", "falso"]
+# extracao.py não foi copiado: depende de esquemas/validador e de texto/corte e texto/trecho.
+# Entra no brief de classificação, junto com essas dependências.

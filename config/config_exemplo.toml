@@ -1,0 +1,18 @@
+# Configuração de exemplo do claw_precedentes.
+# Copie para config/config.toml (fora do git) e preencha o contato real.
+
+# Pasta dos dados (banco, originais, textos, logs), relativa à raiz do projeto.
+pasta_dados = "dados"
+
+# Contato que identifica o robô nos sites dos tribunais.
+contato_robo = "contato@exemplo.invalid"
+
+# Intervalo, em segundos, entre acessos ao mesmo site.
+intervalo_min_s = 2
+intervalo_max_s = 5
+
+# Tentativas em caso de erro de rede ou 5xx.
+tentativas = 3
+
+# Nível do log: DEBUG, INFO, WARNING ou ERROR.
+nivel_log = "INFO"

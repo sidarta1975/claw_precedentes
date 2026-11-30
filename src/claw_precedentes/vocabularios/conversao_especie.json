@@ -1,0 +1,216 @@
+{
+  "versao": "1.0",
+  "origem": "claw_precedentes, plano v4 seção 7.2 e brief 003",
+  "familias": [
+    "STF",
+    "STJ",
+    "TST",
+    "TSE",
+    "STM",
+    "TRF",
+    "TJ",
+    "TRT",
+    "TRE",
+    "TJM",
+    "TNU",
+    "TRU"
+  ],
+  "entradas": [
+    {
+      "especie": "SUMULA_VINCULANTE",
+      "familia": "STF",
+      "legal_case_type": "sumula",
+      "precedent_hierarchy": "2_Sumula_Vinculante_STF",
+      "motivo": null
+    },
+    {
+      "especie": "TEMA_RG",
+      "familia": "STF",
+      "legal_case_type": "tese",
+      "precedent_hierarchy": "3_Repercussao_Geral_STF",
+      "motivo": null
+    },
+    {
+      "especie": "ADI",
+      "familia": "STF",
+      "legal_case_type": "acordao",
+      "precedent_hierarchy": "1_ADI_STF",
+      "motivo": null
+    },
+    {
+      "especie": "ADC",
+      "familia": "STF",
+      "legal_case_type": "acordao",
+      "precedent_hierarchy": "1_ADC_STF",
+      "motivo": null
+    },
+    {
+      "especie": "ADO",
+      "familia": "STF",
+      "legal_case_type": "acordao",
+      "precedent_hierarchy": "1_ADO_STF",
+      "motivo": null
+    },
+    {
+      "especie": "ADPF",
+      "familia": "STF",
+      "legal_case_type": "acordao",
+      "precedent_hierarchy": "1_ADPF_STF",
+      "motivo": null
+    },
+    {
+      "especie": "SUMULA",
+      "familia": "STF",
+      "legal_case_type": "sumula",
+      "precedent_hierarchy": "6_Sumula_Persuasiva_STF",
+      "motivo": null
+    },
+    {
+      "especie": "TEMA_REPETITIVO",
+      "familia": "STJ",
+      "legal_case_type": "recurso_repetitivo",
+      "precedent_hierarchy": "4_Recurso_Repetitivo_STJ",
+      "motivo": null
+    },
+    {
+      "especie": "IAC",
+      "familia": "STJ",
+      "legal_case_type": "tese",
+      "precedent_hierarchy": "4_IAC_STJ",
+      "motivo": null
+    },
+    {
+      "especie": "SUMULA",
+      "familia": "STJ",
+      "legal_case_type": "sumula",
+      "precedent_hierarchy": "6_Sumula_Persuasiva_STJ",
+      "motivo": null
+    },
+    {
+      "especie": "SIRDR",
+      "familia": "STJ",
+      "legal_case_type": null,
+      "precedent_hierarchy": null,
+      "motivo": "espécie sem nível na escala do dono"
+    },
+    {
+      "especie": "CONTROVERSIA",
+      "familia": "STJ",
+      "legal_case_type": null,
+      "precedent_hierarchy": null,
+      "motivo": "espécie sem nível na escala do dono"
+    },
+    {
+      "especie": "PUIL",
+      "familia": "STJ",
+      "legal_case_type": null,
+      "precedent_hierarchy": null,
+      "motivo": "espécie sem nível na escala do dono"
+    },
+    {
+      "especie": "RESP_RELEVANCIA",
+      "familia": "STJ",
+      "legal_case_type": "acordao",
+      "precedent_hierarchy": null,
+      "motivo": "nível pendente de decisão do dono (anexo B do plano)"
+    },
+    {
+      "especie": "TEMA_REPETITIVO",
+      "familia": "TST",
+      "legal_case_type": "recurso_repetitivo",
+      "precedent_hierarchy": "4_Recurso_Repetitivo_TST",
+      "motivo": null
+    },
+    {
+      "especie": "OJ",
+      "familia": "TST",
+      "legal_case_type": "orientacao_jurisprudencial",
+      "precedent_hierarchy": "6_OJ_TST",
+      "motivo": null
+    },
+    {
+      "especie": "SUMULA",
+      "familia": "TST",
+      "legal_case_type": "sumula",
+      "precedent_hierarchy": null,
+      "motivo": "nível pendente de decisão do dono (anexo B do plano)"
+    },
+    {
+      "especie": "IRDR",
+      "familia": "TJ",
+      "legal_case_type": "irdr",
+      "precedent_hierarchy": "5_IRDR_TJ",
+      "motivo": null
+    },
+    {
+      "especie": "IAC",
+      "familia": "TJ",
+      "legal_case_type": "tese",
+      "precedent_hierarchy": "5_IAC_TJ",
+      "motivo": null
+    },
+    {
+      "especie": "IRDR",
+      "familia": "TRF",
+      "legal_case_type": "irdr",
+      "precedent_hierarchy": "5_IRDR_TRF",
+      "motivo": null
+    },
+    {
+      "especie": "IAC",
+      "familia": "TRF",
+      "legal_case_type": "tese",
+      "precedent_hierarchy": "5_IAC_TRF",
+      "motivo": null
+    },
+    {
+      "especie": "IRDR",
+      "familia": "TRT",
+      "legal_case_type": "irdr",
+      "precedent_hierarchy": "5_IRDR_TRT",
+      "motivo": null
+    },
+    {
+      "especie": "IAC",
+      "familia": "TRT",
+      "legal_case_type": "tese",
+      "precedent_hierarchy": "5_IAC_TRT",
+      "motivo": null
+    },
+    {
+      "especie": "IRDR",
+      "familia": "TJM",
+      "legal_case_type": "irdr",
+      "precedent_hierarchy": "5_IRDR_TJME",
+      "motivo": null
+    },
+    {
+      "especie": "IAC",
+      "familia": "TJM",
+      "legal_case_type": "tese",
+      "precedent_hierarchy": "5_IAC_TJME",
+      "motivo": null
+    },
+    {
+      "especie": "SUMULA",
+      "familia": "TNU",
+      "legal_case_type": "sumula",
+      "precedent_hierarchy": "9_Sumula_TNU",
+      "motivo": null
+    },
+    {
+      "especie": "SUMULA",
+      "familia": "TRU",
+      "legal_case_type": "sumula",
+      "precedent_hierarchy": "10_Sumula_TRU",
+      "motivo": null
+    },
+    {
+      "especie": "SUMULA",
+      "familia": "TRF",
+      "legal_case_type": "sumula",
+      "precedent_hierarchy": null,
+      "motivo": "nível pendente de decisão do dono (anexo B do plano)"
+    }
+  ]
+}

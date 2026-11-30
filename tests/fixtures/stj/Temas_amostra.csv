@@ -1,0 +1,8 @@
+sequencialPrecedente;tipoPrecedente;numeroPrecedente;dataPrimeiraAfetacao;dataJulgamento;situacao;informacoesComplementares;questaoSubmetidaAJulgamento;teseFirmada;anotacoesNUGEPNAC;delimitacaoJulgado;entendimentoAnterior;referenciaLegislativa;referenciaSumular;sumulaOriginada;audienciaPublica;dataAudienciaPublica;orgaoJulgador;Assuntos;numeroRepercussaoGeralSTF;descricaoRepercussaoGeral
+1;Tema;1.001;2020-01-10;2021-03-15;Trânsito em julgado;;Questão sintética A.;"Tese sintética A, com vírgula.
+Segundo parágrafo da tese A.";;;;;;;;;PRIMEIRA SEÇÃO;Direito sintético;;
+2;Tema;1002;2020-02-10;;Afetado;;Questão sintética B, ainda sem tese.;;;;;;;;;;PRIMEIRA SEÇÃO;Direito sintético;;
+3;Tema;01003;2019-05-01;2020-06-01;Acórdão publicado;;Questão sintética C.;Tese sintética C — com travessão e ação.;;;;;;;;;PRIMEIRA SEÇÃO;Direito sintético;;
+4;IAC;7;2021-01-01;2022-01-01;Trânsito em julgado;;Questão IAC sintética.;Tese IAC sintética.;;;;;;;;;PRIMEIRA SEÇÃO;Direito sintético;;
+5;SIRDR;3;2022-01-01;;Suspensão nacional;;Questão SIRDR sintética.;;;;;;;;;;PRIMEIRA SEÇÃO;Direito sintético;;
+6;Controvérsia;45;2023-01-01;;Em análise;;Questão controvérsia sintética.;;;;;;;;;;PRIMEIRA SEÇÃO;Direito sintético;;

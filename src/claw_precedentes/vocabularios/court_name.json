@@ -1,0 +1,501 @@
+{
+  "versao": "1.0",
+  "origem": "pandora_96/packs/sample/schemas/metadados_all.csv, commit 910b69b2",
+  "valores": [
+    {
+      "codigo": "STF",
+      "nome": "STF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "STJ",
+      "nome": "STJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TSE",
+      "nome": "TSE",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TST",
+      "nome": "TST",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "STM",
+      "nome": "STM",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRF1",
+      "nome": "TRF1",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRF2",
+      "nome": "TRF2",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRF3",
+      "nome": "TRF3",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRF4",
+      "nome": "TRF4",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRF5",
+      "nome": "TRF5",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRF6",
+      "nome": "TRF6",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJAC",
+      "nome": "TJAC",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJAL",
+      "nome": "TJAL",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJAM",
+      "nome": "TJAM",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJAP",
+      "nome": "TJAP",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJBA",
+      "nome": "TJBA",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJCE",
+      "nome": "TJCE",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJDFT",
+      "nome": "TJDFT",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJES",
+      "nome": "TJES",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJGO",
+      "nome": "TJGO",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJMA",
+      "nome": "TJMA",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJMG",
+      "nome": "TJMG",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJMS",
+      "nome": "TJMS",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJMT",
+      "nome": "TJMT",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJPA",
+      "nome": "TJPA",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJPB",
+      "nome": "TJPB",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJPE",
+      "nome": "TJPE",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJPI",
+      "nome": "TJPI",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJPR",
+      "nome": "TJPR",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJRJ",
+      "nome": "TJRJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJRN",
+      "nome": "TJRN",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJRO",
+      "nome": "TJRO",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJRR",
+      "nome": "TJRR",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJRS",
+      "nome": "TJRS",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJSC",
+      "nome": "TJSC",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJSE",
+      "nome": "TJSE",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJSP",
+      "nome": "TJSP",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJTO",
+      "nome": "TJTO",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT01",
+      "nome": "TRT01",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT02",
+      "nome": "TRT02",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT03",
+      "nome": "TRT03",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT04",
+      "nome": "TRT04",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT05",
+      "nome": "TRT05",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT06",
+      "nome": "TRT06",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT07",
+      "nome": "TRT07",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT08",
+      "nome": "TRT08",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT09",
+      "nome": "TRT09",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT10",
+      "nome": "TRT10",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT11",
+      "nome": "TRT11",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT12",
+      "nome": "TRT12",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT13",
+      "nome": "TRT13",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT14",
+      "nome": "TRT14",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT15",
+      "nome": "TRT15",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT16",
+      "nome": "TRT16",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT17",
+      "nome": "TRT17",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT18",
+      "nome": "TRT18",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT19",
+      "nome": "TRT19",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT20",
+      "nome": "TRT20",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT21",
+      "nome": "TRT21",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT22",
+      "nome": "TRT22",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT23",
+      "nome": "TRT23",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRT24",
+      "nome": "TRT24",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-AC",
+      "nome": "TRE-AC",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-AL",
+      "nome": "TRE-AL",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-AM",
+      "nome": "TRE-AM",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-AP",
+      "nome": "TRE-AP",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-BA",
+      "nome": "TRE-BA",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-CE",
+      "nome": "TRE-CE",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-DF",
+      "nome": "TRE-DF",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-ES",
+      "nome": "TRE-ES",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-GO",
+      "nome": "TRE-GO",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-MA",
+      "nome": "TRE-MA",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-MG",
+      "nome": "TRE-MG",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-MS",
+      "nome": "TRE-MS",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-MT",
+      "nome": "TRE-MT",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-PA",
+      "nome": "TRE-PA",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-PB",
+      "nome": "TRE-PB",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-PE",
+      "nome": "TRE-PE",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-PI",
+      "nome": "TRE-PI",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-PR",
+      "nome": "TRE-PR",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-RJ",
+      "nome": "TRE-RJ",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-RN",
+      "nome": "TRE-RN",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-RO",
+      "nome": "TRE-RO",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-RR",
+      "nome": "TRE-RR",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-RS",
+      "nome": "TRE-RS",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-SC",
+      "nome": "TRE-SC",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-SE",
+      "nome": "TRE-SE",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-SP",
+      "nome": "TRE-SP",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRE-TO",
+      "nome": "TRE-TO",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TNU",
+      "nome": "TNU",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRU1",
+      "nome": "TRU1",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRU2",
+      "nome": "TRU2",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRU3",
+      "nome": "TRU3",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRU4",
+      "nome": "TRU4",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRU5",
+      "nome": "TRU5",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TRU6",
+      "nome": "TRU6",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJMMG",
+      "nome": "TJMMG",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJMRS",
+      "nome": "TJMRS",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "TJMSP",
+      "nome": "TJMSP",
+      "disponivel_no_pandora": true
+    }
+  ]
+}

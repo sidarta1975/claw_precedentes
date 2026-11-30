@@ -1,0 +1,11 @@
+# Origem dos vocabulários copiados do pandora_96.
+
+[pandora_96]
+caminho = "~/github/pandora_96"
+commit = "910b69b2"
+data_copia = "2026-11-28"
+arquivos = ["packs/sample/schemas/metadados_all.csv", "packs/sample/config/hierarquias_vinculantes.yaml"]
+
+# Todos os valores usados já constam do pandora_96 neste commit
+# (TNU, TRU1-6, TJMMG/RS/SP, tese, enunciado, precedent_status).
+# Valor futuro ainda inexistente no pandora entra com disponivel_no_pandora = false.

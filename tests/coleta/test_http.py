@@ -1,0 +1,116 @@
+from pathlib import Path
+
+import httpx
+import pytest
+
+from claw_precedentes.coleta.http import AcessoProibido, ClienteHttp, FalhaDeAcesso
+from claw_precedentes.config import Config
+
+
+def _config(tmp_path: Path, tentativas: int = 3) -> Config:
+    return Config(tmp_path, "robo@exemplo.invalid", 2.0, 5.0, tentativas, "INFO")
+
+
+def _cliente(
+    tmp_path: Path,
+    rotas: dict[str, list[httpx.Response]],
+    esperas: list[float],
+    tentativas: int = 3,
+) -> tuple[ClienteHttp, list[httpx.Request]]:
+    pedidos: list[httpx.Request] = []
+
+    def responder(pedido: httpx.Request) -> httpx.Response:
+        pedidos.append(pedido)
+        fila = rotas.get(str(pedido.url))
+        if not fila:
+            return httpx.Response(404)
+        return fila.pop(0) if len(fila) > 1 else fila[0]
+
+    cliente = ClienteHttp(
+        _config(tmp_path, tentativas),
+        transporte=httpx.MockTransport(responder),
+        dormir=esperas.append,
+        relogio=lambda: 0.0,
+    )
+    return cliente, pedidos
+
+
+def test_identificacao_e_intervalo(tmp_path: Path) -> None:
+    esperas: list[float] = []
+    cliente, pedidos = _cliente(tmp_path, {"https://x.invalid/a": [httpx.Response(200)]}, esperas)
+    with cliente:
+        assert cliente.obter("https://x.invalid/a").status_code == 200
+        cliente.obter("https://x.invalid/a")
+    assert pedidos[0].url.path == "/robots.txt"
+    assert pedidos[1].headers["User-Agent"] == "claw_precedentes/0.1.0 (+robo@exemplo.invalid)"
+    assert all(2.0 <= e <= 5.0 for e in esperas)
+    assert len(esperas) == 2
+
+
+def test_robots_proibe(tmp_path: Path) -> None:
+    rotas = {
+        "https://x.invalid/robots.txt": [httpx.Response(200, text="User-agent: *\nDisallow: /")]
+    }
+    cliente, pedidos = _cliente(tmp_path, rotas, [])
+    with cliente, pytest.raises(AcessoProibido):
+        cliente.obter("https://x.invalid/a")
+    assert len(pedidos) == 1
+
+
+def test_robots_lido_uma_vez(tmp_path: Path) -> None:
+    cliente, pedidos = _cliente(tmp_path, {"https://x.invalid/a": [httpx.Response(200)]}, [])
+    with cliente:
+        for _ in range(3):
+            cliente.obter("https://x.invalid/a")
+    assert sum(p.url.path == "/robots.txt" for p in pedidos) == 1
+
+
+def test_novas_tentativas_e_retry_after(tmp_path: Path) -> None:
+    esperas: list[float] = []
+    rotas = {
+        "https://x.invalid/a": [
+            httpx.Response(503),
+            httpx.Response(503, headers={"Retry-After": "10"}),
+            httpx.Response(200),
+        ]
+    }
+    cliente, _ = _cliente(tmp_path, rotas, esperas)
+    with cliente:
+        assert cliente.obter("https://x.invalid/a").status_code == 200
+    assert 1.0 in esperas
+    assert 10.0 in esperas
+
+
+def test_desiste(tmp_path: Path) -> None:
+    rotas = {"https://x.invalid/a": [httpx.Response(500)]}
+    cliente, _ = _cliente(tmp_path, rotas, [], tentativas=2)
+    with cliente, pytest.raises(FalhaDeAcesso):
+        cliente.obter("https://x.invalid/a")
+
+
+def test_crawl_delay_maior_que_config(tmp_path: Path) -> None:
+    esperas: list[float] = []
+    rotas = {
+        "https://x.invalid/robots.txt": [
+            httpx.Response(200, text="User-agent: *\nDisallow: /api/\nCrawl-Delay: 10")
+        ],
+        "https://x.invalid/a": [httpx.Response(200)],
+    }
+    cliente, _ = _cliente(tmp_path, rotas, esperas)
+    with cliente:
+        cliente.obter("https://x.invalid/a")
+        cliente.obter("https://x.invalid/a")
+    assert esperas == [10.0, 10.0]
+
+
+def test_config_maior_que_crawl_delay(tmp_path: Path) -> None:
+    esperas: list[float] = []
+    rotas = {
+        "https://x.invalid/robots.txt": [httpx.Response(200, text="User-agent: *\nCrawl-delay: 1")],
+        "https://x.invalid/a": [httpx.Response(200)],
+    }
+    cliente, _ = _cliente(tmp_path, rotas, esperas)
+    with cliente:
+        cliente.obter("https://x.invalid/a")
+    assert len(esperas) == 1
+    assert 2.0 <= esperas[0] <= 5.0

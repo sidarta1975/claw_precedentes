@@ -1,0 +1,9 @@
+dados/
+config/config.toml
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

@@ -1,0 +1,236 @@
+{
+  "versao": "1.0",
+  "origem": "pandora_96/packs/sample/schemas/metadados_all.csv, commit 910b69b2",
+  "valores": [
+    {
+      "codigo": "urbanistico",
+      "nome": "urbanistico",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "tributario",
+      "nome": "tributario",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "transito",
+      "nome": "transito",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "trabalho",
+      "nome": "trabalho",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "tecnologia_informacao",
+      "nome": "tecnologia informacao",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "sindical",
+      "nome": "sindical",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "securitario",
+      "nome": "securitario",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "responsabilidade_civil",
+      "nome": "responsabilidade civil",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "registral_notarial",
+      "nome": "registral notarial",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "reais",
+      "nome": "reais",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "propriedade_intelectual",
+      "nome": "propriedade intelectual",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "processo_trabalhista",
+      "nome": "processo trabalhista",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "processo_penal",
+      "nome": "processo penal",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "processo_civil",
+      "nome": "processo civil",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "previdenciario",
+      "nome": "previdenciario",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "pessoa_deficiencia",
+      "nome": "pessoa deficiencia",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "penal",
+      "nome": "penal",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "obrigacoes",
+      "nome": "obrigacoes",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "mulher",
+      "nome": "mulher",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "militar",
+      "nome": "militar",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "maritimo",
+      "nome": "maritimo",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "internacional_publico",
+      "nome": "internacional publico",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "internacional_privado",
+      "nome": "internacional privado",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "infraestrutura",
+      "nome": "infraestrutura",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "imobiliario",
+      "nome": "imobiliario",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "idoso",
+      "nome": "idoso",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "financeiro",
+      "nome": "financeiro",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "familia",
+      "nome": "familia",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "espacial",
+      "nome": "espacial",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "empresarial",
+      "nome": "empresarial",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "eleitoral",
+      "nome": "eleitoral",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "economico",
+      "nome": "economico",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "direitos_humanos",
+      "nome": "direitos humanos",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "digital",
+      "nome": "digital",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "desportivo",
+      "nome": "desportivo",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "crianca_adolescente",
+      "nome": "crianca adolescente",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "contratos",
+      "nome": "contratos",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "consumidor",
+      "nome": "consumidor",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "constitucional",
+      "nome": "constitucional",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "civil_parte_geral",
+      "nome": "civil parte geral",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "canonico",
+      "nome": "canonico",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "bancario",
+      "nome": "bancario",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "ambiental",
+      "nome": "ambiental",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "agrario",
+      "nome": "agrario",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "aeronautico",
+      "nome": "aeronautico",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "administrativo",
+      "nome": "administrativo",
+      "disponivel_no_pandora": true
+    }
+  ]
+}

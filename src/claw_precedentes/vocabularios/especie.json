@@ -1,0 +1,96 @@
+{
+  "versao": "1.0",
+  "origem": "claw_precedentes",
+  "valores": [
+    {
+      "codigo": "SUMULA",
+      "nome": "Súmula",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "SUMULA_VINCULANTE",
+      "nome": "Súmula vinculante",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "TEMA_RG",
+      "nome": "Tema de repercussão geral",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "TEMA_REPETITIVO",
+      "nome": "Tema repetitivo",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "RESP_RELEVANCIA",
+      "nome": "Recurso especial sob relevância",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "IRDR",
+      "nome": "Incidente de resolução de demandas repetitivas",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "IAC",
+      "nome": "Incidente de assunção de competência",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "SIRDR",
+      "nome": "Suspensão em IRDR",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "CONTROVERSIA",
+      "nome": "Controvérsia",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "PUIL",
+      "nome": "Pedido de uniformização de interpretação de lei",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "ADI",
+      "nome": "Ação direta de inconstitucionalidade",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "ADC",
+      "nome": "Ação declaratória de constitucionalidade",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "ADO",
+      "nome": "Ação direta de inconstitucionalidade por omissão",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "ADPF",
+      "nome": "Arguição de descumprimento de preceito fundamental",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "OJ",
+      "nome": "Orientação jurisprudencial",
+      "numera_por_orgao": true
+    },
+    {
+      "codigo": "PRECEDENTE_NORMATIVO",
+      "nome": "Precedente normativo",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "ENUNCIADO",
+      "nome": "Enunciado",
+      "numera_por_orgao": false
+    },
+    {
+      "codigo": "TESE",
+      "nome": "Tese",
+      "numera_por_orgao": false
+    }
+  ]
+}

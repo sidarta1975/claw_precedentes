@@ -1,0 +1,41 @@
+{
+  "versao": "1.0",
+  "origem": "pandora_96/packs/sample/schemas/metadados_all.csv, commit 910b69b2",
+  "valores": [
+    {
+      "codigo": "vigente",
+      "nome": "vigente",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "afetado",
+      "nome": "afetado",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "suspenso",
+      "nome": "suspenso",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "alterado",
+      "nome": "alterado",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "revisado",
+      "nome": "revisado",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "cancelado",
+      "nome": "cancelado",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "superado",
+      "nome": "superado",
+      "disponivel_no_pandora": true
+    }
+  ]
+}

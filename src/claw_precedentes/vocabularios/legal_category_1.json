@@ -1,0 +1,16 @@
+{
+  "versao": "1.0",
+  "origem": "pandora_96/packs/sample/schemas/metadados_all.csv, commit 910b69b2",
+  "valores": [
+    {
+      "codigo": "publico",
+      "nome": "publico",
+      "disponivel_no_pandora": true
+    },
+    {
+      "codigo": "privado",
+      "nome": "privado",
+      "disponivel_no_pandora": true
+    }
+  ]
+}
