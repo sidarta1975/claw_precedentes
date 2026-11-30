@@ -8,7 +8,7 @@ import sys
 from collections.abc import Sequence
 from typing import Any
 
-from claw_precedentes import __version__
+from claw_precedentes import __version__, execucao, registro
 from claw_precedentes.banco.conexao import abrir, abrir_para_migracao
 from claw_precedentes.banco.migracoes import aplicar
 from claw_precedentes.coleta.http import (
@@ -223,6 +223,26 @@ def _executar_coleta_stf(args: argparse.Namespace) -> int:
     return 0
 
 
+def _reconverter_situacao(args: argparse.Namespace) -> int:
+    config = carregar_config()
+    configurar_log(config)
+    _preparar_banco(config)
+    conexao = abrir(config.pasta_dados / NOME_BANCO)
+    try:
+        modulo, fonte = "reconversao", f"situacao-{args.tribunal}"
+        exec_id = execucao.iniciar(conexao, modulo, fonte)
+        alterados = registro.reconverter_situacoes(conexao, args.tribunal, exec_id)
+        conexao.commit()
+        execucao.concluir(conexao, exec_id, modulo, fonte, {"mudancas_situacao": len(alterados)})
+    finally:
+        conexao.close()
+    print(f"execução: {exec_id}")
+    print(f"mudancas_situacao: {len(alterados)}")
+    for external_id in alterados:
+        print(f"  {external_id}")
+    return 0
+
+
 def montar_parser() -> argparse.ArgumentParser:
     """Monta o parser com os subcomandos disponíveis."""
     parser = argparse.ArgumentParser(prog="claw_precedentes")
@@ -231,6 +251,12 @@ def montar_parser() -> argparse.ArgumentParser:
     p_versao.set_defaults(funcao=_versao)
     p_banco = sub.add_parser("iniciar-banco", help="cria o banco e aplica as migrações")
     p_banco.set_defaults(funcao=_iniciar_banco)
+    p_reconv = sub.add_parser(
+        "reconverter-situacao",
+        help="grava MUDANCA_SITUACAO onde a tabela de conversão atual mudou a situação convertida",
+    )
+    p_reconv.add_argument("tribunal", help="court_name, por exemplo TST")
+    p_reconv.set_defaults(funcao=_reconverter_situacao)
     p_coletar = sub.add_parser("coletar", help="coleta uma fonte")
     fontes = p_coletar.add_subparsers(dest="fonte", required=True)
     p_stj = fontes.add_parser(stj.FONTE_ID, help="STJ dados abertos: precedentes qualificados")

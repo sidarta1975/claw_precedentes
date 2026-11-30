@@ -89,7 +89,7 @@ class ClienteHttp:
         ultimo = self._ultimo_acesso.get(dominio)
         if ultimo is not None:
             intervalo = max(
-                self._aleatorio.uniform(self._config.intervalo_min_s, self._config.intervalo_max_s),
+                self._aleatorio.uniform(*self._config.intervalo_de(dominio.lower())),
                 self._crawl_delay(dominio),
             )
             falta = intervalo - (self._relogio() - ultimo)

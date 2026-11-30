@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -24,6 +24,11 @@ class Config:
     intervalo_max_s: float
     tentativas: int
     nivel_log: str
+    intervalo_por_dominio: dict[str, tuple[float, float]] = field(default_factory=dict)
+
+    def intervalo_de(self, dominio: str) -> tuple[float, float]:
+        """(mínimo, máximo) em segundos para o domínio; o geral quando não há um próprio."""
+        return self.intervalo_por_dominio.get(dominio, (self.intervalo_min_s, self.intervalo_max_s))
 
 
 def _numero(dados: dict[str, object], chave: str, padrao: float) -> float:
@@ -31,6 +36,24 @@ def _numero(dados: dict[str, object], chave: str, padrao: float) -> float:
     if isinstance(valor, bool) or not isinstance(valor, int | float) or valor < 0:
         raise ConfigInvalida(f"{chave} deve ser um número maior ou igual a zero")
     return float(valor)
+
+
+def _intervalos_por_dominio(dados: dict[str, object]) -> dict[str, tuple[float, float]]:
+    tabela = dados.get("intervalo_por_dominio", {})
+    if not isinstance(tabela, dict):
+        raise ConfigInvalida("intervalo_por_dominio deve ser uma tabela de domínios")
+    resultado: dict[str, tuple[float, float]] = {}
+    for dominio, valores in tabela.items():
+        if not isinstance(valores, dict) or set(valores) != {"intervalo_min_s", "intervalo_max_s"}:
+            raise ConfigInvalida(
+                f"intervalo_por_dominio.{dominio} precisa de intervalo_min_s e intervalo_max_s"
+            )
+        minimo = _numero(valores, "intervalo_min_s", 0)
+        maximo = _numero(valores, "intervalo_max_s", 0)
+        if minimo > maximo:
+            raise ConfigInvalida(f"intervalo_por_dominio.{dominio}: mínimo maior que máximo")
+        resultado[str(dominio).lower()] = (minimo, maximo)
+    return resultado
 
 
 def validar(dados: dict[str, object], raiz: Path = RAIZ) -> Config:
@@ -61,6 +84,7 @@ def validar(dados: dict[str, object], raiz: Path = RAIZ) -> Config:
         intervalo_max_s=maximo,
         tentativas=tentativas,
         nivel_log=nivel.upper(),
+        intervalo_por_dominio=_intervalos_por_dominio(dados),
     )
 
 

@@ -16,7 +16,7 @@ from typing import Any
 
 from claw_precedentes.banco.conexao import agora_utc, mais_recente
 from claw_precedentes.padronizacao import impressao, padronizar
-from claw_precedentes.vocabulario import converter_situacao, familia_do_tribunal
+from claw_precedentes.vocabulario import converter_situacao, familia_do_tribunal, ler_json
 
 FERRAMENTA = "registro"
 
@@ -169,6 +169,54 @@ def _converter(court_name: str, situacao: str | None) -> str | None:
         return converter_situacao(familia_do_tribunal(court_name), situacao)
     except ValueError:
         return None
+
+
+def reconverter_situacoes(
+    conexao: sqlite3.Connection, court_name: str, execucao_id: str
+) -> list[str]:
+    """Grava ``MUDANCA_SITUACAO`` onde a tabela de conversão atual muda a situação convertida.
+
+    O literal é o mesmo do último evento de situação; muda só ``situacao_convertida``.
+    Nada é apagado nem alterado. Devolve os identificadores com evento novo.
+    """
+    versao = str(ler_json("conversao_situacao")["versao"])
+    alterados: list[str] = []
+    for (external_id,) in conexao.execute(
+        "SELECT external_id FROM enunciado WHERE court_name = ? ORDER BY id", (court_name,)
+    ).fetchall():
+        linha = conexao.execute(
+            "SELECT dados_json, fonte_id, captura_id FROM evento WHERE external_id = ?"
+            " AND tipo_evento IN ('COLETA', 'MUDANCA_SITUACAO')"
+            " ORDER BY criado_em DESC, id DESC LIMIT 1",
+            (external_id,),
+        ).fetchone()
+        if linha is None:
+            continue
+        dados = json.loads(linha[0])
+        literal = dados.get("situacao", dados.get("situacao_nova"))
+        if literal is None:
+            continue
+        anterior = dados.get("situacao_convertida")
+        atual = _converter(court_name, str(literal))
+        if atual == anterior:
+            continue
+        gravar_evento(
+            conexao,
+            "MUDANCA_SITUACAO",
+            {
+                "situacao_anterior": literal,
+                "situacao_nova": literal,
+                "situacao_convertida_anterior": anterior,
+                "situacao_convertida": atual,
+                "motivo": f"reconversão pela tabela conversao_situacao {versao}",
+            },
+            execucao_id,
+            external_id,
+            linha[1],
+            linha[2],
+        )
+        alterados.append(external_id)
+    return alterados
 
 
 def _gravar_txt(pasta_dados: Path, enunciado: Enunciado, sha: str, texto: str) -> str:

@@ -1,5 +1,5 @@
 {
-  "versao": "1.4",
+  "versao": "1.5",
   "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30; marcas do rótulo do PDF de enunciados de súmulas do STJ (VerbetesSTJ.pdf) em 2026-11-30; STF: marcas das listas oficiais de súmulas e súmulas vinculantes e listas de teses de repercussão geral em 2026-11-30; TST: Livro de Súmulas, OJs e PNs (RTF de 26/09/2025), tabelas de IRR, IAC e IRDR do portal do TST em 2026-11-30",
   "observacao": "null = a situação não diz se há tese em vigor (controvérsia ligada a tema, sem processo, prejudicada, pedido de suspensão sem tese); fica sem precedent_status",
   "familias": {
@@ -68,6 +68,10 @@
       "cancelada em decorrência da incorporação": "superado",
       "cancelada em decorrência da sua aglutinação": "superado",
       "cancelada em decorrência da aglutinação": "superado",
+      "cancelada em decorrência da nova redação": "superado",
+      "cancelada em decorrência da redação": "superado",
+      "cancelada. convertido": "superado",
+      "cancelada - 1ª parte convertida": "superado",
       "cancelado o item": "alterado",
       "cancelada a parte final": "alterado",
       "cancelad": "cancelado",

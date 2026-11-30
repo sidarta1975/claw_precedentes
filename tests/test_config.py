@@ -32,3 +32,27 @@ def test_pasta_relativa_vira_absoluta(tmp_path: Path) -> None:
 def test_valores_invalidos(dados: dict[str, object]) -> None:
     with pytest.raises(ConfigInvalida):
         validar(dados)
+
+
+def test_intervalo_por_dominio_do_exemplo() -> None:
+    import tomllib
+
+    raiz = Path(__file__).parents[1]
+    with (raiz / "config" / "config_exemplo.toml").open("rb") as f:
+        config = validar(tomllib.load(f), raiz)
+    assert config.intervalo_de("www.tst.jus.br") == (10.0, 15.0)
+    assert config.intervalo_de("portal.stf.jus.br") == (2.0, 5.0)
+
+
+@pytest.mark.parametrize(
+    "tabela",
+    [
+        "não é tabela",
+        {"x.invalid": {"intervalo_min_s": 5}},
+        {"x.invalid": {"intervalo_min_s": 9, "intervalo_max_s": 5}},
+        {"x.invalid": {"intervalo_min_s": -1, "intervalo_max_s": 5}},
+    ],
+)
+def test_intervalo_por_dominio_invalido(tabela: object) -> None:
+    with pytest.raises(ConfigInvalida):
+        validar({"contato_robo": "x", "intervalo_por_dominio": tabela})

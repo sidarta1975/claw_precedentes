@@ -16,3 +16,9 @@ tentativas = 3
 
 # Nível do log: DEBUG, INFO, WARNING ou ERROR.
 nivel_log = "INFO"
+
+# Intervalo próprio de um domínio, quando o geral não basta (substitui o geral).
+# www.tst.jus.br: o portal respondeu HTTP 202 vazio (desafio) com 2 a 5 s (brief 010).
+[intervalo_por_dominio."www.tst.jus.br"]
+intervalo_min_s = 10
+intervalo_max_s = 15

@@ -260,3 +260,44 @@ def test_inspecionar_nao_grava(ambiente: Ambiente) -> None:
     assert relatorio["rotulos_desconhecidos"] == [(38, "OJ-XYZ-1\tÓRGÃO INVENTADO")]
     assert relatorio["situacoes_fora_da_tabela"] == [("OJ-SDI1-4", ["(revogada pela Res. 9/2020)"])]
     assert _contar(conexao)["evento"] == 0
+
+
+def test_reconversao_grava_so_mudanca_de_situacao(
+    ambiente: Ambiente, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from claw_precedentes import execucao, registro, vocabulario
+
+    conexao, pasta, _, cliente = ambiente
+    tst_sumulas.coletar(conexao, pasta, cliente, HOJE)
+    antes = _contar(conexao)
+    original = vocabulario.ler_json
+
+    def tabela_nova(nome: str) -> dict[str, object]:
+        dados = original(nome)
+        if nome == "conversao_situacao":
+            dados["prefixos"]["TST"]["mantid"] = "alterado"
+            dados["versao"] = "9.9"
+        return dados
+
+    monkeypatch.setattr(vocabulario, "ler_json", tabela_nova)
+    monkeypatch.setattr(registro, "ler_json", tabela_nova)
+    exec_id = execucao.iniciar(conexao, "reconversao", "TST")
+    assert registro.reconverter_situacoes(conexao, "TST", exec_id) == ["TST:SUMULA:1"]
+    assert registro.reconverter_situacoes(conexao, "TST", exec_id) == []
+    depois = _contar(conexao)
+    assert depois == {**antes, "evento": antes["evento"] + 1}
+    dados = json.loads(
+        conexao.execute(
+            "SELECT dados_json FROM evento WHERE tipo_evento = 'MUDANCA_SITUACAO'"
+        ).fetchone()[0]
+    )
+    assert dados == {
+        "situacao_anterior": "(mantida)",
+        "situacao_nova": "(mantida)",
+        "situacao_convertida_anterior": "vigente",
+        "situacao_convertida": "alterado",
+        "motivo": "reconversão pela tabela conversao_situacao 9.9",
+    }
+    monkeypatch.undo()
+    resultado = tst_sumulas.coletar(conexao, pasta, cliente, HOJE)
+    assert resultado["contagens"].get("mudancas_situacao", 0) == 0

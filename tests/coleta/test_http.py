@@ -251,3 +251,29 @@ def test_robots_com_desafio_bloqueia_o_dominio_sem_pedir_a_pagina(tmp_path: Path
             with pytest.raises(AcessoBloqueado, match="robots.txt"):
                 cliente.obter("https://x.invalid/a")
     assert [p.url.path for p in pedidos] == ["/robots.txt"]
+
+
+def test_intervalo_proprio_do_dominio(tmp_path: Path) -> None:
+    esperas: list[float] = []
+    config = Config(
+        tmp_path,
+        "robo@exemplo.invalid",
+        2.0,
+        5.0,
+        1,
+        "INFO",
+        intervalo_por_dominio={"lento.invalid": (10.0, 15.0)},
+    )
+    cliente = ClienteHttp(
+        config,
+        transporte=httpx.MockTransport(lambda _: httpx.Response(200, text="ok")),
+        dormir=esperas.append,
+        relogio=lambda: 0.0,
+    )
+    with cliente:
+        cliente.obter("https://lento.invalid/a")
+        cliente.obter("https://rapido.invalid/a")
+        cliente.obter("https://rapido.invalid/b")
+    assert len(esperas) == 3
+    assert 10.0 <= esperas[0] <= 15.0
+    assert all(2.0 <= e <= 5.0 for e in esperas[1:])
