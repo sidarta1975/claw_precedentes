@@ -97,7 +97,7 @@ git add -- "${arquivos[@]}"
 git commit -m "$mensagem"
 
 if git remote | grep -q .; then
-    git push
+    git push -u origin HEAD
 else
     echo "sem repositório remoto configurado: commit feito, push não executado"
 fi
