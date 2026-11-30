@@ -1,28 +1,39 @@
 # ESTADO ATUAL — claw_precedentes
 
-**Versão:** 2 · **Data:** 2026-11-29 · **Medido em:** 2026-11-29
+**Versão:** 3 · **Data:** 2026-11-30 · **Medido em:** 2026-11-30
 
 ## 1. O que o software faz
 
-Coleta os temas do STJ (dados abertos) e guarda cada texto e cada mudança de situação com histórico permanente. Vai coletar, guardar com histórico e certificar as súmulas, teses e orientações de todos os tribunais brasileiros, e entregar os dados a qualquer projeto em contrato versionado, no padrão de dados do `pandora_96`.
+Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de repercussão geral do STF, e guarda cada texto e cada mudança de situação com histórico permanente. Vai coletar, guardar com histórico e certificar as súmulas, teses e orientações de todos os tribunais brasileiros, e entregar os dados a qualquer projeto em contrato versionado, no padrão de dados do `pandora_96`.
 
 ## 2. O que existe
 
 | Peça | Onde está | Estado | Medição |
 |---|---|---|---|
 | Plano versão 4 | `docs/plano_claw_precedentes_v4_2026-11-28.md` | aguardando deliberação do comitê | — |
-| Briefs 001 a 006 | `docs/briefs/` | executados em 2026-11-29 | 130 testes, GATE VERDE |
-| Banco append-only | `src/claw_precedentes/banco/` | pronto | testes com banco temporário |
-| Coleta dos temas do STJ | `src/claw_precedentes/fontes/stj_precedentes_qualificados.py` | pronta, testada só com amostra sintética | primeira coleta real pendente |
+| Briefs 001 a 009 | `docs/briefs/` | executados (007 encerrado na fase 1) | 203 testes, GATE VERDE |
+| Banco append-only | `src/claw_precedentes/banco/` | pronto | — |
 | Contrato do identificador | `docs/contrato_identificador_v1.md` | versão 1 | — |
+| Repositório | `github.com/sidarta1975/claw_precedentes` | `main` igual a `origin/main` | — |
+
+### Acervo coletado (coletas reais de 2026-11-30)
+
+| Tribunal | Espécie | Fonte | Enunciados | Saltos | Nível |
+|---|---|---|---|---|---|
+| STJ | temas (repetitivo, IAC, controvérsia, SIRDR, PUIL) | dados abertos, `Temas.csv` | 2.363 | — | coletado |
+| STJ | súmulas | PDF oficial de enunciados | 676 | 0 | coletado |
+| STJ | súmulas | página oficial | — | — | `SEM_COLETA_AUTOMATICA` (Cloudflare) |
+| STF | súmulas vinculantes | página oficial | 63 | 0 | coletado |
+| STF | súmulas | página oficial | 736 | 0 | coletado |
+| STF | temas de repercussão geral com tese | JSON da página de teses | 1.292 | 163 (temas sem tese) | coletado |
+
+Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
 ## 3. Em andamento
 
 | O quê | Brief | Situação |
 |---|---|---|
-| Súmulas do STJ (página oficial) | 007 | encerrado na fase 1 em 2026-11-30: site bloqueia robôs (Cloudflare); STJ/SUMULA = `SEM_COLETA_AUTOMATICA` |
-| Súmulas do STJ pelo PDF oficial de enunciados (responde sem bloqueio) | 008 | escrito em 2026-11-30, a executar |
-| STF: súmulas vinculantes, súmulas e temas de repercussão geral | 009 | escrito em 2026-11-30, a executar |
+| Próxima fonte | — | a escolher: controle concentrado do STF, temas do STF sem tese, TST ou Pangea/BNP |
 
 ## 4. Parado
 
