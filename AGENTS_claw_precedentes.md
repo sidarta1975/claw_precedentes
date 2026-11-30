@@ -33,7 +33,11 @@ Define como o Claude App e o Claude Code agem neste projeto. O produto está des
 5. O banco é só de acréscimo: nenhum `UPDATE`, nenhum `DELETE`.
 6. Executar duas vezes não duplica dados.
 7. A falha em uma fonte não interrompe as demais.
-8. As regras de acesso de cada site são respeitadas (`robots.txt`, termos de uso, ritmo baixo, nunca contornar bloqueio).
+8. As regras de acesso de cada site são respeitadas (`robots.txt`, termos de uso, ritmo baixo, nunca contornar bloqueio). Em detalhe (brief 009):
+   1. O que o `robots.txt` proíbe não se acessa.
+   2. Desafio anti-robô (Cloudflare ou similar) torna o endereço `AcessoBloqueado`, sem nova tentativa. Não se contorna com navegador, cookies ou outro identificador; o cliente não reenvia cookies.
+   3. Documento oficial público entregue sem desafio pode ser usado, uma leitura por coleta, mesmo que outra página do mesmo site esteja bloqueada.
+   4. Ordem de preferência das fontes: dado estruturado oficial (CSV, XLSX ou JSON público) → página oficial → PDF oficial. A fonte de ordem inferior só entra quando a superior não existe ou está bloqueada, e o motivo da escolha fica no relatório.
 9. Em divergência entre fontes, prevalece a página oficial do enunciado.
 10. Todo texto é tratado por inteiro.
 11. O banco não depende de nenhum consumidor.

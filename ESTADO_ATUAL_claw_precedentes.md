@@ -22,7 +22,7 @@ Coleta os temas do STJ (dados abertos) e guarda cada texto e cada mudança de si
 |---|---|---|
 | Súmulas do STJ (página oficial) | 007 | encerrado na fase 1 em 2026-11-30: site bloqueia robôs (Cloudflare); STJ/SUMULA = `SEM_COLETA_AUTOMATICA` |
 | Súmulas do STJ pelo PDF oficial de enunciados (responde sem bloqueio) | 008 | escrito em 2026-11-30, a executar |
-| Próxima fonte: STF (Corte Aberta) | 009 | a escrever |
+| STF: súmulas vinculantes, súmulas e temas de repercussão geral | 009 | escrito em 2026-11-30, a executar |
 
 ## 4. Parado
 
