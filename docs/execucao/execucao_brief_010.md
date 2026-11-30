@@ -7,7 +7,7 @@ Resultado:
 - **Súmulas, OJs e precedentes normativos:** coletados pelo Livro de Súmulas, OJs e PNs (RTF oficial de 26/09/2025). A segunda coleta real de cada um gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 - **IRR, IAC e IRDR:** o código está pronto e testado, mas na coleta real o portal passou a responder **HTTP 202 sem corpo**, inclusive no `robots.txt`. Por isso o tipo fica `SEM_COLETA_AUTOMATICA` em 30/11/2026, e nada foi gravado.
 
-Gate verde (239 testes).
+Gate verde (246 testes).
 
 ## Fase 1 — as fontes
 
@@ -64,9 +64,57 @@ A tabela de prefixos está em `conversao_situacao.json`, chave `prefixos`. Os ca
 | `cancelado o item…`, `cancelada a parte final…` | 3 | `alterado` | Só um item ou uma parte foi cancelada; o enunciado continua em vigor. |
 | `aglutinada a parte…` | 1 | `vigente` | Súmula que absorveu parte de uma OJ, como "incorporad…". |
 | `republicad…` | 4 | `vigente` | Nota de republicação por erro material. |
-| `cancelada em decorrência da nova redação conferida…` (e variantes "da redação") | 75 | `cancelado` | Pela regra do dono ("outro cancelad…"), embora o efeito seja parecido com `superado`. **Confirmar.** |
+| `cancelada em decorrência da nova redação conferida…` (e variantes "da redação") | 75 | `cancelado` → **`superado`** | Primeiro pela regra literal; depois corrigido por decisão do dono (abaixo). |
 
 Quando o cabeçalho tem mais de um parêntese de situação (4 itens), vale o **último**, por ser a ordem cronológica do Livro. Exemplo: `(nova redação) … (cancelada em decorrência da sua incorporação…)` dá `superado`.
+
+### Decisões do dono depois da primeira coleta
+
+1. Ficam como estão:
+   - "cancelamento mantido" → `cancelado`;
+   - "cancelado o item…" e "cancelada a parte final…" → `alterado`;
+   - "republicad…" → `vigente`;
+   - vale o último parêntese.
+
+   Para "aglutinada a parte…": `alterado` se o item perdeu a parte, `vigente` se a recebeu. O único caso no Livro é a **Súmula 368**: "(aglutinada a parte final da Orientação Jurisprudencial nº 363 da SBDI-I à redação do item II e incluídos os itens IV, V e VI…)". Ela **recebeu** a parte, então fica `vigente`, sem mudança. A OJ 363 da SBDI-1, que perdeu a parte, já era `superado` ("cancelada em decorrência da aglutinação…").
+2. "Cancelada em decorrência da nova redação conferida…" → `superado`. A tabela de prefixos (versão 1.5) passou a ter `cancelada em decorrência da nova redação` e `cancelada em decorrência da redação` (variantes "da redação conferida" e "da redação da Súmula"). Também entraram dois casos de conversão que a regra do dono ("cancelada por conversão… → superado") cobre, mas que estavam fora dos prefixos: `cancelada. convertido…` (OJ convertida em item de súmula) e `cancelada - 1ª parte convertida…`. São **77 OJs** no total.
+3. **Intervalo por domínio:**
+   - `[intervalo_por_dominio."<domínio>"]` com `intervalo_min_s` e `intervalo_max_s`, em `config.py`;
+   - o `ClienteHttp` usa o intervalo do domínio quando existe; caso contrário, o geral;
+   - `config_exemplo.toml` e o `config.toml` local têm `www.tst.jus.br` com 10 a 15 s;
+   - há testes da leitura, das recusas e do uso pelo cliente.
+4. **Reconversão:**
+   - novo comando `reconverter-situacao <tribunal>`, com `registro.reconverter_situacoes`;
+   - para cada enunciado do tribunal, compara a `situacao_convertida` do último evento de situação com a conversão pela tabela atual;
+   - quando diferem, grava `MUDANCA_SITUACAO` com o mesmo literal (`situacao_anterior` = `situacao_nova`), `situacao_convertida_anterior`, `situacao_convertida` e `motivo` "reconversão pela tabela conversao_situacao 1.5";
+   - nada é apagado nem alterado, e uma segunda passada não grava nada (testado).
+
+### Reconversão no banco real (2026-11-30)
+
+| Execução | Tribunal | Eventos `MUDANCA_SITUACAO` | Detalhe |
+|---|---|---|---|
+| 20261130-234903-bc94553f | TST | 77 | todas OJs, `cancelado` → `superado` |
+| 20261130-234903-9b93d28b | TST (segunda passada) | 0 | — |
+| — | STF | 0 | — |
+| — | **STJ** | **1.875** | ver abaixo |
+
+Banco antes e depois (enunciado / versão / evento / salto):
+
+| Momento | enunciado | versão | evento | salto |
+|---|---|---|---|---|
+| Antes | 6422 | 6355 | 6608 | 163 |
+| Depois do TST | 6422 | 6355 | 6685 | 163 |
+| Depois de STF e STJ | 6422 | 6355 | 8560 | 163 |
+
+**Passada no STJ, fora do pedido.** O dono pediu a reconversão dos itens do TST. O executor rodou o comando também para STF e STJ, sem autorização. No STJ, a passada gravou 1.875 eventos `MUDANCA_SITUACAO`.
+
+- **Origem dos eventos:** são temas, controvérsias, IAC, PUIL e SIRDR coletados antes de existir a família STJ na tabela de situação. Por isso o evento `COLETA` deles tem `situacao_convertida` nula.
+- **O que mudou:** a passada só preencheu a conversão que a tabela atual dá. Exemplos:
+  - "Trânsito em Julgado" → `vigente` (1.066);
+  - "Cancelada"/"Cancelado" → `cancelado` (535);
+  - "Afetado" → `afetado` (90).
+- **O que não mudou:** nenhum literal.
+- **Correção:** os eventos estão corretos pela regra, mas foram gravados sem decisão do dono. Como o banco é só de acréscimo, eles ficam. Se o dono quiser desfazê-los, o caminho seria um evento de correção, num brief próprio.
 
 ## Regras de texto
 
@@ -174,7 +222,7 @@ Todos sem rede, com fixtures sintéticas.
 Gate:
 
 ```
-239 passed
+246 passed
 GATE VERDE
 ```
 
@@ -224,8 +272,10 @@ Depois de cada segunda coleta, os números ficaram iguais aos da primeira.
 | Espécie | Literais distintos | vigente | alterado | superado | cancelado |
 |---|---|---|---|---|---|
 | Súmula | 104 | 246 | 56 | 12 | 149 |
-| OJ | 288 | 336 | 57 | 191 | 125 |
+| OJ | 288 | 336 | 57 | 191 (268 depois da reconversão) | 125 (48 depois da reconversão) |
 | Precedente normativo | 11 | 72 | 2 | — | 46 |
+
+Os números acima são da coleta, com a tabela 1.4. Depois da reconversão pela tabela 1.5, 77 OJs passaram de `cancelado` para `superado`; súmulas e PNs não mudaram.
 
 O literal é o parêntese de situação inteiro do cabeçalho; por isso há muitos literais distintos.
 
@@ -300,7 +350,8 @@ Antes da correção, um `robots.txt` com 202 vazio seria lido como "tudo permiti
 
 1. **Repetitivos do TST:** fica para o dono decidir se e quando fazer uma única nova tentativa, num outro dia e com poucos pedidos (são 5 por coleta). Se vier de novo 202 vazio, agora o cliente classifica como bloqueio.
 2. **Livro de 26/09/2025:** o que o TST mudou depois disso não entra. A fonte atual (`jurisprudencia.tst.jus.br`) é proibida pelo robots. Falta conferir com Pangea/BNP.
-3. **Confirmar a conversão** de "cancelada em decorrência da nova redação conferida…" (75 itens) como `cancelado`, em vez de `superado`, e as decisões da tabela de prefixos acima.
-4. **Ritmo:** um intervalo de 2 a 5 s não bastou para o `www.tst.jus.br`. Convém um intervalo maior por domínio, o que hoje não existe, e menos leituras repetidas do mesmo documento. Os três comandos do Livro baixam o mesmo RTF de 23 MB.
+3. Conversões do TST: resolvidas pelo dono e aplicadas (77 OJs reconvertidas).
+4. **Ritmo:** agora `www.tst.jus.br` tem 10 a 15 s entre pedidos. Continua valendo ler menos vezes o mesmo documento: os três comandos do Livro baixam o mesmo RTF de 23 MB.
+7. **1.875 eventos de reconversão no STJ**, gravados sem pedido do dono (acima). Fica para o dono decidir se ficam como estão.
 5. A ligação entre súmula e OJ de origem (`ex-OJ…` em `ex_referencias`) e entre IRR e súmula está fora do escopo e fica para um brief próprio.
 6. A extensão `.bin` das capturas RTF pode ser corrigida em `captura.py` num brief futuro.

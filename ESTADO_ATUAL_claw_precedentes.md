@@ -26,6 +26,10 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | STF | súmulas vinculantes | página oficial | 63 | 0 | coletado |
 | STF | súmulas | página oficial | 736 | 0 | coletado |
 | STF | temas de repercussão geral com tese | JSON da página de teses | 1.292 | 163 (temas sem tese) | coletado |
+| TST | súmulas | Livro de Súmulas, OJs e PNs (RTF oficial, 26/09/2025) | 463 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TST | OJs (Pleno 13, SBDI-1 421, SBDI-1T 79, SBDI-2 158, SDC 38) | idem | 709 (67 canceladas sem texto) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TST | precedentes normativos | idem | 120 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TST | IRR, IAC e IRDR | páginas do NUGEPAC | — | — | `SEM_COLETA_AUTOMATICA` em 2026-11-30 (bloqueio após 37 pedidos); nova tentativa única prevista |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
@@ -33,8 +37,8 @@ Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos 
 
 | O quê | Brief | Situação |
 |---|---|---|
-| TST: súmulas, OJs, precedentes normativos e repetitivos | 010 | escrito em 2026-11-30, a executar |
-| TSE: súmulas | 011 | escrito em 2026-11-30, a executar depois do 010 |
+| TST: súmulas, OJs, precedentes normativos e repetitivos | 010 | fechado em 2026-11-30 (a28d0c8); repetitivos bloqueados |
+| TSE: súmulas | 011 | a executar |
 | STM: súmulas e precedentes | 012 | escrito em 2026-11-30, a executar depois do 011 |
 
 ## 4. Parado
