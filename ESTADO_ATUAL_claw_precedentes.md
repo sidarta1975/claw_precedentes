@@ -33,7 +33,9 @@ Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos 
 
 | O quê | Brief | Situação |
 |---|---|---|
-| Próxima fonte | — | a escolher: controle concentrado do STF, temas do STF sem tese, TST ou Pangea/BNP |
+| TST: súmulas, OJs, precedentes normativos e repetitivos | 010 | escrito em 2026-11-30, a executar |
+| TSE: súmulas | 011 | escrito em 2026-11-30, a executar depois do 010 |
+| STM: súmulas e precedentes | 012 | escrito em 2026-11-30, a executar depois do 011 |
 
 ## 4. Parado
 
