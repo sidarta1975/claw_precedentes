@@ -20,7 +20,8 @@ Coleta os temas do STJ (dados abertos) e guarda cada texto e cada mudança de si
 
 | O quê | Brief | Situação |
 |---|---|---|
-| Primeira coleta real dos temas do STJ | 006 | a rodar no Mac pelo dono (a máquina usada na execução não acessa o site do STJ) |
+| Súmulas do STJ (página oficial) | 007 | encerrado na fase 1 em 2026-11-30: site bloqueia robôs (Cloudflare); STJ/SUMULA = `SEM_COLETA_AUTOMATICA` |
+| Próxima fonte: STF (Corte Aberta) | 008 | a escrever |
 
 ## 4. Parado
 
@@ -45,6 +46,7 @@ Coleta os temas do STJ (dados abertos) e guarda cada texto e cada mudança de si
 - Decisões do dono listadas no anexo B do plano (2026-11-28).
 - Destino da cópia de segurança (2026-11-28).
 - Tabela de situação do STJ e lista de valores de `tipoPrecedente`: preencher depois da primeira coleta real (2026-11-29).
+- Súmulas do STJ: sem fonte automática; caminhos sem contornar o bloqueio são pedido ao STJ ou Pangea/BNP (2026-11-30).
 - Escolha definitiva entre os dois `Temas.csv` do STJ: hoje usa o mais recente; confirmar com `--inspecionar` (2026-11-29).
 
 ## 8. O que adotou das referências comuns

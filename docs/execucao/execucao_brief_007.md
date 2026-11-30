@@ -66,3 +66,21 @@ GATE VERDE
 3. **Arquivos do brief que não foram criados:** `fontes/stj_sumulas.py`, as fixtures, os
    testes, os literais em `conversao_situacao.json` e a função comum de evento sem
    repetição em `registro.py`. Este último pode entrar no próximo brief de fonte em página.
+
+## Leitura complementar (2026-11-30, a pedido do dono)
+
+Uma única leitura de cada endereço, sem cookies nem navegador, com 5 s entre os acessos e
+o `robots.txt` de cada domínio conferido antes. Nada foi coletado: o conteúdo baixado foi
+descartado e nada foi gravado no banco nem no repositório.
+
+| Endereço | `robots.txt` do domínio | HTTP | Tipo de conteúdo | Bloqueio |
+|---|---|---|---|---|
+| `https://scon.stj.jus.br/docs_internet/jurisprudencia/tematica/download/SU/Verbetes/VerbetesSTJ.pdf` | 404 (não existe) | 200 | `application/pdf` | não: servido pelo Cloudflare, sem `cf-mitigated` |
+| `https://www.stj.jus.br/publicacaoinstitucional/index.php/sumstj` | 200; não proíbe `/publicacaoinstitucional/` | 404 | não informado | não: sem `cf-mitigated`, sem página de desafio |
+
+Leitura: o desafio anti-robô de `scon.stj.jus.br` vale para `/SCON/sumstj/`, mas não para o
+PDF dos verbetes, que responde normalmente. O endereço em `www.stj.jus.br` não existe
+(404).
+
+O brief 007 veda o PDF como fonte do texto. Usá-lo, mesmo só para conferência ou como
+fonte, exige decisão do dono e brief novo.
