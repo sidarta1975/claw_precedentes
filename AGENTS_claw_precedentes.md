@@ -66,7 +66,7 @@ Cada regra tem teste automatizado. Brief que contrarie uma regra para e reporta,
 2. **Crítica.** Conferir a proposta contra este arquivo, o plano e o brief. Corrigir o que estiver errado, ou declarar "Nenhum problema. Prosseguindo."
 3. **Implementação.** Código completo, tipos, docstring de uma linha em toda função pública.
 4. **Testes.** Testes sem rede e sem dado real. Rede só por arquivo de exemplo sintético em `tests/fixtures/`.
-5. **Certificação.** Gate verde e lista de verificação do brief. Relatório em `docs/execucao/execucao_brief_NNN.md` com: arquivos criados, saída do gate e pendências. Terminar com o comando de fechamento para o dono rodar.
+5. **Certificação.** Gate verde e lista de verificação do brief. Relatório em `docs/execucao/execucao_brief_NNN.md` com: arquivos criados, saída do gate e pendências. Terminar rodando o fechamento (seção 8): primeiro o código, depois `--documentos`, e informar ao dono os commits gerados.
 
 ## 8. Git
 
