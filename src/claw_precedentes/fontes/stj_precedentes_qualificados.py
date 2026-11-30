@@ -30,7 +30,7 @@ from claw_precedentes.banco.conexao import agora_utc, mais_recente
 from claw_precedentes.coleta.captura import guardar
 from claw_precedentes.coleta.http import AcessoProibido, ClienteHttp, FalhaDeAcesso
 from claw_precedentes.identificador import IdentificadorInvalido, formar
-from claw_precedentes.registro import Enunciado, gravar_evento, registrar_versao
+from claw_precedentes.registro import Enunciado, registrar_rejeicao, registrar_versao
 
 log = logging.getLogger(__name__)
 
@@ -394,19 +394,6 @@ def _registrar_fonte(conexao: sqlite3.Connection) -> None:
     )
 
 
-def _rejeicao_ja_registrada(
-    conexao: sqlite3.Connection, tipo_evento: str, numero_linha: int, impressao: str
-) -> bool:
-    """Já existe evento do mesmo tipo, fonte, número de linha e conteúdo da linha."""
-    achado = conexao.execute(
-        "SELECT 1 FROM evento WHERE tipo_evento = ? AND fonte_id = ?"
-        " AND json_extract(dados_json, '$.linha') = ?"
-        " AND json_extract(dados_json, '$.sha256_linha') = ? LIMIT 1",
-        (tipo_evento, FONTE_ID, numero_linha, impressao),
-    ).fetchone()
-    return achado is not None
-
-
 def _descrever_erro(erro: Exception) -> str:
     if isinstance(erro, AcessoProibido | FalhaDeAcesso):
         return f"fonte pulada: {type(erro).__name__}: {erro}"
@@ -465,25 +452,17 @@ def coletar(
             if rejeicao is not None:
                 contagens["linhas_com_erro"] += 1
                 erros.append({"linha": linha.numero_linha, "motivo": rejeicao.motivo})
-                impressao = linha.impressao()
-                if not _rejeicao_ja_registrada(
-                    conexao, rejeicao.tipo_evento, linha.numero_linha, impressao
+                if registrar_rejeicao(
+                    conexao,
+                    rejeicao.tipo_evento,
+                    {"motivo": rejeicao.motivo, "url": url_csv, **rejeicao.dados},
+                    exec_id,
+                    fonte_id=FONTE_ID,
+                    posicao=linha.numero_linha,
+                    impressao_item=linha.impressao(),
+                    captura_id=captura.id,
                 ):
                     contagens["eventos_erro_novos"] += 1
-                    gravar_evento(
-                        conexao,
-                        rejeicao.tipo_evento,
-                        {
-                            "linha": linha.numero_linha,
-                            "sha256_linha": impressao,
-                            "motivo": rejeicao.motivo,
-                            "url": url_csv,
-                            **rejeicao.dados,
-                        },
-                        exec_id,
-                        fonte_id=FONTE_ID,
-                        captura_id=captura.id,
-                    )
             if contagens["linhas_lidas"] % PONTO_A_CADA == 0:
                 conexao.commit()
                 execucao.ponto(

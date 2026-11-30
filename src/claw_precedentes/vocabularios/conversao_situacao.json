@@ -1,6 +1,6 @@
 {
-  "versao": "1.1",
-  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30",
+  "versao": "1.2",
+  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30; marcas do rótulo do PDF de enunciados de súmulas do STJ (VerbetesSTJ.pdf) em 2026-11-30",
   "observacao": "null = a situação não diz se há tese em vigor (controvérsia ligada a tema, sem processo, prejudicada, pedido de suspensão sem tese); fica sem precedent_status",
   "familias": {
     "STJ": {
@@ -29,7 +29,11 @@
       "Sem Processo Vinculado": null,
       "Prejudicada": null,
       "Suspensão indeferida": null,
-      "Finalizada determinação de suspensão": null
+      "Finalizada determinação de suspensão": null,
+    "Em vigor (PDF de enunciados)": "vigente",
+    "SÚMULA CANCELADA": "cancelado",
+    "SÚMULA ALTERADA": "alterado",
+    "SÚMULA REVOGADA": "cancelado"
     }
   }
 }

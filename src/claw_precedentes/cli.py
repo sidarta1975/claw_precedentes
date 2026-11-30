@@ -18,6 +18,7 @@ from claw_precedentes.coleta.http import (
 )
 from claw_precedentes.config import Config, carregar_config
 from claw_precedentes.fontes import stj_precedentes_qualificados as stj
+from claw_precedentes.fontes import stj_sumulas_pdf
 from claw_precedentes.registro_log import configurar_log
 
 NOME_BANCO = "claw_precedentes.db"
@@ -100,6 +101,49 @@ def _executar_coleta_stj(args: argparse.Namespace) -> int:
     return 0
 
 
+def _coletar_stj_sumulas_pdf(args: argparse.Namespace) -> int:
+    try:
+        return _executar_coleta_stj_sumulas_pdf(args)
+    except (AcessoProibido, FalhaDeAcesso) as erro:
+        print(mensagem_de_acesso(erro), file=sys.stderr)
+        return SAIDA_FONTE_PULADA
+
+
+def _executar_coleta_stj_sumulas_pdf(args: argparse.Namespace) -> int:
+    config = carregar_config()
+    configurar_log(config)
+    with ClienteHttp(config) as cliente:
+        if args.inspecionar:
+            relatorio = stj_sumulas_pdf.inspecionar(cliente)
+            print(json.dumps(relatorio, ensure_ascii=False, indent=2))
+            return 0
+        _preparar_banco(config)
+        conexao = abrir(config.pasta_dados / NOME_BANCO)
+        try:
+            resultado = stj_sumulas_pdf.coletar(conexao, config.pasta_dados, cliente)
+        finally:
+            conexao.close()
+    pasta = config.pasta_dados / "relatorios"
+    pasta.mkdir(parents=True, exist_ok=True)
+    destino = pasta / f"coleta_{resultado['execucao_id']}.json"
+    destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    contagens = resultado["contagens"]
+    print(f"sumulas_lidas: {contagens.get('sumulas_lidas', 0)}")
+    print(f"maior_numero: {resultado['maior_numero']}")
+    for chave in (
+        "enunciados_novos",
+        "versoes_novas",
+        "mudancas_situacao",
+        "saltos_novos",
+        "itens_com_erro",
+        "eventos_erro_novos",
+    ):
+        print(f"{chave}: {contagens.get(chave, 0)}")
+    print(f"relatório: {destino}")
+    print(f"log: {config.pasta_dados / 'logs' / 'claw_precedentes.log'}")
+    return 0
+
+
 def montar_parser() -> argparse.ArgumentParser:
     """Monta o parser com os subcomandos disponíveis."""
     parser = argparse.ArgumentParser(prog="claw_precedentes")
@@ -118,6 +162,15 @@ def montar_parser() -> argparse.ArgumentParser:
         help="só compara os Temas.csv disponíveis, sem gravar no banco",
     )
     p_stj.set_defaults(funcao=_coletar_stj)
+    p_sumulas = fontes.add_parser(
+        stj_sumulas_pdf.FONTE_ID, help="STJ: súmulas pelo PDF oficial de enunciados"
+    )
+    p_sumulas.add_argument(
+        "--inspecionar",
+        action="store_true",
+        help="só lê o PDF e mostra estrutura, total e exemplos, sem gravar no banco",
+    )
+    p_sumulas.set_defaults(funcao=_coletar_stj_sumulas_pdf)
     return parser
 
 

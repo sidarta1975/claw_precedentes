@@ -68,6 +68,41 @@ def gravar_evento(
     )
 
 
+def registrar_rejeicao(
+    conexao: sqlite3.Connection,
+    tipo_evento: str,
+    dados: dict[str, Any],
+    execucao_id: str | None,
+    *,
+    fonte_id: str,
+    posicao: int,
+    impressao_item: str,
+    captura_id: int | None = None,
+) -> bool:
+    """Grava QUEBRA_COLETA/DUPLICIDADE só se não há evento igual; devolve se gravou.
+
+    Igual = mesmo tipo, mesma fonte, mesma posição (``dados_json.linha``) e mesmo
+    conteúdo do item (``dados_json.sha256_linha``).
+    """
+    achado = conexao.execute(
+        "SELECT 1 FROM evento WHERE tipo_evento = ? AND fonte_id = ?"
+        " AND json_extract(dados_json, '$.linha') = ?"
+        " AND json_extract(dados_json, '$.sha256_linha') = ? LIMIT 1",
+        (tipo_evento, fonte_id, posicao, impressao_item),
+    ).fetchone()
+    if achado is not None:
+        return False
+    gravar_evento(
+        conexao,
+        tipo_evento,
+        {"linha": posicao, "sha256_linha": impressao_item, **dados},
+        execucao_id,
+        fonte_id=fonte_id,
+        captura_id=captura_id,
+    )
+    return True
+
+
 def _ultima_situacao(conexao: sqlite3.Connection, external_id: str) -> str | None:
     linha = conexao.execute(
         "SELECT dados_json FROM evento WHERE external_id = ?"
@@ -110,7 +145,7 @@ def registrar_versao(
     enunciado: Enunciado,
     texto: str,
     texto_tipo: str,
-    campos: dict[str, str],
+    campos: dict[str, Any],
     captura_id: int,
     execucao_id: str,
     situacao: str | None = None,

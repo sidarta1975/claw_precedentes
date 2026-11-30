@@ -98,7 +98,7 @@ def test_situacao_stj() -> None:
     tabela = json.loads((v.PASTA / "conversao_situacao.json").read_text(encoding="utf-8"))
     stj = tabela["familias"]["STJ"]
     status = v.carregar("precedent_status")
-    assert len(stj) == 26
+    assert len(stj) == 30  # 26 do Temas.csv + 4 do PDF de súmulas
     for literal, valor in stj.items():
         if valor is not None:
             assert status.contem(valor), literal
