@@ -1,4 +1,9 @@
-"""Cliente HTTP educado: identificação, robots.txt, intervalo e novas tentativas."""
+"""Cliente HTTP educado: identificação, robots.txt, intervalo e novas tentativas.
+
+Redirecionamentos não são seguidos pelo ``httpx``: o cliente segue cada salto (até
+``MAX_REDIRECIONAMENTOS``), e cada endereço de destino passa pelo ``robots.txt`` do seu
+domínio, pelo intervalo e pela detecção de desafio, como um pedido novo.
+"""
 
 from __future__ import annotations
 
@@ -6,7 +11,7 @@ import logging
 import random
 import time
 from collections.abc import Callable
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 import httpx
@@ -16,6 +21,8 @@ from claw_precedentes.config import Config
 
 log = logging.getLogger(__name__)
 ESPERAS_S = (1.0, 2.0, 4.0)
+MAX_REDIRECIONAMENTOS = 5
+_REDIRECIONAMENTOS = frozenset({301, 302, 303, 307, 308})
 
 
 class AcessoProibido(RuntimeError):
@@ -52,6 +59,7 @@ class ClienteHttp:
         self._aleatorio = aleatorio or random.Random()
         self._clientes: dict[str, httpx.Client] = {}
         self._robots: dict[str, RobotFileParser] = {}
+        self._bloqueios: dict[str, str] = {}
         self._ultimo_acesso: dict[str, float] = {}
         self.agente = identificacao(config)
 
@@ -71,7 +79,7 @@ class ClienteHttp:
             self._clientes[dominio] = httpx.Client(
                 headers={"User-Agent": self.agente},
                 timeout=60.0,
-                follow_redirects=True,
+                follow_redirects=False,
                 limits=httpx.Limits(max_connections=1),
                 transport=self._transporte,
             )
@@ -133,10 +141,21 @@ class ClienteHttp:
             endereco = f"{partes.scheme}://{dominio}/robots.txt"
             try:
                 resposta = self._tentar(endereco)
+                for _ in range(MAX_REDIRECIONAMENTOS):
+                    destino = _destino(resposta, endereco)
+                    if destino is None:
+                        break
+                    endereco = destino
+                    resposta = self._tentar(endereco)
             except FalhaDeAcesso:
                 robots.parse([])
             else:
-                if resposta.status_code in (401, 403):
+                if _e_desafio(resposta):
+                    robots.parse(["User-agent: *", "Disallow: /"])
+                    self._bloqueios[dominio] = (
+                        f"{endereco} (HTTP {resposta.status_code}, desafio anti-robô no robots.txt)"
+                    )
+                elif resposta.status_code in (401, 403):
                     robots.parse(["User-agent: *", "Disallow: /"])
                 elif resposta.status_code >= 400:
                     robots.parse([])
@@ -154,17 +173,43 @@ class ClienteHttp:
         return self._pedir(url, dados)
 
     def _pedir(self, url: str, dados: dict[str, str] | None) -> httpx.Response:
-        if not self._robots_do(url).can_fetch(self.agente, url):
-            raise AcessoProibido(url)
-        resposta = self._tentar(url, dados)
-        if _e_desafio(resposta):
-            raise AcessoBloqueado(f"{url} (HTTP {resposta.status_code}, desafio anti-robô)")
-        return resposta
+        for _ in range(MAX_REDIRECIONAMENTOS + 1):
+            robots = self._robots_do(url)
+            bloqueio = self._bloqueios.get(urlsplit(url).netloc)
+            if bloqueio is not None:
+                raise AcessoBloqueado(bloqueio)
+            if not robots.can_fetch(self.agente, url):
+                raise AcessoProibido(url)
+            resposta = self._tentar(url, dados)
+            if _e_desafio(resposta):
+                raise AcessoBloqueado(f"{url} (HTTP {resposta.status_code}, desafio anti-robô)")
+            destino = _destino(resposta, url)
+            if destino is None:
+                return resposta
+            log.info("redirecionamento %s: %s -> %s", resposta.status_code, url, destino)
+            if resposta.status_code not in (307, 308):
+                dados = None  # 301/302/303: o destino é pedido por GET
+            url = destino
+        raise FalhaDeAcesso(f"{url}: mais de {MAX_REDIRECIONAMENTOS} redirecionamentos")
+
+
+def _destino(resposta: httpx.Response, url: str) -> str | None:
+    """Endereço absoluto do redirecionamento, ou ``None`` se a resposta não redireciona."""
+    if resposta.status_code not in _REDIRECIONAMENTOS:
+        return None
+    local = resposta.headers.get("Location", "").strip()
+    return urljoin(url, local) if local else None
 
 
 def _e_desafio(resposta: httpx.Response) -> bool:
+    """Desafio anti-robô: Cloudflare (``cf-mitigated: challenge``), AWS WAF
+    (``x-amzn-waf-action``) ou HTTP 202 sem corpo (forma do desafio do AWS WAF)."""
     valor: str = resposta.headers.get("cf-mitigated", "")
-    return valor.strip().lower() == "challenge"
+    if valor.strip().lower() == "challenge":
+        return True
+    if resposta.headers.get("x-amzn-waf-action"):
+        return True
+    return resposta.status_code == 202 and not resposta.content.strip()
 
 
 def _retry_after(resposta: httpx.Response, padrao: float) -> float:

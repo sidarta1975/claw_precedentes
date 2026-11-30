@@ -1,6 +1,6 @@
 {
-  "versao": "1.3",
-  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30; marcas do rótulo do PDF de enunciados de súmulas do STJ (VerbetesSTJ.pdf) em 2026-11-30; STF: marcas das listas oficiais de súmulas e súmulas vinculantes e listas de teses de repercussão geral em 2026-11-30",
+  "versao": "1.4",
+  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30; marcas do rótulo do PDF de enunciados de súmulas do STJ (VerbetesSTJ.pdf) em 2026-11-30; STF: marcas das listas oficiais de súmulas e súmulas vinculantes e listas de teses de repercussão geral em 2026-11-30; TST: Livro de Súmulas, OJs e PNs (RTF de 26/09/2025), tabelas de IRR, IAC e IRDR do portal do TST em 2026-11-30",
   "observacao": "null = a situação não diz se há tese em vigor (controvérsia ligada a tema, sem processo, prejudicada, pedido de suspensão sem tese); fica sem precedent_status",
   "familias": {
     "STJ": {
@@ -30,20 +30,76 @@
       "Prejudicada": null,
       "Suspensão indeferida": null,
       "Finalizada determinação de suspensão": null,
-    "Em vigor (PDF de enunciados)": "vigente",
-    "SÚMULA CANCELADA": "cancelado",
-    "SÚMULA ALTERADA": "alterado",
-    "SÚMULA REVOGADA": "cancelado"
+      "Em vigor (PDF de enunciados)": "vigente",
+      "SÚMULA CANCELADA": "cancelado",
+      "SÚMULA ALTERADA": "alterado",
+      "SÚMULA REVOGADA": "cancelado"
     },
     "STF": {
       "Em vigor (lista oficial do STF)": "vigente",
       "(cancelada)": "cancelado",
-      "(cance\u200blada)": "cancelado",
+      "(cance​lada)": "cancelado",
       "(revogada)": "cancelado",
       "(superada)": "superado",
       "(alterada)": "alterado",
       "Com repercussão geral (lista de teses)": "vigente",
       "Sem repercussão geral (lista de teses)": "vigente"
+    },
+    "TST": {
+      "Sem marca de situação no Livro do TST": "vigente",
+      "Precedente vinculante (lista oficial do TST)": "vigente",
+      "Tema afetado (tabela completa do TST)": "afetado",
+      "(Incidente inadmitido)": null,
+      "Transitado em Julgado": "vigente",
+      "Acórdão Publicado RE Pendente": "vigente",
+      "Acórdão de Afetação Publicado Decisão de Afetação do Relator publicada em 11/11/2026 (Art. 298, §2°, c/c Art. 284 do RITST)": "afetado",
+      "Concluso ao Relator em 29/8/2024 Despacho do Relator de 29/8/2024 (art. 982 do CPC) Acórdão publicado - EDs pendentes Incluído na sessão do Tribunal Pleno de 27/5/2026 Tese de julgamento suspensa na sessão do Tribunal Pleno de 27/05/2026 Certidão de Julgamento 27/5/2026": "suspenso",
+      "Concluso ao Relator em 26/3/2024 Despacho do Relator de 22/4/2024 (art. 982 do CPC)": "afetado"
     }
+  },
+  "observacao_prefixos": "prefixos: quando o literal exato não está em familias, vale o prefixo mais longo que começa a situação (sem parêntese inicial, sem diferença de maiúsculas e espaços); raizes_situacao: parêntese que começa por uma raiz e não casa nenhum prefixo é situação fora da tabela (QUEBRA_COLETA)",
+  "prefixos": {
+    "TST": {
+      "cancelada em decorrência da sua conversão": "superado",
+      "cancelada em decorrência da conversão": "superado",
+      "cancelada em face de sua conversão": "superado",
+      "cancelada em razão da conversão": "superado",
+      "cancelada em decorrência da sua incorporação": "superado",
+      "cancelada em decorrência da incorporação": "superado",
+      "cancelada em decorrência da sua aglutinação": "superado",
+      "cancelada em decorrência da aglutinação": "superado",
+      "cancelado o item": "alterado",
+      "cancelada a parte final": "alterado",
+      "cancelad": "cancelado",
+      "cancelamento mantido": "cancelado",
+      "nova redação": "alterado",
+      "alterad": "alterado",
+      "redação alterada": "alterado",
+      "mantid": "vigente",
+      "inserid": "vigente",
+      "atualizad": "vigente",
+      "conversão d": "vigente",
+      "incorporad": "vigente",
+      "aglutinada a parte": "vigente",
+      "republicad": "vigente"
+    }
+  },
+  "raizes_situacao": {
+    "TST": [
+      "cancel",
+      "mantid",
+      "inserid",
+      "nova reda",
+      "atualiz",
+      "alterad",
+      "redação alterad",
+      "convers",
+      "incorpor",
+      "aglutin",
+      "revogad",
+      "suspens",
+      "superad",
+      "republicad"
+    ]
   }
 }

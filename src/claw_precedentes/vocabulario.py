@@ -152,12 +152,41 @@ def converter_especie(especie: str, familia: str) -> Conversao:
         ) from None
 
 
+def _normalizar_situacao(texto: str) -> str:
+    """Minúsculas, espaços juntados e sem parêntese inicial, só para casar prefixos."""
+    return " ".join(texto.lstrip(" (").split()).casefold()
+
+
+def prefixo_de_situacao(familia: str, situacao_fonte: str) -> str | None:
+    """Prefixo mais longo da tabela ``prefixos`` que começa a situação, ou ``None``."""
+    prefixos: dict[str, str] = ler_json("conversao_situacao").get("prefixos", {}).get(familia, {})
+    normal = _normalizar_situacao(situacao_fonte)
+    casados = [p for p in prefixos if normal.startswith(p.casefold())]
+    return max(casados, key=len) if casados else None
+
+
+def tem_raiz_de_situacao(familia: str, situacao_fonte: str) -> bool:
+    """A situação começa por uma raiz conhecida (``raizes_situacao``) da família."""
+    raizes: list[str] = ler_json("conversao_situacao").get("raizes_situacao", {}).get(familia, [])
+    normal = _normalizar_situacao(situacao_fonte)
+    return any(normal.startswith(r.casefold()) for r in raizes)
+
+
 def converter_situacao(familia: str, situacao_fonte: str) -> str | None:
-    """Situação da fonte → ``precedent_status``; ``None`` se a tabela não tem a situação."""
-    familias: dict[str, dict[str, str]] = ler_json("conversao_situacao")["familias"]
+    """Situação da fonte → ``precedent_status``; ``None`` se a tabela não tem a situação.
+
+    Primeiro o literal exato (``familias``); depois, se a família tiver, o prefixo mais
+    longo (``prefixos``), comparado sem diferença de maiúsculas e de espaços.
+    """
+    dados = ler_json("conversao_situacao")
+    familias: dict[str, dict[str, str | None]] = dados["familias"]
     if familia not in familias:
         raise ValorForaDoVocabulario(f"sem tabela de situação para {familia!r}")
-    valor = familias[familia].get(situacao_fonte)
+    if situacao_fonte in familias[familia]:
+        valor = familias[familia][situacao_fonte]
+    else:
+        prefixo = prefixo_de_situacao(familia, situacao_fonte)
+        valor = None if prefixo is None else dados["prefixos"][familia][prefixo]
     if valor is not None:
         carregar("precedent_status").exigir(valor)
     return valor

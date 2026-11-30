@@ -91,7 +91,7 @@ def test_conversoes_conhecidas() -> None:
 def test_situacao_sem_tabela() -> None:
     assert v.converter_situacao("STJ", "qualquer") is None
     with pytest.raises(v.ValorForaDoVocabulario):
-        v.converter_situacao("TST", "x")
+        v.converter_situacao("TRT", "x")
 
 
 def test_situacao_stj() -> None:

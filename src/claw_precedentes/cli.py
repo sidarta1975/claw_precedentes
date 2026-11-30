@@ -23,6 +23,10 @@ from claw_precedentes.fontes import (
     stf_sumulas,
     stf_sumulas_vinculantes,
     stj_sumulas_pdf,
+    tst_orientacoes_jurisprudenciais,
+    tst_precedentes_normativos,
+    tst_repetitivos,
+    tst_sumulas,
 )
 from claw_precedentes.fontes import stj_precedentes_qualificados as stj
 from claw_precedentes.registro_log import configurar_log
@@ -154,6 +158,10 @@ FONTES_STF: dict[str, Any] = {
     stf_sumulas_vinculantes.FONTE_ID: stf_sumulas_vinculantes,
     stf_sumulas.FONTE_ID: stf_sumulas,
     stf_repercussao_geral.FONTE_ID: stf_repercussao_geral,
+    tst_sumulas.FONTE_ID: tst_sumulas,
+    tst_orientacoes_jurisprudenciais.FONTE_ID: tst_orientacoes_jurisprudenciais,
+    tst_precedentes_normativos.FONTE_ID: tst_precedentes_normativos,
+    tst_repetitivos.FONTE_ID: tst_repetitivos,
 }
 CONTAGENS_STF = (
     "enunciados_novos",
@@ -170,7 +178,8 @@ def _coletar_stf(args: argparse.Namespace) -> int:
     try:
         return _executar_coleta_stf(args)
     except (AcessoProibido, FalhaDeAcesso) as erro:
-        print(mensagem_de_acesso(erro, "STF"), file=sys.stderr)
+        tribunal = getattr(FONTES_STF[args.fonte], "TRIBUNAL", "STF")
+        print(mensagem_de_acesso(erro, tribunal), file=sys.stderr)
         return SAIDA_FONTE_PULADA
 
 
@@ -194,8 +203,16 @@ def _executar_coleta_stf(args: argparse.Namespace) -> int:
     destino = pasta / f"coleta_{resultado['execucao_id']}.json"
     destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     contagens = resultado["contagens"]
-    lidos = contagens.get("sumulas_lidas", contagens.get("temas_lidos", 0))
+    lidos = contagens.get(
+        "sumulas_lidas", contagens.get("temas_lidos", contagens.get("itens_lidos", 0))
+    )
     print(f"lidos: {lidos}")
+    grupos = {**resultado.get("por_orgao", {}), **resultado.get("por_especie", {})}
+    for nome, grupo in grupos.items():
+        print(
+            f"  {nome}: lidos {grupo['lidos']}, maior {grupo['maior_numero']},"
+            f" ausentes {len(grupo['ausentes'])}"
+        )
     if "itens_na_lista" in contagens:
         print(f"itens_na_lista: {contagens['itens_na_lista']}")
     print(f"maior_numero: {resultado['maior_numero']}")
@@ -237,6 +254,10 @@ def montar_parser() -> argparse.ArgumentParser:
         stf_sumulas_vinculantes.FONTE_ID: "STF: súmulas vinculantes pela página oficial",
         stf_sumulas.FONTE_ID: "STF: súmulas pela página oficial",
         stf_repercussao_geral.FONTE_ID: "STF: teses de repercussão geral (JSON oficial)",
+        tst_sumulas.FONTE_ID: "TST: súmulas pelo Livro de Súmulas, OJs e PNs (RTF)",
+        tst_orientacoes_jurisprudenciais.FONTE_ID: "TST: OJs por órgão pelo Livro (RTF)",
+        tst_precedentes_normativos.FONTE_ID: "TST: precedentes normativos pelo Livro (RTF)",
+        tst_repetitivos.FONTE_ID: "TST: IRR, IAC e IRDR pelas tabelas oficiais",
     }
     for fonte_id, ajuda in ajudas.items():
         p_stf = fontes.add_parser(fonte_id, help=ajuda)

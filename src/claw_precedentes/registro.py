@@ -111,10 +111,12 @@ def registrar_saltos(
     explicacao_base: str,
     data: str,
     ferramenta: str,
+    orgao: str | None = None,
 ) -> list[int]:
     """Grava os números ausentes entre 1 e o maior lido, sem repetir a mesma explicação-base.
 
-    A explicação gravada é ``<explicacao_base> em <data>``.
+    A explicação gravada é ``<explicacao_base> em <data>``. ``orgao`` separa a numeração
+    das espécies que numeram por órgão (OJ do TST).
     """
     if not numeros:
         return []
@@ -124,19 +126,20 @@ def registrar_saltos(
             continue
         existente = conexao.execute(
             "SELECT 1 FROM salto_numeracao WHERE court_name = ? AND especie = ?"
-            " AND orgao IS NULL AND numero = ? AND explicacao LIKE ? LIMIT 1",
-            (court_name, especie, str(numero), explicacao_base + " em %"),
+            " AND orgao IS ? AND numero = ? AND explicacao LIKE ? LIMIT 1",
+            (court_name, especie, orgao, str(numero), explicacao_base + " em %"),
         ).fetchone()
         if existente is not None:
             continue
         conexao.execute(
             "INSERT INTO salto_numeracao (criado_em, ferramenta, court_name, especie, orgao,"
-            " numero, explicacao) VALUES (?, ?, ?, ?, NULL, ?, ?)",
+            " numero, explicacao) VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
                 agora_utc(),
                 ferramenta,
                 court_name,
                 especie,
+                orgao,
                 str(numero),
                 f"{explicacao_base} em {data}",
             ),

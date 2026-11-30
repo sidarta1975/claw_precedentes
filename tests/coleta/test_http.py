@@ -151,3 +151,103 @@ def test_postar_respeita_robots_e_nao_reenvia_cookie(tmp_path: Path) -> None:
     posts = [p for p in pedidos if p.method == "POST"]
     assert [p.content for p in posts] == [b"tipo=com", b"tipo=sem"]
     assert all("cookie" not in p.headers for p in posts)
+
+
+def test_redirecionamento_para_dominio_proibido_nao_e_seguido(tmp_path: Path) -> None:
+    rotas = {
+        "https://x.invalid/sumulas": [
+            httpx.Response(302, headers={"Location": "https://y.invalid/?tipo=SUM"})
+        ],
+        "https://y.invalid/robots.txt": [httpx.Response(200, text="User-agent: *\nDisallow: /")],
+        "https://y.invalid/?tipo=SUM": [httpx.Response(200, text="não deveria ser lido")],
+    }
+    cliente, pedidos = _cliente(tmp_path, rotas, [])
+    with cliente, pytest.raises(AcessoProibido, match="y.invalid"):
+        cliente.obter("https://x.invalid/sumulas")
+    assert [str(p.url) for p in pedidos] == [
+        "https://x.invalid/robots.txt",
+        "https://x.invalid/sumulas",
+        "https://y.invalid/robots.txt",
+    ]
+
+
+def test_redirecionamento_permitido_e_seguido_com_intervalo(tmp_path: Path) -> None:
+    esperas: list[float] = []
+    rotas = {
+        "https://x.invalid/a": [httpx.Response(301, headers={"Location": "/b"})],
+        "https://x.invalid/b": [httpx.Response(200, text="ok")],
+    }
+    cliente, pedidos = _cliente(tmp_path, rotas, esperas)
+    with cliente:
+        resposta = cliente.obter("https://x.invalid/a")
+    assert resposta.text == "ok"
+    assert [p.url.path for p in pedidos] == ["/robots.txt", "/a", "/b"]
+    assert len(esperas) == 2
+
+
+def test_post_redirecionado_por_303_vira_get(tmp_path: Path) -> None:
+    rotas = {
+        "https://x.invalid/p": [httpx.Response(303, headers={"Location": "/r"})],
+        "https://x.invalid/r": [httpx.Response(200, text="ok")],
+    }
+    cliente, pedidos = _cliente(tmp_path, rotas, [])
+    with cliente:
+        assert cliente.postar("https://x.invalid/p", {"a": "b"}).text == "ok"
+    assert [(p.method, p.url.path) for p in pedidos[1:]] == [("POST", "/p"), ("GET", "/r")]
+
+
+def test_redirecionamentos_demais_falham(tmp_path: Path) -> None:
+    rotas = {"https://x.invalid/a": [httpx.Response(302, headers={"Location": "/a"})]}
+    cliente, _ = _cliente(tmp_path, rotas, [])
+    with cliente, pytest.raises(FalhaDeAcesso, match="redirecionamentos"):
+        cliente.obter("https://x.invalid/a")
+
+
+def test_robots_redirecionado_e_seguido(tmp_path: Path) -> None:
+    rotas = {
+        "https://x.invalid/robots.txt": [
+            httpx.Response(301, headers={"Location": "https://x.invalid/r.txt"})
+        ],
+        "https://x.invalid/r.txt": [httpx.Response(200, text="User-agent: *\nDisallow: /")],
+    }
+    cliente, _ = _cliente(tmp_path, rotas, [])
+    with cliente, pytest.raises(AcessoProibido):
+        cliente.obter("https://x.invalid/a")
+
+
+def test_202_sem_corpo_e_desafio(tmp_path: Path) -> None:
+    rotas = {"https://x.invalid/a": [httpx.Response(202, content=b"")]}
+    cliente, _ = _cliente(tmp_path, rotas, [])
+    with cliente, pytest.raises(AcessoBloqueado, match="HTTP 202"):
+        cliente.obter("https://x.invalid/a")
+
+
+def test_cabecalho_do_aws_waf_e_desafio(tmp_path: Path) -> None:
+    rotas = {
+        "https://x.invalid/a": [
+            httpx.Response(405, text="x", headers={"x-amzn-waf-action": "captcha"})
+        ]
+    }
+    cliente, _ = _cliente(tmp_path, rotas, [])
+    with cliente, pytest.raises(AcessoBloqueado):
+        cliente.obter("https://x.invalid/a")
+
+
+def test_202_com_corpo_nao_e_desafio(tmp_path: Path) -> None:
+    rotas = {"https://x.invalid/a": [httpx.Response(202, text="aceito")]}
+    cliente, _ = _cliente(tmp_path, rotas, [])
+    with cliente:
+        assert cliente.obter("https://x.invalid/a").text == "aceito"
+
+
+def test_robots_com_desafio_bloqueia_o_dominio_sem_pedir_a_pagina(tmp_path: Path) -> None:
+    rotas = {
+        "https://x.invalid/robots.txt": [httpx.Response(202, content=b"")],
+        "https://x.invalid/a": [httpx.Response(200, text="não deveria ser lido")],
+    }
+    cliente, pedidos = _cliente(tmp_path, rotas, [])
+    with cliente:
+        for _ in range(2):
+            with pytest.raises(AcessoBloqueado, match="robots.txt"):
+                cliente.obter("https://x.invalid/a")
+    assert [p.url.path for p in pedidos] == ["/robots.txt"]
