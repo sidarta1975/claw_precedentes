@@ -22,6 +22,10 @@ class AcessoProibido(RuntimeError):
     """O robots.txt do domínio não permite o endereço."""
 
 
+class AcessoBloqueado(AcessoProibido):
+    """O site respondeu com um desafio anti-robô (bloqueio que nunca se contorna)."""
+
+
 class FalhaDeAcesso(RuntimeError):
     """O endereço não respondeu depois de todas as tentativas."""
 
@@ -140,7 +144,15 @@ class ClienteHttp:
         """GET educado. Levanta ``AcessoProibido`` ou ``FalhaDeAcesso``."""
         if not self._robots_do(url).can_fetch(self.agente, url):
             raise AcessoProibido(url)
-        return self._tentar(url)
+        resposta = self._tentar(url)
+        if _e_desafio(resposta):
+            raise AcessoBloqueado(f"{url} (HTTP {resposta.status_code}, desafio anti-robô)")
+        return resposta
+
+
+def _e_desafio(resposta: httpx.Response) -> bool:
+    valor: str = resposta.headers.get("cf-mitigated", "")
+    return valor.strip().lower() == "challenge"
 
 
 def _retry_after(resposta: httpx.Response, padrao: float) -> float:

@@ -2,7 +2,7 @@ import pytest
 
 from claw_precedentes import __version__, cli
 from claw_precedentes.cli import main
-from claw_precedentes.coleta.http import AcessoProibido, FalhaDeAcesso
+from claw_precedentes.coleta.http import AcessoBloqueado, AcessoProibido, FalhaDeAcesso
 
 
 def test_versao(capsys: pytest.CaptureFixture[str]) -> None:
@@ -21,6 +21,7 @@ def test_sem_comando_falha() -> None:
     ("erro", "trecho"),
     [
         (AcessoProibido("https://x.invalid/api/a"), "robots.txt do site proíbe"),
+        (AcessoBloqueado("https://x.invalid/a (HTTP 403, desafio anti-robô)"), "bloqueia"),
         (FalhaDeAcesso("https://x.invalid/a: HTTP 404"), "não respondeu como esperado"),
     ],
 )

@@ -3,7 +3,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from claw_precedentes.coleta.http import AcessoProibido, ClienteHttp, FalhaDeAcesso
+from claw_precedentes.coleta.http import AcessoBloqueado, AcessoProibido, ClienteHttp, FalhaDeAcesso
 from claw_precedentes.config import Config
 
 
@@ -114,3 +114,22 @@ def test_config_maior_que_crawl_delay(tmp_path: Path) -> None:
         cliente.obter("https://x.invalid/a")
     assert len(esperas) == 1
     assert 2.0 <= esperas[0] <= 5.0
+
+
+def test_desafio_anti_robo_e_bloqueio(tmp_path: Path) -> None:
+    rotas = {
+        "https://x.invalid/a": [
+            httpx.Response(403, headers={"cf-mitigated": "challenge"}, text="Enable JavaScript")
+        ]
+    }
+    cliente, pedidos = _cliente(tmp_path, rotas, [])
+    with cliente, pytest.raises(AcessoBloqueado, match="desafio anti-robô"):
+        cliente.obter("https://x.invalid/a")
+    assert sum(p.url.path == "/a" for p in pedidos) == 1
+    assert issubclass(AcessoBloqueado, AcessoProibido)
+
+
+def test_403_sem_desafio_nao_e_bloqueio(tmp_path: Path) -> None:
+    cliente, _ = _cliente(tmp_path, {"https://x.invalid/a": [httpx.Response(403)]}, [])
+    with cliente:
+        assert cliente.obter("https://x.invalid/a").status_code == 403

@@ -10,7 +10,12 @@ from collections.abc import Sequence
 from claw_precedentes import __version__
 from claw_precedentes.banco.conexao import abrir, abrir_para_migracao
 from claw_precedentes.banco.migracoes import aplicar
-from claw_precedentes.coleta.http import AcessoProibido, ClienteHttp, FalhaDeAcesso
+from claw_precedentes.coleta.http import (
+    AcessoBloqueado,
+    AcessoProibido,
+    ClienteHttp,
+    FalhaDeAcesso,
+)
 from claw_precedentes.config import Config, carregar_config
 from claw_precedentes.fontes import stj_precedentes_qualificados as stj
 from claw_precedentes.registro_log import configurar_log
@@ -47,6 +52,8 @@ def _iniciar_banco(_: argparse.Namespace) -> int:
 
 def mensagem_de_acesso(erro: AcessoProibido | FalhaDeAcesso) -> str:
     """Mensagem curta, em português, para a fonte pulada por falha de acesso."""
+    if isinstance(erro, AcessoBloqueado):
+        return f"STJ pulado: o site bloqueia acesso automático em {erro}"
     if isinstance(erro, AcessoProibido):
         return f"STJ pulado: o robots.txt do site proíbe o endereço {erro}"
     return f"STJ pulado: o site não respondeu como esperado ({erro})"
