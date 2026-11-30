@@ -89,6 +89,13 @@ class Linha:
     numero_linha: int  # linha física do arquivo onde o registro começa
     campos: dict[str, str] | None
     erro: str | None
+    valores: tuple[str, ...] = ()
+
+    def impressao(self) -> str:
+        """SHA-256 do JSON da linha (campos com nomes; sem cabeçalho, os valores lidos)."""
+        conteudo: object = self.campos if self.campos is not None else list(self.valores)
+        serial = json.dumps(conteudo, ensure_ascii=False, sort_keys=True)
+        return "sha256:" + hashlib.sha256(serial.encode("utf-8")).hexdigest()
 
 
 def _chave(texto: str) -> str:
@@ -358,9 +365,10 @@ def ler_linhas(texto: str, separador: str) -> tuple[list[str], Iterator[Linha]]:
                     inicio,
                     None,
                     f"{len(valores)} campos, esperado {len(cabecalho)}",
+                    tuple(valores),
                 )
                 continue
-            yield Linha(inicio, dict(zip(cabecalho, valores, strict=True)), None)
+            yield Linha(inicio, dict(zip(cabecalho, valores, strict=True)), None, tuple(valores))
 
     return cabecalho, linhas()
 
@@ -384,6 +392,19 @@ def _registrar_fonte(conexao: sqlite3.Connection) -> None:
             json.dumps({"robots_txt": True, "intervalo": "maior entre config e Crawl-Delay"}),
         ),
     )
+
+
+def _rejeicao_ja_registrada(
+    conexao: sqlite3.Connection, tipo_evento: str, numero_linha: int, impressao: str
+) -> bool:
+    """Já existe evento do mesmo tipo, fonte, número de linha e conteúdo da linha."""
+    achado = conexao.execute(
+        "SELECT 1 FROM evento WHERE tipo_evento = ? AND fonte_id = ?"
+        " AND json_extract(dados_json, '$.linha') = ?"
+        " AND json_extract(dados_json, '$.sha256_linha') = ? LIMIT 1",
+        (tipo_evento, FONTE_ID, numero_linha, impressao),
+    ).fetchone()
+    return achado is not None
 
 
 def _descrever_erro(erro: Exception) -> str:
@@ -444,19 +465,25 @@ def coletar(
             if rejeicao is not None:
                 contagens["linhas_com_erro"] += 1
                 erros.append({"linha": linha.numero_linha, "motivo": rejeicao.motivo})
-                gravar_evento(
-                    conexao,
-                    rejeicao.tipo_evento,
-                    {
-                        "linha": linha.numero_linha,
-                        "motivo": rejeicao.motivo,
-                        "url": url_csv,
-                        **rejeicao.dados,
-                    },
-                    exec_id,
-                    fonte_id=FONTE_ID,
-                    captura_id=captura.id,
-                )
+                impressao = linha.impressao()
+                if not _rejeicao_ja_registrada(
+                    conexao, rejeicao.tipo_evento, linha.numero_linha, impressao
+                ):
+                    contagens["eventos_erro_novos"] += 1
+                    gravar_evento(
+                        conexao,
+                        rejeicao.tipo_evento,
+                        {
+                            "linha": linha.numero_linha,
+                            "sha256_linha": impressao,
+                            "motivo": rejeicao.motivo,
+                            "url": url_csv,
+                            **rejeicao.dados,
+                        },
+                        exec_id,
+                        fonte_id=FONTE_ID,
+                        captura_id=captura.id,
+                    )
             if contagens["linhas_lidas"] % PONTO_A_CADA == 0:
                 conexao.commit()
                 execucao.ponto(

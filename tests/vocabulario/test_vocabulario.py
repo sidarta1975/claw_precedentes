@@ -92,3 +92,18 @@ def test_situacao_sem_tabela() -> None:
     assert v.converter_situacao("STJ", "qualquer") is None
     with pytest.raises(v.ValorForaDoVocabulario):
         v.converter_situacao("TST", "x")
+
+
+def test_situacao_stj() -> None:
+    tabela = json.loads((v.PASTA / "conversao_situacao.json").read_text(encoding="utf-8"))
+    stj = tabela["familias"]["STJ"]
+    status = v.carregar("precedent_status")
+    assert len(stj) == 26
+    for literal, valor in stj.items():
+        if valor is not None:
+            assert status.contem(valor), literal
+            assert v.converter_situacao("STJ", literal) == valor
+    assert v.converter_situacao("STJ", "Cancelada") == "cancelado"
+    assert v.converter_situacao("STJ", "Cancelado") == "cancelado"
+    assert "Vinculada a Tema" in stj
+    assert v.converter_situacao("STJ", "Vinculada a Tema") is None

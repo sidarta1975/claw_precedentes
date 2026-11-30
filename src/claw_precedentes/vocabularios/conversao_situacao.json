@@ -1,7 +1,35 @@
 {
-  "versao": "1.0",
-  "origem": "claw_precedentes",
+  "versao": "1.1",
+  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30",
+  "observacao": "null = a situação não diz se há tese em vigor (controvérsia ligada a tema, sem processo, prejudicada, pedido de suspensão sem tese); fica sem precedent_status",
   "familias": {
-    "STJ": {}
+    "STJ": {
+      "Trânsito em Julgado": "vigente",
+      "Acórdão Publicado": "vigente",
+      "Acórdão Publicado - RE Pendente": "vigente",
+      "Mérito Julgado": "vigente",
+      "Não cabimento do recurso especial, com fixação de tese negativa": "vigente",
+      "Relevância reconhecida com reafirmação de jurisprudência": "vigente",
+      "Afetado": "afetado",
+      "Em Afetação": "afetado",
+      "Em Julgamento": "afetado",
+      "Pendente": "afetado",
+      "Admitido": "afetado",
+      "Relevância reconhecida": "afetado",
+      "Afetado - Possível Revisão de Tese": "afetado",
+      "Sobrestado": "suspenso",
+      "Sobrestada": "suspenso",
+      "Suspensão deferida": "suspenso",
+      "Cancelada": "cancelado",
+      "Cancelado": "cancelado",
+      "Revisado": "revisado",
+      "Vinculada a Tema": null,
+      "Vinculada a tema repetitivo": null,
+      "Sem processo vinculado": null,
+      "Sem Processo Vinculado": null,
+      "Prejudicada": null,
+      "Suspensão indeferida": null,
+      "Finalizada determinação de suspensão": null
+    }
   }
 }

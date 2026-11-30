@@ -85,6 +85,7 @@ def _executar_coleta_stj(args: argparse.Namespace) -> int:
         "versoes_novas",
         "mudancas_situacao",
         "linhas_com_erro",
+        "eventos_erro_novos",
     ):
         print(f"{chave}: {contagens.get(chave, 0)}")
     print(f"relatório: {destino}")

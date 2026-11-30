@@ -406,3 +406,60 @@ def test_cabecalho_errado_nao_grava(ambiente: Ambiente) -> None:
         stj.coletar(conexao, pasta, cliente)
     assert _contar(conexao) == {"enunciado": 0, "versao_enunciado": 0, "evento": 0}
     assert _ultimo_erro(conexao)[0] == "ERRO"
+
+
+def _eventos(conexao: sqlite3.Connection, tipo: str) -> list[dict[str, object]]:
+    return [
+        json.loads(r[0])
+        for r in conexao.execute(
+            "SELECT dados_json FROM evento WHERE tipo_evento = ? ORDER BY id", (tipo,)
+        )
+    ]
+
+
+def test_eventos_de_erro_nao_se_repetem(ambiente: Ambiente) -> None:
+    conexao, pasta, fonte, cliente = ambiente
+    fonte.csv += b"7;Tema;99\r\n" + ("8;Outro;5" + ";" * 18 + "\r\n").encode()
+    fonte.csv += ("9;Tema;1001" + ";" * 5 + "Q;T" + ";" * 12 + "\r\n").encode()
+    primeira = stj.coletar(conexao, pasta, cliente)
+    assert primeira["contagens"]["eventos_erro_novos"] == 3
+    total = conexao.execute("SELECT COUNT(*) FROM evento").fetchone()[0]
+    segunda = stj.coletar(conexao, pasta, cliente)
+    assert segunda["contagens"]["linhas_com_erro"] == 3
+    assert segunda["contagens"].get("eventos_erro_novos", 0) == 0
+    assert conexao.execute("SELECT COUNT(*) FROM evento").fetchone()[0] == total
+    for dados in _eventos(conexao, "QUEBRA_COLETA") + _eventos(conexao, "DUPLICIDADE"):
+        assert str(dados["sha256_linha"]).startswith("sha256:")
+
+
+def test_evento_de_erro_novo_quando_linha_muda(ambiente: Ambiente) -> None:
+    conexao, pasta, fonte, cliente = ambiente
+    fonte.csv += ("8;Outro;5" + ";" * 18 + "\r\n").encode()
+    stj.coletar(conexao, pasta, cliente)
+    fonte.trocar("8;Outro;5", "8;Outro;6")
+    resultado = stj.coletar(conexao, pasta, cliente)
+    assert resultado["contagens"]["eventos_erro_novos"] == 1
+    linhas = [d["linha"] for d in _eventos(conexao, "QUEBRA_COLETA")]
+    assert len(linhas) == 2
+    assert linhas[0] == linhas[1]
+
+
+def test_evento_de_erro_novo_quando_numero_da_linha_muda(ambiente: Ambiente) -> None:
+    conexao, pasta, fonte, cliente = ambiente
+    quebrada = ("8;Outro;5" + ";" * 18 + "\r\n").encode()
+    original = fonte.csv
+    fonte.csv = original + quebrada
+    stj.coletar(conexao, pasta, cliente)
+    fonte.csv = original + b"\r\n" + quebrada
+    resultado = stj.coletar(conexao, pasta, cliente)
+    assert resultado["contagens"]["eventos_erro_novos"] == 1
+
+
+def test_impressao_da_linha() -> None:
+    a = stj.Linha(2, {"x": "1", "y": "2"}, None, ("1", "2"))
+    b = stj.Linha(9, {"y": "2", "x": "1"}, None, ("1", "2"))
+    c = stj.Linha(2, {"x": "1", "y": "3"}, None, ("1", "3"))
+    d = stj.Linha(2, None, "3 campos, esperado 2", ("1", "2", "3"))
+    assert a.impressao() == b.impressao()
+    assert a.impressao() != c.impressao()
+    assert d.impressao() != a.impressao()
