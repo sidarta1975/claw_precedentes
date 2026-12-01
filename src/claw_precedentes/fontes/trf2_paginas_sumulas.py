@@ -1,4 +1,4 @@
-"""Leitura comum das páginas de súmulas do portal do TRF2 (Drupal): TRF2 e TRU da 2ª Região.
+"""Leitura comum de páginas de súmulas em blocos "título + parágrafos" (TRF2, TRU2 e TJDFT).
 
 As duas páginas têm o mesmo formato: o corpo da página (``field--name-body`` ou
 ``field-content text-formatted``) traz, para cada súmula, um bloco de título ("Súmula nº <n>",
@@ -7,8 +7,10 @@ As duas páginas têm o mesmo formato: o corpo da página (``field--name-body`` 
 Regra de texto (``html_v1`` + pontas), igual em todos os itens:
 - parágrafos do verbete juntados com ``\\n``;
 - parágrafo que começa por rótulo em negrito ("<strong>OBSERVAÇÃO:</strong>",
-  "<strong>CANCELADA:</strong>") é nota: vai para ``campos_fonte_json.notas``;
-- marca de situação: no título ("- CANCELADA", "– Cancelada") ou no começo do verbete
+  "<strong>CANCELADA:</strong>") ou em itálico ("<em>Observação</em>:") é nota: vai para
+  ``campos_fonte_json.notas``;
+- marca de situação: no título ("- CANCELADA", "– Cancelada", "(cancelada)", "(alterada -
+  vd. súmula 20)", literal) ou no começo do verbete
   ("(CANCELADA)") sai do texto e vira a situação; verbete que é só a notícia do cancelamento
   ("Cancelada na sessão …") fica sem texto, e a notícia vai para as notas;
 - as referências de processo e de publicação que o tribunal põe no mesmo parágrafo do
@@ -51,10 +53,13 @@ CORTE_PONTAS = "espaço, espaço inseparável (U+00A0), tabulação, CR e LF no 
 
 _BLOCO = re.compile(r"(?is)<(h[1-6]|p)\b[^>]*>(.*?)</\1>")
 _TITULO = re.compile(
-    r"^Súmula\s+(?:n[º°o.]\s*)?(\d+)\s*(?:[-–]\s*(CANCELADA|Cancelada|REVOGADA|Revogada))?$"
+    r"^Súmula\s+(?:n[º°o.]\s*)?(\d+)\s*"
+    r"(?:[-–]\s*(CANCELADA|Cancelada|REVOGADA|Revogada)|\(([^()]+)\))?$"
 )
 _TITULO_BRUTO = re.compile(r"Súmula\s+(?:n[º°o.]\s*)?\d+")
-_NOTA = re.compile(r"(?is)^\s*<strong>\s*([^<]{1,40}?:)\s*</strong>")
+_NOTA = re.compile(
+    r"(?is)^\s*(?:<strong>\s*([^<]{1,40}?:)\s*</strong>|<em>\s*([^<]{1,40}?)\s*</em>\s*:)"
+)
 _MARCA_INICIO = re.compile(r"^\((CANCELADA|REVOGADA)\)\s*")
 _SO_CANCELAMENTO = re.compile(r"^(Cancelada|Revogada)\b")
 
@@ -106,8 +111,12 @@ def _corpo(fonte: str) -> str:
     if primeiro is None:
         raise FonteInvalida("página sem título 'Súmula <n>'")
     inicio = max(
-        fonte.rfind("field--name-body", 0, primeiro.start()),
-        fonte.rfind("field-content text-formatted", 0, primeiro.start()),
+        fonte.rfind(marcador, 0, primeiro.start())
+        for marcador in (
+            "field--name-body",
+            "field-content text-formatted",
+            "parent-fieldname-text",
+        )
     )
     if inicio < 0:
         raise FonteInvalida("corpo da página não encontrado")
@@ -123,7 +132,7 @@ def ler_pagina(fonte: str) -> list[SumulaLida]:
         limpo = _limpo(bruto).strip()
         titulo = _TITULO.match(limpo)
         if titulo is not None:
-            marca = titulo.group(2).upper() if titulo.group(2) else None
+            marca = titulo.group(2).upper() if titulo.group(2) else titulo.group(3)
             atual = SumulaLida(len(sumulas) + 1, int(titulo.group(1)), limpo, marca)
             sumulas.append(atual)
             continue
