@@ -11,7 +11,7 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | Peça | Onde está | Estado | Medição |
 |---|---|---|---|
 | Plano versão 4 | `docs/plano_claw_precedentes_v4_2026-11-28.md` | aguardando deliberação do comitê | — |
-| Briefs 001 a 018, 027, 028 e 030 | `docs/briefs/` | executados (007 encerrado na fase 1; 018 com parada no TRF2) | 358 testes, GATE VERDE |
+| Briefs 001 a 019, 027, 028 e 030 | `docs/briefs/` | executados (007 encerrado na fase 1; 018 e 019 com parada: PDF em tabela) | 379 testes, GATE VERDE |
 | Banco append-only | `src/claw_precedentes/banco/` | pronto | — |
 | Contrato do identificador | `docs/contrato_identificador_v1.md` | versão 1.1 | — |
 | Memória dos sites (brief 027) | `registro.py`: `conferir_estrutura`, `fechar_memoria` | pronto em todas as fontes | 2 rodadas reais, 0 eventos falsos |
@@ -73,6 +73,14 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TRU5 | teses | página do JEF/TRF5 (número do processo) | 156 | — | `CERTIFICADO_COM_RESSALVAS` |
 | TRU6 | teses | página de teses e representativos do TRF6 | 19 (1 suspensa) | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TRU1, TRU3, TRU4 | súmulas e teses | sites do TRF1, TRF3 e TRF4 | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt, sem resposta, robots.txt) |
+| TJSC | súmulas | tabela da página oficial | 68 (7 revogadas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJBA | súmulas | página do NUGEPNAC | 17 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJDFT | súmulas, IRDR, IAC | páginas oficiais (regra tjdft_v1) | 29, 22, 1 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJCE | súmulas | PDF oficial comentado (regra tjce_v1) | 72 (7 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJMS | súmulas, IRDR, IAC | páginas oficiais | 4, 21, 1 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJSC, TJES | IRDR, IAC (e súmulas da TJES) | PDFs em tabela | — | — | parada do brief 019 (PDF em tabela) |
+| TJGO, TJPE, TJMA (súmulas) | — | — | — | — | `SEM_COLETA_AUTOMATICA` (anti-robô, robots.txt, Turnstile) |
+| TJMT, TJPA, TJBA (IRDR/IAC), TJMA (IRDR), TJCE (IRDR) | — | — | — | — | pendência técnica do brief 019 (API GraphQL, portal JS, formulário, texto fora do HTML, imagem) |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
@@ -106,7 +114,8 @@ Fila de briefs em `docs/fila_briefs.md` (briefs 013 a 033), processada em modo a
 - Tabela de situação do STJ e lista de valores de `tipoPrecedente`: preencher depois da primeira coleta real (2026-11-29).
 - Súmulas do STJ: sem fonte automática; caminhos sem contornar o bloqueio são pedido ao STJ ou Pangea/BNP (2026-11-30).
 - Nova tentativa única dos repetitivos do TST e releitura única do `robots.txt` do TSE, juntas, em outro dia a decidir pelo dono (2026-11-30).
-- Parada do brief 018: IRDR e IAC do TRF2 (regra por posição, tabela sem texto ou Pangea/BNP) (2026-12-01).
+- Parada dos briefs 018 e 019: PDF em tabela de várias colunas (TRF2, TJSC, TJES) — regra por posição, só dados sem texto, ou Pangea/BNP (2026-12-01).
+- Pendências técnicas do brief 019: TJMT (GraphQL), TJPA (portal JS), TJBA IRDR/IAC (formulário), TJMA IRDR (texto fora do HTML), TJCE IRDR (imagem) (2026-12-01).
 - Representativos de controvérsia da TRU6 e enunciados das Turmas Recursais da 6ª Região: fora do escopo do brief 018 (2026-12-01).
 - Exportação (brief 029): ignorar versões marcadas com REVISAO_HUMANA "erro de extração corrigido" (2026-12-01).
 - Súmulas do STM: conferir as 18 com o Pangea/BNP (2026-12-01).

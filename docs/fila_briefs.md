@@ -13,7 +13,7 @@ Ordem alterada pelo dono em 2026-12-01: 027, 028 e 030 antes de retomar o 018. P
 | 7 | 028 | Comando de situação e cópia de segurança | feito (prova real em pasta temporária); restauração no destino definitivo aguardando: destino_copia definido pelo dono |
 | 8 | 030 | Execução periódica | feito (rodada real 1h04min, 0 falhas); instalação do LaunchAgent é do dono |
 | 9 | 018 | Onda 5: TRF6, TRF5, TRF2 e TRUs | feito, com parada: TRF2 IRDR/IAC (PDF com campos fora de ordem — regra por posição, só a tabela sem texto, ou esperar o Pangea/BNP?); coletados TRF6 IRDR/IAC, TRF5 IRDR/IAC, súmulas do TRF2 e da TRU2, teses da TRU5 e da TRU6 |
-| 10 | 019 | Onda 6: TJs de médio porte | pendente |
+| 10 | 019 | Onda 6: TJs de médio porte | feito, com parada: PDF em tabela (TJSC IRDR/IAC, TJES); coletados TJSC, TJBA, TJDFT, TJCE e TJMS; TJGO, TJPE e súmulas da TJMA bloqueados; TJMT, TJPA, TJBA IRDR/IAC, TJMA IRDR e TJCE IRDR como pendência técnica |
 | 11 | 020 | Onda 7: TRTs de médio porte | pendente |
 | 12 | 021 | Onda 8: TJs de pequeno porte | pendente |
 | 13 | 022 | Onda 8: TRTs de pequeno porte | pendente |
@@ -28,4 +28,5 @@ Ordem alterada pelo dono em 2026-12-01: 027, 028 e 030 antes de retomar o 018. P
 
 ## Paradas em aberto
 
+- **019, PDF em tabela de várias colunas (TJSC IRDR/IAC; TJES súmulas, IRDR e IAC; vale também para o TRF2 do 018):** o `pypdf` entrega as colunas em sequência, sem fronteira. Opções: (a) regra de extração por posição; (b) só número, processo e situação, sem texto; (c) esperar o Pangea/BNP. Detalhes em `docs/execucao/execucao_brief_019.md`.
 - **018, IRDR e IAC do TRF2:** os PDFs de controle (uma página cada) saem do `pypdf` com os campos de temas diferentes fora de ordem. Opções: (a) aprovar regra de extração por posição; (b) coletar só a tabela de IRDR suscitados, sem texto; (c) esperar o Pangea/BNP (brief 032). Detalhes em `docs/execucao/execucao_brief_018.md`.
