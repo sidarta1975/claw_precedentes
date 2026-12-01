@@ -3,7 +3,11 @@ name = "claw-precedentes"
 version = "0.1.0"
 description = "Coletor nacional de precedentes: súmulas, teses e orientações de todos os tribunais"
 requires-python = ">=3.11,<3.14"
-dependencies = ["httpx>=0.27", "pypdf==7.2.0"]
+dependencies = [
+    "httpx>=0.27",
+    "pypdf==7.2.0",
+    "truststore>=0.10.5",
+]
 
 [project.optional-dependencies]
 dev = ["ruff", "mypy", "pytest"]

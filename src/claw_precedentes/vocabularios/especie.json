@@ -1,5 +1,5 @@
 {
-  "versao": "1.0",
+  "versao": "1.1",
   "origem": "claw_precedentes",
   "valores": [
     {
@@ -85,7 +85,7 @@
     {
       "codigo": "ENUNCIADO",
       "nome": "Enunciado",
-      "numera_por_orgao": false
+      "numera_por_orgao": true
     },
     {
       "codigo": "TESE",

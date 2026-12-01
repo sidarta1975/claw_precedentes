@@ -388,3 +388,46 @@ def registrar_versao(
         resultado.mudanca_situacao = True
         resultado.eventos.append("MUDANCA_SITUACAO")
     return resultado
+
+
+MOTIVO_ERRO_EXTRACAO = "erro de extração corrigido"
+
+
+def marcar_erro_de_extracao(
+    conexao: sqlite3.Connection, versao_errada: int, versao_correta: int, execucao_id: str
+) -> bool:
+    """Grava REVISAO_HUMANA para a versão errada (uma vez só); devolve se gravou.
+
+    As duas versões precisam ser do mesmo enunciado, e a correta precisa ser posterior.
+    A exportação ignora versões marcadas assim (``versao_id_errada`` no evento).
+    """
+    linhas = {
+        int(i): str(e)
+        for i, e in conexao.execute(
+            "SELECT id, external_id FROM versao_enunciado WHERE id IN (?, ?)",
+            (versao_errada, versao_correta),
+        )
+    }
+    if len(linhas) != 2 or linhas[versao_errada] != linhas[versao_correta]:
+        raise ValueError("as duas versões precisam existir e ser do mesmo enunciado")
+    if versao_correta <= versao_errada:
+        raise ValueError("a versão correta precisa ser posterior à errada")
+    ja = conexao.execute(
+        "SELECT 1 FROM evento WHERE tipo_evento = 'REVISAO_HUMANA'"
+        " AND json_extract(dados_json, '$.versao_id_errada') = ? LIMIT 1",
+        (versao_errada,),
+    ).fetchone()
+    if ja is not None:
+        return False
+    gravar_evento(
+        conexao,
+        "REVISAO_HUMANA",
+        {
+            "motivo": MOTIVO_ERRO_EXTRACAO,
+            "versao_id_errada": versao_errada,
+            "versao_id_correta": versao_correta,
+        },
+        execucao_id,
+        external_id=linhas[versao_errada],
+    )
+    return True

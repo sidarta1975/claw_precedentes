@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import logging
 import random
+import ssl
 import time
 from collections.abc import Callable
 from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 import httpx
+import truststore
 
 from claw_precedentes import __version__
 from claw_precedentes.config import Config
@@ -23,6 +25,14 @@ log = logging.getLogger(__name__)
 ESPERAS_S = (1.0, 2.0, 4.0)
 MAX_REDIRECIONAMENTOS = 5
 _REDIRECIONAMENTOS = frozenset({301, 302, 303, 307, 308})
+
+
+def contexto_tls() -> ssl.SSLContext:
+    """Contexto TLS com os certificados do sistema (truststore), sempre verificando."""
+    contexto = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    contexto.check_hostname = True
+    contexto.verify_mode = ssl.CERT_REQUIRED
+    return contexto
 
 
 class AcessoProibido(RuntimeError):
@@ -78,6 +88,7 @@ class ClienteHttp:
         if dominio not in self._clientes:
             self._clientes[dominio] = httpx.Client(
                 headers={"User-Agent": self.agente},
+                verify=contexto_tls(),
                 timeout=60.0,
                 follow_redirects=False,
                 limits=httpx.Limits(max_connections=1),

@@ -295,3 +295,13 @@ def test_intervalo_proprio_do_dominio(tmp_path: Path) -> None:
     assert len(esperas) == 3
     assert 10.0 <= esperas[0] <= 15.0
     assert all(2.0 <= e <= 5.0 for e in esperas[1:])
+
+
+def test_contexto_tls_verifica_sempre() -> None:
+    import ssl
+
+    from claw_precedentes.coleta.http import contexto_tls
+
+    contexto = contexto_tls()
+    assert contexto.verify_mode == ssl.CERT_REQUIRED
+    assert contexto.check_hostname is True

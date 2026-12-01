@@ -33,6 +33,16 @@ def test_oj_com_orgao() -> None:
     assert formar("TST", "OJ", "1", orgao="SDI1") != formar("TST", "OJ", "1", orgao="SDI-2")
 
 
+def test_enunciado_numera_por_orgao_desde_a_versao_1_1() -> None:
+    assert formar("TNU", "ENUNCIADO", "1", orgao="QO") == "TNU:ENUNCIADO:QO:1"
+    assert formar("TJSP", "ENUNCIADO", "1", orgao="Turma Unif") != formar(
+        "TJSP", "ENUNCIADO", "1", orgao="Colégio Cível"
+    )
+    assert ler("TNU:ENUNCIADO:QO:1") == PartesIdentificador("TNU", "ENUNCIADO", "QO", "1", False)
+    with pytest.raises(IdentificadorInvalido):
+        formar("TNU", "ENUNCIADO", "1")
+
+
 def test_adi_e_adpf_diferentes() -> None:
     assert formar("STF", "ADI", "1234") != formar("STF", "ADPF", "1234")
 
@@ -55,7 +65,7 @@ def test_numero_invalido(texto: str) -> None:
 
 def test_ida_e_volta_todas_especies() -> None:
     for valor in carregar("especie").valores:
-        orgao = "SDI1" if valor.codigo == "OJ" else None
+        orgao = "SDI1" if valor.codigo in ("OJ", "ENUNCIADO") else None
         ext = formar("STJ", valor.codigo, "7", orgao=orgao)
         assert ler(ext) == PartesIdentificador("STJ", valor.codigo, orgao, "7", False)
         ext_sn = formar_sem_numero("STJ", valor.codigo, date(2026, 9, 3), HASH, orgao=orgao)

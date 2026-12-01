@@ -273,6 +273,25 @@ def _reconverter_situacao(args: argparse.Namespace) -> int:
     return 0
 
 
+def _marcar_erro_extracao(args: argparse.Namespace) -> int:
+    config = carregar_config()
+    configurar_log(config)
+    _preparar_banco(config)
+    conexao = abrir(config.pasta_dados / NOME_BANCO)
+    try:
+        modulo, fonte = "revisao", "erro-de-extracao"
+        exec_id = execucao.iniciar(conexao, modulo, fonte)
+        gravou = registro.marcar_erro_de_extracao(
+            conexao, args.versao_errada, args.versao_correta, exec_id
+        )
+        conexao.commit()
+        execucao.concluir(conexao, exec_id, modulo, fonte, {"eventos_novos": int(gravou)})
+    finally:
+        conexao.close()
+    print(f"versão {args.versao_errada}: {'marcada' if gravou else 'já estava marcada'}")
+    return 0
+
+
 def montar_parser() -> argparse.ArgumentParser:
     """Monta o parser com os subcomandos disponíveis."""
     parser = argparse.ArgumentParser(prog="claw_precedentes")
@@ -287,6 +306,13 @@ def montar_parser() -> argparse.ArgumentParser:
     )
     p_reconv.add_argument("tribunal", help="court_name, por exemplo TST")
     p_reconv.set_defaults(funcao=_reconverter_situacao)
+    p_erro = sub.add_parser(
+        "marcar-erro-extracao",
+        help="grava REVISAO_HUMANA 'erro de extração corrigido' numa versão errada",
+    )
+    p_erro.add_argument("versao_errada", type=int, help="id da versão errada")
+    p_erro.add_argument("versao_correta", type=int, help="id da versão que a corrige")
+    p_erro.set_defaults(funcao=_marcar_erro_extracao)
     p_coletar = sub.add_parser("coletar", help="coleta uma fonte")
     fontes = p_coletar.add_subparsers(dest="fonte", required=True)
     p_stj = fontes.add_parser(stj.FONTE_ID, help="STJ dados abertos: precedentes qualificados")
