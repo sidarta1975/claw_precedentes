@@ -1,0 +1,11 @@
+{
+ "IRDR": [
+  ["BOLETIM DE DEMANDAS REPETITIVAS | EXEMPLO", "LEVANTAMENTO DO", "QUANTITATIVO DE IRDRs", "Atualizado em 23/10/2026"],
+  ["LEVANTAMENTO DO QUANTITATIVO DE IRDRs   |   2015 a 2026", "IRDR 2015", "0800001-11.2015.4.05.8300", "Situação ADMITIDO", "Questão submetida a", "julgamento", "Questão inventada um, primeira linha", "e segunda linha.", "Tese", "Tese inventada um, que continua", "na linha seguinte.", "Data da suscitação 22/07/2015", "Data do trânsito em", "julgado 08/11/2021", " ", "IRDR 2016", "0800002-22.2016.4.05.0000", "Situação INADMITIDO", "Questão submetida a", "julgamento", "Questão inventada dois que atravessa"],
+  ["LEVANTAMENTO DO QUANTITATIVO DE IRDRs   |   2015 a 2026", "a página.", "Data da suscitação 21/03/2016", "Data da decisão de não", "conhecimento do IRDR 05/09/2018", " ", "0800003-33.2016.4.05.0000", "Situação PENDENTE DE ANÁLISE", "Questão submetida a", "julgamento", "Questão inventada três.", "Data da inadmissão", "Observações", "NUGEPNAC", "Anotação inventada.", " ", "0800003-33.2016.4.05.0000", "Situação INADMITIDO", "Questão submetida a", "julgamento", "Questão inventada três de novo.", " ", "0000004.44.2025.4.05.0000", "Situação NÃO CONHECIDO", "Questão submetida a", "julgamento", "Questão inventada quatro.", "Data da suscitação 24/10/2025"]
+ ],
+ "IAC": [
+  ["BOLETIM DE DEMANDAS REPETITIVAS | EXEMPLO", "LEVANTAMENTO DO", "QUANTITATIVO DE IACs", "Atualizado em 23/10/2026"],
+  ["LEVANTAMENTO DO QUANTITATIVO DE IACs   |   2019 a 2026", "IAC 2019", "IAC Nº 1", "Situação ACÓRDÃO PUBLICADO (MÉRITO)", "Processo Paradigma 0800010-47.2018.4.05.8300", "Questão submetida a", "julgamento", "Questão inventada do IAC um.", "Tese firmada", "Tese inventada do IAC um.", " ", "Admissão  01/08/2019", "Julgamento  29/01/2020", " ", "IAC 2021", "IAC Nº 3", " ", "Situação PENDENTE DE ANÁLISE", "Processo Paradigma 0000011-96.2008.4.05.8400", "Anotações NUGEPNAC", "Anotação inventada do IAC três."]
+ ]
+}

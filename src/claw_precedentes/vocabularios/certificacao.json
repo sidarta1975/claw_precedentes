@@ -1,5 +1,5 @@
 {
-  "versao": "1.1",
+  "versao": "1.2",
   "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 018; registro do que o banco não guarda",
   "padrao_coletado": "CERTIFICADO_COM_RESSALVAS",
   "observacao": "CERTIFICADO exige conferência com o Pangea/BNP do CNJ (brief 032); até lá toda fonte coletada fica CERTIFICADO_COM_RESSALVAS",
@@ -11,6 +11,7 @@
     {"tribunal": "TRF3", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "tempo esgotado no robots.txt e na página inicial", "verificado_em": "2026-12-01"},
     {"tribunal": "TRF1", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe todos os robôs fora dos buscadores", "verificado_em": "2026-12-01"},
     {"tribunal": "TJRS", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "PDF em /static/, proibido pelo robots.txt", "verificado_em": "2026-12-01"},
-    {"tribunal": "TRF6", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "o portal não tem página de súmulas do tribunal (só teses e súmulas da TRU6)", "verificado_em": "2026-12-01"}
+    {"tribunal": "TRF6", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "o portal não tem página de súmulas do tribunal (só teses e súmulas da TRU6)", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRF5", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "o link 'Súmulas' do portal volta para a página de legislação; nenhuma lista de súmulas nas páginas de jurisprudência e legislação", "verificado_em": "2026-12-01"}
   ]
 }
