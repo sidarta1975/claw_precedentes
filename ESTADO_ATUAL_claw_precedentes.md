@@ -50,6 +50,12 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TRT15 | súmulas | PDF oficial (versão compilada 15/06/2026) | 146 (25 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TRT15 | IRDR, IAC | `pje.trt15.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt 403) |
 | TRT3 | súmulas e teses | páginas oficiais | — | — | parado: estrutura varia por item (brief 016) |
+| TJMG | súmulas | PDF oficial (nov/2026) | 93 (10 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJRS | IRDR | página de temas admitidos | 38 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJRS | IAC | página de temas admitidos | 6 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJRS | súmulas | PDF em /static/ | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt) |
+| TJRJ | todos | `www.tjrj.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (certificado TLS não verificável) |
+| TJPR | IRDR | página de IRDR admitidos | — | — | parado: texto corrido (brief 017) |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
