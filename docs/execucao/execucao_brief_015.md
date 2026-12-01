@@ -98,7 +98,7 @@ Fora isso, nenhum problema.
 - conversões.
 
 ```
-All checks passed!
+285 passed in 5.05s
 GATE VERDE
 ```
 

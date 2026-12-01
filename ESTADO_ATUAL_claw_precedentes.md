@@ -43,6 +43,10 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TRF4 | IAC | lista oficial | 13 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TRF3 | todos | `www.trf3.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (tempo esgotado) |
 | TRF1 | todos | `www.trf1.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt proíbe) |
+| TRT4 | súmulas | página oficial | 142 (35 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRT4 | teses jurídicas prevalecentes | página oficial | 9 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRT1 | todos | `www.trt1.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt 403) |
+| TRT2 | súmulas e teses | página oficial | — | — | parado: recorte por item (brief 016) |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
