@@ -1,6 +1,6 @@
 {
-  "versao": "1.11",
-  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30; marcas do rótulo do PDF de enunciados de súmulas do STJ (VerbetesSTJ.pdf) em 2026-11-30; STF: marcas das listas oficiais de súmulas e súmulas vinculantes e listas de teses de repercussão geral em 2026-11-30; TST: Livro de Súmulas, OJs e PNs (RTF de 26/09/2025), tabelas de IRR, IAC e IRDR do portal do TST em 2026-11-30; STM: marca do cabeçalho da página oficial de súmulas em 2026-11-30; TNU: marcas da lista de súmulas e situação da coleção de temas representativos do CJF em 2026-12-01; TJ: marca do PDF de súmulas do TJSP e títulos das listas de IRDR e IAC do NUGEPNAC em 2026-12-01; TRF: página de súmulas e listas de IRDR e IAC do TRF4 em 2026-12-01; TRT: páginas de súmulas e teses prevalecentes do TRT4 e PDF de súmulas do TRT15 em 2026-12-01",
+  "versao": "1.13",
+  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30; marcas do rótulo do PDF de enunciados de súmulas do STJ (VerbetesSTJ.pdf) em 2026-11-30; STF: marcas das listas oficiais de súmulas e súmulas vinculantes e listas de teses de repercussão geral em 2026-11-30; TST: Livro de Súmulas, OJs e PNs (RTF de 26/09/2025), tabelas de IRR, IAC e IRDR do portal do TST em 2026-11-30; STM: marca do cabeçalho da página oficial de súmulas em 2026-11-30; TNU: marcas da lista de súmulas e situação da coleção de temas representativos do CJF em 2026-12-01; TJ: marca do PDF de súmulas do TJSP e títulos das listas de IRDR e IAC do NUGEPNAC em 2026-12-01; TRF: página de súmulas e listas de IRDR e IAC do TRF4 em 2026-12-01; TRT: páginas de súmulas e teses prevalecentes do TRT4 e PDF de súmulas do TRT15 em 2026-12-01; TJ: páginas de IRDR e IAC admitidos do TJRS e PDF de súmulas do TJMG em 2026-12-01",
   "observacao": "null = a situação não diz se há tese em vigor (controvérsia ligada a tema, sem processo, prejudicada, pedido de suspensão sem tese); fica sem precedent_status",
   "familias": {
     "STJ": {
@@ -66,7 +66,8 @@
     "TJ": {
       "Sem marca de situação no PDF de súmulas do TJSP": "vigente",
       "REVOGADA": "cancelado",
-      "Admitido (lista de incidentes admitidos do TJSP)": "afetado"
+      "Admitido (lista de incidentes admitidos do TJSP)": "afetado",
+      "Sem marca de situação no PDF de súmulas do TJMG": "vigente"
     },
     "TRF": {
       "Sem marca de situação na página do TRF4": "vigente",
@@ -95,6 +96,11 @@
       "admitido": "afetado"
     },
     "TJ": {
+      "cancelado": "cancelado",
+      "alterado": "alterado",
+      "trânsito julgado": "vigente",
+      "acórdão publicado": "vigente",
+      "admitido": "afetado",
       "trânsito em julgado": "vigente",
       "mérito julgado": "vigente",
       "tema cancelado": "cancelado",
