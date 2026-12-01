@@ -16,7 +16,7 @@ Ordem alterada pelo dono em 2026-12-01: 027, 028 e 030 antes de retomar o 018. P
 | 10 | 019 | Onda 6: TJs de médio porte | feito, com parada: PDF em tabela (TJSC IRDR/IAC, TJES); coletados TJSC, TJBA, TJDFT, TJCE e TJMS; TJGO, TJPE e súmulas da TJMA bloqueados; TJMT, TJPA, TJBA IRDR/IAC, TJMA IRDR e TJCE IRDR como pendência técnica |
 | 11 | 020 | Onda 7: TRTs de médio porte | feito (854 enunciados de 8 TRTs, quase todos pelo Pangea; teses do TRT6 pela página oficial; súmulas do TRT6 aguardando o Pangea) |
 | 12 | 021 | Onda 8: TJs de pequeno porte | feito (IRDR da TJPB e da TJAM; TJRN, TJSE e TJAP bloqueados por robots.txt; demais como pendência técnica) |
-| 13 | 022 | Onda 8: TRTs de pequeno porte | pendente |
+| 13 | 022 | Onda 8: TRTs de pequeno porte | feito (309 enunciados de 8 TRTs pelo Pangea; TRT13 e TRT22 bloqueados por robots.txt; TRT16 como pendência técnica) |
 | 14 | 023 | Onda 9: TREs e TJMs | pendente |
 | 15 | 024 | STF: temas sem tese | pendente |
 | 16 | 025 | STF: controle concentrado | pendente |

@@ -11,7 +11,7 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | Peça | Onde está | Estado | Medição |
 |---|---|---|---|
 | Plano versão 4 | `docs/plano_claw_precedentes_v4_2026-11-28.md` | aguardando deliberação do comitê | — |
-| Briefs 001 a 021, 027, 028 e 030 | `docs/briefs/` | executados (007 encerrado na fase 1; 018 e 019 com parada: PDF em tabela) | 385 testes, GATE VERDE |
+| Briefs 001 a 022, 027, 028 e 030 | `docs/briefs/` | executados (007 encerrado na fase 1; 018 e 019 com parada: PDF em tabela) | 385 testes, GATE VERDE |
 | Banco append-only | `src/claw_precedentes/banco/` | pronto | — |
 | Contrato do identificador | `docs/contrato_identificador_v1.md` | versão 1.1 | — |
 | Memória dos sites (brief 027) | `registro.py`: `conferir_estrutura`, `fechar_memoria` | pronto em todas as fontes | 2 rodadas reais, 0 eventos falsos |
@@ -76,6 +76,8 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TRT09, TRT05, TRT12, TRT06, TRT18, TRT10, TRT07, TRT08 | súmulas, teses, IRDR, IAC | Pangea do TRT4 (teses do TRT6 pela página oficial) | 851 + 3 | 10 | `CERTIFICADO_COM_RESSALVAS` |
 | TJPB, TJAM | IRDR | páginas do NUGEP | 19, 11 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJRN, TJSE, TJAP | todos | — | — | — | `SEM_COLETA_AUTOMATICA` (robots.txt) |
+| TRT11, TRT14, TRT17, TRT19, TRT20, TRT21, TRT23, TRT24 | súmulas, teses, IRDR, IAC | Pangea do TRT4 | 309 | 11 | `CERTIFICADO_COM_RESSALVAS` |
+| TRT13, TRT22 | todos | — | — | — | `SEM_COLETA_AUTOMATICA` (robots.txt) |
 | TJSC | súmulas | tabela da página oficial | 68 (7 revogadas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJBA | súmulas | página do NUGEPNAC | 17 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJDFT | súmulas, IRDR, IAC | páginas oficiais (regra tjdft_v1) | 29, 22, 1 | 0 | `CERTIFICADO_COM_RESSALVAS` |
@@ -119,6 +121,7 @@ Fila de briefs em `docs/fila_briefs.md` (briefs 013 a 033), processada em modo a
 - Nova tentativa única dos repetitivos do TST e releitura única do `robots.txt` do TSE, juntas, em outro dia a decidir pelo dono (2026-11-30).
 - Parada dos briefs 018 e 019: PDF em tabela de várias colunas (TRF2, TJSC, TJES) — regra por posição, só dados sem texto, ou Pangea/BNP (2026-12-01).
 - Súmulas do TRT6 aguardando o Pangea; conferência das súmulas dos TRTs 8, 9, 12 e 18 com as páginas oficiais (brief 020, 2026-12-01).
+- Pendências do brief 022: TRT16 (súmulas em PDF; IRDR/IAC no precedentesWeb); súmulas 1 e 2 do TRT11 com número inválido no Pangea (2026-12-01).
 - Pendências técnicas do brief 021: TJAL, TJPI, TJRO, TJTO, TJRR, TJAC; TJAM IAC e súmulas (2026-12-01).
 - Pendências técnicas do brief 019: TJMT (GraphQL), TJPA (portal JS), TJBA IRDR/IAC (formulário), TJMA IRDR (texto fora do HTML), TJCE IRDR (imagem) (2026-12-01).
 - Representativos de controvérsia da TRU6 e enunciados das Turmas Recursais da 6ª Região: fora do escopo do brief 018 (2026-12-01).
