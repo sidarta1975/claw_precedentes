@@ -25,6 +25,7 @@ from claw_precedentes.fontes import (
     stf_sumulas_vinculantes,
     stj_sumulas_pdf,
     stm_sumulas,
+    tjam_irdr,
     tjba_sumulas,
     tjce_sumulas,
     tjdft_iac,
@@ -231,6 +232,7 @@ FONTES_STF: dict[str, Any] = {
     tjms_irdr.FONTE_ID: tjms_irdr,
     tjms_iac.FONTE_ID: tjms_iac,
     tjpb_irdr.FONTE_ID: tjpb_irdr,
+    tjam_irdr.FONTE_ID: tjam_irdr,
     tjrs_iac.FONTE_ID: tjrs_iac,
     trf4_sumulas.FONTE_ID: trf4_sumulas,
     trf4_irdr.FONTE_ID: trf4_irdr,
@@ -535,6 +537,7 @@ ORDEM_TODAS: tuple[str, ...] = (
     "pangea:TRT8:IAC",
     "trt6-teses",
     "tjpb-irdr",
+    "tjam-irdr",
 )
 FORA_DE_TODAS: dict[str, str] = {
     "tst-repetitivos": "nova tentativa única só pelo brief 026, por decisão do dono",
@@ -683,6 +686,7 @@ def montar_parser() -> argparse.ArgumentParser:
         tjms_irdr.FONTE_ID: "TJMS: temas de IRDR pela página do NUGEPNAC",
         tjms_iac.FONTE_ID: "TJMS: temas de IAC pela página do NUGEPNAC",
         tjpb_irdr.FONTE_ID: "TJPB: IRDR pela página do NUGEPNAC",
+        tjam_irdr.FONTE_ID: "TJAM: temas de IRDR pelo artigo do NUGEP",
         trf4_sumulas.FONTE_ID: "TRF4: súmulas pela página oficial",
         trf4_irdr.FONTE_ID: "TRF4: IRDR pela lista oficial",
         trf4_iac.FONTE_ID: "TRF4: IAC pela lista oficial",

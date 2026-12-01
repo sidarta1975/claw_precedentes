@@ -1,6 +1,6 @@
 {
-  "versao": "1.5",
-  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 020; registro do que o banco não guarda",
+  "versao": "1.6",
+  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 021; registro do que o banco não guarda",
   "padrao_coletado": "CERTIFICADO_COM_RESSALVAS",
   "observacao": "CERTIFICADO exige conferência com o Pangea/BNP do CNJ (brief 032); até lá toda fonte coletada fica CERTIFICADO_COM_RESSALVAS",
   "sem_coleta": [
@@ -34,6 +34,18 @@
     {"tribunal": "TRT05, TRT08, TRT10, TRT12", "tipo": "TESE", "nivel": "NAO_ENCONTRADO", "motivo": "sem teses prevalecentes no Pangea nem página oficial encontrada", "verificado_em": "2026-12-01"},
     {"tribunal": "TRT05", "tipo": "página oficial", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "portal responde HTTP 403; coletado só pelo Pangea", "verificado_em": "2026-12-01"},
     {"tribunal": "TRT10", "tipo": "página oficial", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe; coletado só pelo Pangea", "verificado_em": "2026-12-01"},
-    {"tribunal": "TRT06", "tipo": "IAC", "nivel": "NAO_ENCONTRADO", "motivo": "sem IAC no Pangea", "verificado_em": "2026-12-01"}
+    {"tribunal": "TRT06", "tipo": "IAC", "nivel": "NAO_ENCONTRADO", "motivo": "sem IAC no Pangea", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJRN", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJSE", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJAP", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJAL", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "portal é aplicativo JavaScript; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJPI", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "portal com redirecionamento por script e verificação de navegador; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJAC", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "tabela de súmulas carregada por script; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJAC", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "página do NUPAC não levantada em detalhe; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJAM", "tipo": "IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "artigo de IAC com estrutura diferente da de IRDR; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJAM", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "súmulas em artigos por ramo do direito; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJPB", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "sem página de súmulas no portal do NUGEPNAC", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJPB", "tipo": "IAC", "nivel": "NAO_ENCONTRADO", "motivo": "página de IAC sem nenhum item", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJRO, TJTO, TJRR", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "páginas do NUGEP sem listas de súmulas, IRDR ou IAC no HTML; pendência técnica", "verificado_em": "2026-12-01"}
   ]
 }
