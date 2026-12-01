@@ -1,6 +1,6 @@
 {
-  "versao": "1.8",
-  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 023; registro do que o banco não guarda",
+  "versao": "1.9",
+  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 025; registro do que o banco não guarda",
   "padrao_coletado": "CERTIFICADO_COM_RESSALVAS",
   "observacao": "CERTIFICADO exige conferência com o Pangea/BNP do CNJ (brief 032); até lá toda fonte coletada fica CERTIFICADO_COM_RESSALVAS",
   "sem_coleta": [
@@ -56,6 +56,7 @@
     {"tribunal": "TJMSP", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe", "verificado_em": "2026-12-01"},
     {"tribunal": "TJMMG", "tipo": "IRDR, IAC", "nivel": "NAO_ENCONTRADO", "motivo": "página do NUGEP sem lista de IRDR ou IAC", "verificado_em": "2026-12-01"},
     {"tribunal": "TJMRS", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "uma súmula em PDF (2025); as demais 'súmulas' são de julgamentos administrativos; pendência técnica", "verificado_em": "2026-12-01"},
-    {"tribunal": "TJMRS", "tipo": "IRDR, IAC", "nivel": "NAO_ENCONTRADO", "motivo": "não encontrados nas páginas levantadas", "verificado_em": "2026-12-01"}
+    {"tribunal": "TJMRS", "tipo": "IRDR, IAC", "nivel": "NAO_ENCONTRADO", "motivo": "não encontrados nas páginas levantadas", "verificado_em": "2026-12-01"},
+    {"tribunal": "STF", "tipo": "ADI, ADC, ADO, ADPF", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "sem lista oficial de ações de controle concentrado julgadas no mérito fora de /processos (proibido pelo robots.txt) e da pesquisa de jurisprudência (aplicativo); cobertura pelo Pangea/BNP (brief 032)", "verificado_em": "2026-12-01"}
   ]
 }
