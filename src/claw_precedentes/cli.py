@@ -24,6 +24,11 @@ from claw_precedentes.fontes import (
     stf_sumulas_vinculantes,
     stj_sumulas_pdf,
     stm_sumulas,
+    tjsp_iac,
+    tjsp_irdr,
+    tjsp_sumulas,
+    tnu_sumulas,
+    tnu_temas,
     tst_orientacoes_jurisprudenciais,
     tst_precedentes_normativos,
     tst_repetitivos,
@@ -164,6 +169,11 @@ FONTES_STF: dict[str, Any] = {
     tst_precedentes_normativos.FONTE_ID: tst_precedentes_normativos,
     tst_repetitivos.FONTE_ID: tst_repetitivos,
     stm_sumulas.FONTE_ID: stm_sumulas,
+    tnu_sumulas.FONTE_ID: tnu_sumulas,
+    tnu_temas.FONTE_ID: tnu_temas,
+    tjsp_sumulas.FONTE_ID: tjsp_sumulas,
+    tjsp_irdr.FONTE_ID: tjsp_irdr,
+    tjsp_iac.FONTE_ID: tjsp_iac,
 }
 CONTAGENS_STF = (
     "enunciados_novos",
@@ -287,6 +297,11 @@ def montar_parser() -> argparse.ArgumentParser:
         tst_precedentes_normativos.FONTE_ID: "TST: precedentes normativos pelo Livro (RTF)",
         tst_repetitivos.FONTE_ID: "TST: IRR, IAC e IRDR pelas tabelas oficiais",
         stm_sumulas.FONTE_ID: "STM: súmulas pela página oficial",
+        tnu_sumulas.FONTE_ID: "TNU: súmulas pela lista e pela página de cada súmula (CJF)",
+        tnu_temas.FONTE_ID: "TNU: temas representativos pela coleção oficial (CJF)",
+        tjsp_sumulas.FONTE_ID: "TJSP: súmulas pelo PDF oficial",
+        tjsp_irdr.FONTE_ID: "TJSP: IRDR pela lista e páginas do NUGEPNAC",
+        tjsp_iac.FONTE_ID: "TJSP: IAC pela lista e páginas do NUGEPNAC",
     }
     for fonte_id, ajuda in ajudas.items():
         p_stf = fontes.add_parser(fonte_id, help=ajuda)

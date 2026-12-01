@@ -57,6 +57,24 @@ def test_robots_proibe(tmp_path: Path) -> None:
     assert len(pedidos) == 1
 
 
+def test_robots_com_bom_continua_proibindo(tmp_path: Path) -> None:
+    texto = "﻿User-agent: *\nDisallow: /Segmento/\n"
+    rotas = {
+        "https://x.invalid/robots.txt": [
+            httpx.Response(
+                200, content=texto.encode("utf-8"), headers={"content-type": "text/plain"}
+            )
+        ],
+        "https://x.invalid/livre": [httpx.Response(200)],
+    }
+    cliente, pedidos = _cliente(tmp_path, rotas, [])
+    with cliente:
+        with pytest.raises(AcessoProibido):
+            cliente.obter("https://x.invalid/Segmento/a")
+        assert cliente.obter("https://x.invalid/livre").status_code == 200
+    assert [p.url.path for p in pedidos] == ["/robots.txt", "/livre"]
+
+
 def test_robots_lido_uma_vez(tmp_path: Path) -> None:
     cliente, pedidos = _cliente(tmp_path, {"https://x.invalid/a": [httpx.Response(200)]}, [])
     with cliente:

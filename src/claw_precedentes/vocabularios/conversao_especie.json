@@ -1,6 +1,6 @@
 {
-  "versao": "1.2",
-  "origem": "claw_precedentes, plano v4 seção 7.2, brief 003 e brief 010 (TST: PRECEDENTE_NORMATIVO, IAC, IRDR) e brief 012 (STM: SUMULA)",
+  "versao": "1.4",
+  "origem": "claw_precedentes, plano v4 seção 7.2, brief 003 e brief 010 (TST: PRECEDENTE_NORMATIVO, IAC, IRDR) brief 012 (STM: SUMULA) brief 013 (TNU: TEMA_REPETITIVO) e brief 014 (TJ: SUMULA)",
   "familias": [
     "STF",
     "STJ",
@@ -236,6 +236,20 @@
     {
       "especie": "SUMULA",
       "familia": "STM",
+      "legal_case_type": "sumula",
+      "precedent_hierarchy": null,
+      "motivo": "nível inexistente na escala do pandora_96"
+    },
+    {
+      "especie": "TEMA_REPETITIVO",
+      "familia": "TNU",
+      "legal_case_type": "tese",
+      "precedent_hierarchy": null,
+      "motivo": "nível inexistente na escala do pandora_96"
+    },
+    {
+      "especie": "SUMULA",
+      "familia": "TJ",
       "legal_case_type": "sumula",
       "precedent_hierarchy": null,
       "motivo": "nível inexistente na escala do pandora_96"

@@ -160,7 +160,7 @@ class ClienteHttp:
                 elif resposta.status_code >= 400:
                     robots.parse([])
                 else:
-                    robots.parse(resposta.text.splitlines())
+                    robots.parse(resposta.text.removeprefix("\ufeff").splitlines())
             self._robots[dominio] = robots
         return self._robots[dominio]
 
