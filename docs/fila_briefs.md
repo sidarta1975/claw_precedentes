@@ -6,8 +6,8 @@ Processada pelo Claude Code em modo automático (`AGENTS`, seção 7). Comando d
 |---|---|---|---|
 | 1 | 013 | Onda 1: TNU | feito (questões de ordem: parado, padrão item 3) |
 | 2 | 014 | Onda 1: TJSP | feito (Turma de Uniformização: parado, padrão item 3) |
-| 3 | 015 | Onda 2: TRF3, TRF4 e TRF1 | em execução |
-| 4 | 016 | Onda 3: TRT2, TRT15, TRT1, TRT3 e TRT4 | pendente |
+| 3 | 015 | Onda 2: TRF3, TRF4 e TRF1 | feito (TRF4 coletado; TRF3 e TRF1 sem coleta automática) |
+| 4 | 016 | Onda 3: TRT2, TRT15, TRT1, TRT3 e TRT4 | em execução |
 | 5 | 017 | Onda 4: TJRJ, TJMG, TJRS e TJPR | pendente |
 | 6 | 018 | Onda 5: TRF6, TRF5, TRF2 e TRUs | pendente |
 | 7 | 019 | Onda 6: TJs de médio porte | pendente |

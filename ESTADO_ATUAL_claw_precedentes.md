@@ -38,6 +38,11 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TJSP | súmulas | PDF oficial (16/09/2025) | 165 (4 revogadas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJSP | IRDR | lista e páginas do NUGEPNAC | 64 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJSP | IAC | lista e páginas do NUGEPNAC | 6 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRF4 | súmulas | página oficial | 136 (5 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRF4 | IRDR | lista oficial | 38 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRF4 | IAC | lista oficial | 13 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRF3 | todos | `www.trf3.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (tempo esgotado) |
+| TRF1 | todos | `www.trf1.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt proíbe) |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
