@@ -30,6 +30,7 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TST | OJs (Pleno 13, SBDI-1 421, SBDI-1T 79, SBDI-2 158, SDC 38) | idem | 709 (67 canceladas sem texto) | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TST | precedentes normativos | idem | 120 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TST | IRR, IAC e IRDR | páginas do NUGEPAC | — | — | `SEM_COLETA_AUTOMATICA` em 2026-11-30 (bloqueio após 37 pedidos); nova tentativa única prevista |
+| TSE | súmulas | página oficial e PDF em `www.tse.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-11-30 (`robots.txt` responde 403, Akamai); releitura única prevista |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
@@ -38,8 +39,8 @@ Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos 
 | O quê | Brief | Situação |
 |---|---|---|
 | TST: súmulas, OJs, precedentes normativos e repetitivos | 010 | fechado em 2026-11-30 (a28d0c8); repetitivos bloqueados |
-| TSE: súmulas | 011 | a executar |
-| STM: súmulas e precedentes | 012 | escrito em 2026-11-30, a executar depois do 011 |
+| TSE: súmulas | 011 | encerrado na fase 1 em 2026-11-30, sem código (`robots.txt` 403) |
+| STM: súmulas e precedentes | 012 | fase 1 em 2026-11-30 |
 
 ## 4. Parado
 
@@ -65,6 +66,8 @@ Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos 
 - Destino da cópia de segurança (2026-11-28).
 - Tabela de situação do STJ e lista de valores de `tipoPrecedente`: preencher depois da primeira coleta real (2026-11-29).
 - Súmulas do STJ: sem fonte automática; caminhos sem contornar o bloqueio são pedido ao STJ ou Pangea/BNP (2026-11-30).
+- Nova tentativa única dos repetitivos do TST e releitura única do `robots.txt` do TSE, juntas, em outro dia a decidir pelo dono (2026-11-30).
+- Súmulas do TSE: cobertas pelo Pangea/BNP até haver fonte oficial permitida (2026-11-30).
 - Escolha definitiva entre os dois `Temas.csv` do STJ: hoje usa o mais recente; confirmar com `--inspecionar` (2026-11-29).
 
 ## 8. O que adotou das referências comuns
