@@ -2,15 +2,15 @@
 
 Data: 2026-12-01. Modo automático (`AGENTS`, seção 7). Fechamento por tribunal.
 
-**Resultado até aqui:**
+**Resultado:**
 
 | Tribunal | Situação |
 |---|---|
 | **TRT4** | súmulas (142) e teses jurídicas prevalecentes (9) coletadas; IRDR e IAC não coletados (ver abaixo) |
 | **TRT1** | `SEM_COLETA_AUTOMATICA`: o `robots.txt` responde 403 |
 | **TRT2** | **parado** (pergunta ao dono abaixo); IRDR e IAC só num painel Power BI |
-| **TRT15** | levantamento feito; coleta ainda não feita. IRDR e IAC estão em `pje.trt15.jus.br`, que responde 403 no `robots.txt` e fica proibido. |
-| **TRT3** | levantamento iniciado; coleta ainda não feita |
+| **TRT15** | súmulas (146) coletadas; teses prevalecentes **paradas** (só dentro dos PDFs de cada resolução); IRDR e IAC `SEM_COLETA_AUTOMATICA` (`pje.trt15.jus.br/robots.txt` 403) |
+| **TRT3** | **parado**: as páginas de súmulas e teses variam de estrutura entre os itens |
 
 ## Fase 1 — Proposta (levantamento)
 
@@ -134,8 +134,60 @@ GATE VERDE
 3. **IRDR e IAC do TRT4 não coletados.** A lista sem sessão é incompleta, e não se usou formulário com sessão.
 4. **Pangea do TRT4 (`pangea.trt4.jus.br`).** É a "Consulta de Precedentes Qualificados", com páginas por órgão, e aparece nos portais do TRT2 e do TRT4. Não foi usado, porque o uso do Pangea é assunto do brief 032 e depende do dono. Fica registrado como possível fonte de cobertura.
 
+## TRT15 — súmulas (continuação, mesmas fases)
+
+**Fonte:**
+- A página `trt15.jus.br/jurisprudencia/sumulas` liga três PDFs: "versão compilada" (15/06/2026), "versão completa" e "versão com processos referenciados", além de uma compilada antiga (05/06/2024).
+- Usei a **versão compilada mais recente**, escolhida pela data no nome do arquivo.
+- Não há página nem dado estruturado de súmulas.
+
+**Regra (`pdf_pypdf_v1`):**
+- **Cabeçalho:** a primeira linha de cada página é o número da página e sai; se não for, a coleta para.
+- **Rótulos:** `<n> –` lidos em sequência. Só vale o número seguinte ao último lido, porque há linhas de texto que começam com ano ("2001 - DOE…").
+- **Rótulo fora da sequência:** um rótulo provável logo além do último lido faz a coleta parar.
+- **Canceladas:** corpo "CANCELADA" → sem texto, situação "CANCELADA" (`cancelado`).
+- **Demais súmulas:**
+  - o último parêntese do fim (ato e publicação) vai para `publicacao`, como na regra aprovada no STM;
+  - as 121 súmulas em vigor terminam com esse parêntese (conferido antes de implementar);
+  - o título em maiúsculas fica no texto, como publicado.
+
+**Arquivos:**
+- **Criados:** `fontes/trt15_sumulas.py` e `tests/fontes/test_trt15.py`, com 4 testes:
+  - link mais recente;
+  - coleta e segunda coleta;
+  - rótulo fora da sequência;
+  - página sem número.
+- **Fixtures:** `tests/fixtures/trt15/`, com o PDF gerado pelo gerador sintético do brief 008.
+
+**Coleta real:**
+
+| Coleta | Pedidos | Resultado |
+|---|---|---|
+| 1ª | página e PDF | 146 enunciados; 121 versões; 25 canceladas sem texto |
+| 2ª | página e PDF | 0 novos |
+
+**Conferência:** pelo PDFKit (segundo método), as súmulas 13, 90 e 146 estão contidas no texto da página, salvo espaços.
+
+**Nível:** `CERTIFICADO_COM_RESSALVAS`.
+
+## Paradas — TRT3 e teses do TRT15 (`AGENTS` 7.1, item 3)
+
+**TRT3** (`portal.trt3.jus.br/…/uniformizacao-de-jurisprudencia/sumulas` e `…/tese-juridica-prevalecente`):
+- Cada item tem cabeçalho `<h2>` "Súmula n. N (Situação)", título, verbete com o parêntese de origem e notas.
+- Mas a estrutura varia: 11 formas entre as súmulas e 8 entre as teses.
+  - O título vem às vezes em `<h3>`, às vezes num `<p>` comum.
+  - Há parágrafos depois do parêntese de origem.
+  - Nas canceladas, notas misturam "Redação original" com parágrafos soltos.
+- O recorte exigiria regra por item.
+
+**Teses prevalecentes do TRT15:** só existem dentro dos PDFs das resoluções administrativas, junto com o resto do ato.
+
+**Pergunta ao dono (vale para TRT2, TRT3 e teses do TRT15):** como tratar essas fontes?
+- (a) Guardar o bloco inteiro do item (TRT2 e TRT3) como texto.
+- (b) Esperar o Pangea/BNP.
+- (c) Aprovar regra própria por site.
+
 ## Pendências
 
-- **TRT2:** resposta do dono à parada.
-- **TRT15** (súmulas em PDF compilado de 15/06/2026; teses prevalecentes em atos em PDF) e **TRT3** (páginas de súmulas, teses prevalecentes, IRDR e IAC): coleta a fazer na continuação deste brief.
+- **TRT2, TRT3 e teses do TRT15:** resposta do dono às paradas.
 - **IRDR e IAC do TRT4, TRT2 e TRT15:** Pangea/BNP ou decisão do dono.

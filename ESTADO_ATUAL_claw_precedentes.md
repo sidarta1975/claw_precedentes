@@ -47,6 +47,9 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TRT4 | teses jurídicas prevalecentes | página oficial | 9 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TRT1 | todos | `www.trt1.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt 403) |
 | TRT2 | súmulas e teses | página oficial | — | — | parado: recorte por item (brief 016) |
+| TRT15 | súmulas | PDF oficial (versão compilada 15/06/2026) | 146 (25 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRT15 | IRDR, IAC | `pje.trt15.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt 403) |
+| TRT3 | súmulas e teses | páginas oficiais | — | — | parado: estrutura varia por item (brief 016) |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
