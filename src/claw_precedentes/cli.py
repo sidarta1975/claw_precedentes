@@ -32,6 +32,8 @@ from claw_precedentes.fontes import (
     trf4_iac,
     trf4_irdr,
     trf4_sumulas,
+    trt4_sumulas,
+    trt4_teses,
     tst_orientacoes_jurisprudenciais,
     tst_precedentes_normativos,
     tst_repetitivos,
@@ -180,6 +182,8 @@ FONTES_STF: dict[str, Any] = {
     trf4_sumulas.FONTE_ID: trf4_sumulas,
     trf4_irdr.FONTE_ID: trf4_irdr,
     trf4_iac.FONTE_ID: trf4_iac,
+    trt4_sumulas.FONTE_ID: trt4_sumulas,
+    trt4_teses.FONTE_ID: trt4_teses,
 }
 CONTAGENS_STF = (
     "enunciados_novos",
@@ -311,6 +315,8 @@ def montar_parser() -> argparse.ArgumentParser:
         trf4_sumulas.FONTE_ID: "TRF4: súmulas pela página oficial",
         trf4_irdr.FONTE_ID: "TRF4: IRDR pela lista oficial",
         trf4_iac.FONTE_ID: "TRF4: IAC pela lista oficial",
+        trt4_sumulas.FONTE_ID: "TRT4: súmulas pela página oficial",
+        trt4_teses.FONTE_ID: "TRT4: teses jurídicas prevalecentes pela página oficial",
     }
     for fonte_id, ajuda in ajudas.items():
         p_stf = fontes.add_parser(fonte_id, help=ajuda)
