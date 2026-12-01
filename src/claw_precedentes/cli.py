@@ -414,6 +414,31 @@ def _situacao(args: argparse.Namespace) -> int:
     return 0
 
 
+def _exportar(args: argparse.Namespace) -> int:
+    from claw_precedentes import exportacao
+
+    config = carregar_config()
+    configurar_log(config)
+    banco = config.pasta_dados / NOME_BANCO
+    if not banco.exists():
+        print(f"banco não encontrado: {banco}", file=sys.stderr)
+        return 1
+    conexao = abrir(banco)
+    try:
+        if args.destino == "canonico":
+            resultado = exportacao.exportar_canonico(conexao, config.pasta_dados)
+        else:
+            resultado = exportacao.exportar_pandora(conexao, config.pasta_dados)
+    except exportacao.ExportacaoRecusada as erro:
+        print(f"exportação recusada: {erro}", file=sys.stderr)
+        return 2
+    finally:
+        conexao.close()
+    print(f"exportação: {resultado.caminho}")
+    print(json.dumps(resultado.contagens, ensure_ascii=False, indent=1, sort_keys=True))
+    return 0
+
+
 def _copia_seguranca(args: argparse.Namespace) -> int:
     from claw_precedentes import copia
 
@@ -654,6 +679,9 @@ def montar_parser() -> argparse.ArgumentParser:
     p_pangea.set_defaults(funcao=_coletar_pangea)
     p_situacao = sub.add_parser("situacao", help="mostra a situação do banco (só leitura)")
     p_situacao.set_defaults(funcao=_situacao)
+    p_exportar = sub.add_parser("exportar", help="gera exportação (só lê o banco)")
+    p_exportar.add_argument("destino", choices=["canonico", "pandora-96"])
+    p_exportar.set_defaults(funcao=_exportar)
     p_copia = sub.add_parser("copia-seguranca", help="copia banco, capturas e textos")
     p_copia.set_defaults(funcao=_copia_seguranca)
     p_restaurar = sub.add_parser(

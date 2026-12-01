@@ -1,0 +1,99 @@
+{
+  "campos_fonte": {
+    "a": 2
+  },
+  "contrato_versao": "1.0",
+  "court_name": "STJ",
+  "document_title": "Súmula 1 do STJ",
+  "especie": "SUMULA",
+  "eventos": [
+    {
+      "captura_id": 1,
+      "criado_em": "2026-12-01T20:10:33.037Z",
+      "dados": {
+        "sha256_texto": "sha256:9e3418e6a7b47ae9dfed7111ecc0947ac7b6d9364ad4a04447e6b4d708217216",
+        "situacao": "Sem marca",
+        "situacao_convertida": null,
+        "texto_tipo": "ENUNCIADO"
+      },
+      "fonte_id": "fonte-teste",
+      "id": 1,
+      "tipo": "COLETA"
+    },
+    {
+      "captura_id": 1,
+      "criado_em": "2026-12-01T20:10:33.037Z",
+      "dados": {
+        "sha256_anterior": "sha256:9e3418e6a7b47ae9dfed7111ecc0947ac7b6d9364ad4a04447e6b4d708217216",
+        "sha256_novo": "sha256:8a571f743eff7ed149c187c0eb4c2fbb8a27aec7b5c6009336a5b28617ad11ef",
+        "texto_tipo": "ENUNCIADO"
+      },
+      "fonte_id": "fonte-teste",
+      "id": 2,
+      "tipo": "NOVA_VERSAO_TEXTO"
+    },
+    {
+      "captura_id": 1,
+      "criado_em": "2026-12-01T20:10:33.037Z",
+      "dados": {
+        "situacao_anterior": "Sem marca",
+        "situacao_convertida": null,
+        "situacao_nova": "CANCELADA"
+      },
+      "fonte_id": "fonte-teste",
+      "id": 3,
+      "tipo": "MUDANCA_SITUACAO"
+    },
+    {
+      "captura_id": null,
+      "criado_em": "2026-12-01T20:10:33.037Z",
+      "dados": {
+        "motivo": "erro de extração corrigido",
+        "versao_id_correta": 2,
+        "versao_id_errada": 1
+      },
+      "fonte_id": null,
+      "id": 4,
+      "tipo": "REVISAO_HUMANA"
+    }
+  ],
+  "external_id": "STJ:SUMULA:1",
+  "nivel_certificacao": "CERTIFICADO_COM_RESSALVAS",
+  "numero": "1",
+  "orgao": null,
+  "origem": {
+    "capturado_em": "2026-12-01T20:10:33.036Z",
+    "fonte_id": "fonte-teste",
+    "sha256_bytes": "sha256:b4afaeb1f0b361c89beb8d29275c27d47c5ec680106ff2e3471bcb59628c5900",
+    "url": "https://exemplo.invalid/pagina"
+  },
+  "pandora": {
+    "legal_case_type": "sumula",
+    "motivo": null,
+    "precedent_hierarchy": "6_Sumula_Persuasiva_STJ"
+  },
+  "perdas": [
+    {
+      "campo": "precedent_status",
+      "motivo": "situação sem conversão na tabela fixa"
+    }
+  ],
+  "sha256_texto": "sha256:8a571f743eff7ed149c187c0eb4c2fbb8a27aec7b5c6009336a5b28617ad11ef",
+  "situacao": {
+    "convertida": null,
+    "data": "2026-12-01T20:10:33.037Z",
+    "literal": "CANCELADA"
+  },
+  "texto": "Texto certo.",
+  "texto_tipo": "ENUNCIADO",
+  "versoes": [
+    {
+      "caminho_txt": "textos/STJ/SUMULA/1/8a571f743eff.txt",
+      "captura_id": 1,
+      "criado_em": "2026-12-01T20:10:33.037Z",
+      "sha256_texto": "sha256:8a571f743eff7ed149c187c0eb4c2fbb8a27aec7b5c6009336a5b28617ad11ef",
+      "texto_tipo": "ENUNCIADO",
+      "versao_id": 2
+    }
+  ]
+}
