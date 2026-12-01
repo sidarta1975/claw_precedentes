@@ -1,6 +1,6 @@
 {
-  "versao": "1.3",
-  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 018; registro do que o banco não guarda",
+  "versao": "1.4",
+  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 019; registro do que o banco não guarda",
   "padrao_coletado": "CERTIFICADO_COM_RESSALVAS",
   "observacao": "CERTIFICADO exige conferência com o Pangea/BNP do CNJ (brief 032); até lá toda fonte coletada fica CERTIFICADO_COM_RESSALVAS",
   "sem_coleta": [
@@ -18,6 +18,17 @@
     {"tribunal": "TRU3", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "fica no site do TRF3, sem resposta (tempo esgotado)", "verificado_em": "2026-12-01"},
     {"tribunal": "TRU4", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "página cojef_sumulas_TRU proibida pelo robots.txt do TRF4", "verificado_em": "2026-12-01"},
     {"tribunal": "TRU5", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "o portal do JEF da 5ª Região só publica teses fixadas da TRU (o link 'Súmulas' leva às súmulas do STF)", "verificado_em": "2026-12-01"},
-    {"tribunal": "TRU6", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "a página 'Teses, Súmulas e Representativos' só traz teses e representativos", "verificado_em": "2026-12-01"}
+    {"tribunal": "TRU6", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "a página 'Teses, Súmulas e Representativos' só traz teses e representativos", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJGO", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "desafio anti-robô na página inicial (HTTP 403)", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJPE", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe tudo (Disallow: /)", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJMA", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "página de súmulas responde com desafio Cloudflare Turnstile", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJSC", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "parada do brief 019: só PDFs em tabela de várias colunas; separar colunas exigiria leitura por posição", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJES", "tipo": "SUMULA, IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "parada do brief 019: só PDFs em tabela de várias colunas; separar colunas exigiria leitura por posição", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJBA", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "consulta por formulário (nurer/tema*/consultar), sem lista pública no HTML", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJCE", "tipo": "IRDR", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "a página do NUGEPNAC publica os IRDR só em imagens JPG (exigiria OCR)", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJMT", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "portal do NUGEPNAC é aplicativo JavaScript com API GraphQL; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJMT", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "só há súmulas do Conselho da Magistratura (órgão administrativo)", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJPA", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "portal montado por JavaScript, sem links no HTML; robots.txt cai a conexão; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJMA", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "páginas de detalhe dos temas trazem só o título; questão e tese não estão no HTML", "verificado_em": "2026-12-01"}
   ]
 }
