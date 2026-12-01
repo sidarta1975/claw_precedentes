@@ -1,6 +1,6 @@
 {
-  "versao": "1.6",
-  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 021; registro do que o banco não guarda",
+  "versao": "1.7",
+  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 022; registro do que o banco não guarda",
   "padrao_coletado": "CERTIFICADO_COM_RESSALVAS",
   "observacao": "CERTIFICADO exige conferência com o Pangea/BNP do CNJ (brief 032); até lá toda fonte coletada fica CERTIFICADO_COM_RESSALVAS",
   "sem_coleta": [
@@ -46,6 +46,11 @@
     {"tribunal": "TJAM", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "súmulas em artigos por ramo do direito; pendência técnica", "verificado_em": "2026-12-01"},
     {"tribunal": "TJPB", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "sem página de súmulas no portal do NUGEPNAC", "verificado_em": "2026-12-01"},
     {"tribunal": "TJPB", "tipo": "IAC", "nivel": "NAO_ENCONTRADO", "motivo": "página de IAC sem nenhum item", "verificado_em": "2026-12-01"},
-    {"tribunal": "TJRO, TJTO, TJRR", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "páginas do NUGEP sem listas de súmulas, IRDR ou IAC no HTML; pendência técnica", "verificado_em": "2026-12-01"}
+    {"tribunal": "TJRO, TJTO, TJRR", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "páginas do NUGEP sem listas de súmulas, IRDR ou IAC no HTML; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRT13", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe; ausente no Pangea", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRT22", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe; ausente no Pangea", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRT16", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "4 súmulas em PDF com verbete entre aspas e precedentes; ausente no Pangea; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRT16", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "precedentesWeb (JSF com sessão), como no TRT4; ausente no Pangea", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRT11 a TRT24 (pares vazios)", "tipo": "conforme relatório 022", "nivel": "NAO_ENCONTRADO", "motivo": "pares sem documentos no Pangea e sem página oficial levantada", "verificado_em": "2026-12-01"}
   ]
 }
