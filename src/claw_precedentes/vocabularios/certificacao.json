@@ -1,6 +1,6 @@
 {
-  "versao": "1.7",
-  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 022; registro do que o banco não guarda",
+  "versao": "1.8",
+  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 023; registro do que o banco não guarda",
   "padrao_coletado": "CERTIFICADO_COM_RESSALVAS",
   "observacao": "CERTIFICADO exige conferência com o Pangea/BNP do CNJ (brief 032); até lá toda fonte coletada fica CERTIFICADO_COM_RESSALVAS",
   "sem_coleta": [
@@ -51,6 +51,11 @@
     {"tribunal": "TRT22", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe; ausente no Pangea", "verificado_em": "2026-12-01"},
     {"tribunal": "TRT16", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "4 súmulas em PDF com verbete entre aspas e precedentes; ausente no Pangea; pendência técnica", "verificado_em": "2026-12-01"},
     {"tribunal": "TRT16", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "precedentesWeb (JSF com sessão), como no TRT4; ausente no Pangea", "verificado_em": "2026-12-01"},
-    {"tribunal": "TRT11 a TRT24 (pares vazios)", "tipo": "conforme relatório 022", "nivel": "NAO_ENCONTRADO", "motivo": "pares sem documentos no Pangea e sem página oficial levantada", "verificado_em": "2026-12-01"}
+    {"tribunal": "TRT11 a TRT24 (pares vazios)", "tipo": "conforme relatório 022", "nivel": "NAO_ENCONTRADO", "motivo": "pares sem documentos no Pangea e sem página oficial levantada", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRE-AC a TRE-TO (27)", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt responde 403 em todos os 27 (mesma infraestrutura do TSE)", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJMSP", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJMMG", "tipo": "IRDR, IAC", "nivel": "NAO_ENCONTRADO", "motivo": "página do NUGEP sem lista de IRDR ou IAC", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJMRS", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "uma súmula em PDF (2025); as demais 'súmulas' são de julgamentos administrativos; pendência técnica", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJMRS", "tipo": "IRDR, IAC", "nivel": "NAO_ENCONTRADO", "motivo": "não encontrados nas páginas levantadas", "verificado_em": "2026-12-01"}
   ]
 }

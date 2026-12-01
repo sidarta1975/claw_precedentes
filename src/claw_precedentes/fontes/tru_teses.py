@@ -1,7 +1,8 @@
-"""Gravação comum das teses das Turmas Regionais de Uniformização (TRU5 e TRU6).
+"""Gravação comum de páginas de itens numerados lidos por regra própria (teses e súmulas).
 
-Cada página tem sua leitura (``tru5_teses``, ``tru6_teses``), que devolve ``TeseLida``; este
-módulo grava todas do mesmo jeito: espécie ``TESE``, texto ``TESE``, um pedido por coleta.
+Cada página tem sua leitura (``tru5_teses``, ``tru6_teses``, ``trt6_teses``, ``tjmmg_sumulas``),
+que devolve ``TeseLida``; este módulo grava todas do mesmo jeito, um pedido por coleta. Espécie
+e tipo de texto vêm da configuração (padrão: ``TESE``).
 """
 
 from __future__ import annotations
@@ -59,6 +60,8 @@ class ConfigTeses:
     metodo_texto: str
     ler: Callable[[str], list[TeseLida]]
     estrutura: frozenset[str]
+    especie: str = ESPECIE
+    texto_tipo: str = "TESE"
 
 
 def _obter(cliente: ClienteHttp, url: str) -> httpx.Response:
@@ -153,9 +156,9 @@ def coletar(
             vistos.add(tese.numero)
             situacoes[tese.situacao] += 1
             contagens["itens_lidos"] += 1
-            external_id = formar(config.tribunal, ESPECIE, tese.numero)
+            external_id = formar(config.tribunal, config.especie, tese.numero)
             enunciado = registro.Enunciado(
-                external_id, config.tribunal, ESPECIE, None, tese.numero, config.fonte_id
+                external_id, config.tribunal, config.especie, None, tese.numero, config.fonte_id
             )
             campos = {
                 **tese.campos,
@@ -168,7 +171,7 @@ def coletar(
                 pasta_dados,
                 enunciado,
                 tese.texto,
-                "TESE",
+                config.texto_tipo,
                 campos,
                 captura.id,
                 exec_id,
@@ -181,7 +184,7 @@ def coletar(
         saltos = registro.registrar_saltos(
             conexao,
             config.tribunal,
-            ESPECIE,
+            config.especie,
             oficiais,
             f"não aparece na página de teses ({config.fonte_id})",
             (hoje or date.today()).isoformat(),
