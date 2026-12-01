@@ -1,0 +1,5 @@
+{"posicao": 3, "total": 3, "resultados": [
+ {"especie": "IRDR", "orgao": "TRT2", "numero": "1", "situacao": "Transitado em julgado em 01/01/2020", "questao": "Questão inventada um.", "tese": "Processo 0000001<br><br>Tese inventada um.", "titulo": "IRDR nº 1 do TRT2", "highlight": {"tese": "x"}},
+ {"especie": "IRDR", "orgao": "TRT2", "numero": "3", "situacao": "Admitido", "questao": "Questão inventada três.", "tese": "", "titulo": "IRDR nº 3 do TRT2"},
+ {"especie": "IRDR", "orgao": "TRT2", "numero": "4", "situacao": "Não admitido", "questao": "", "tese": null, "titulo": "IRDR nº 4 do TRT2"}
+]}

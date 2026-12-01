@@ -1,0 +1,4 @@
+{"posicao": 2, "total": 2, "resultados": [
+ {"especie": "SUM", "orgao": "TRT4", "numero": "1", "situacao": "", "questao": "", "tese": "TÍTULO. Texto oficial um.", "titulo": "Súmula nº 1 do TRT4"},
+ {"especie": "SUM", "orgao": "TRT4", "numero": "2", "situacao": "", "questao": "", "tese": "Texto do Pangea diferente.", "titulo": "Súmula nº 2 do TRT4"}
+]}

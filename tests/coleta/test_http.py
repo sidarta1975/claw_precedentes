@@ -305,3 +305,20 @@ def test_contexto_tls_verifica_sempre() -> None:
     contexto = contexto_tls()
     assert contexto.verify_mode == ssl.CERT_REQUIRED
     assert contexto.check_hostname is True
+
+
+def test_postar_json_respeita_robots_e_envia_json(tmp_path: Path) -> None:
+    import json
+
+    rotas = {
+        "https://x.invalid/robots.txt": [httpx.Response(200, text="User-agent: *\nDisallow: /p")],
+        "https://x.invalid/api": [httpx.Response(200, json={"ok": True})],
+    }
+    cliente, pedidos = _cliente(tmp_path, rotas, [])
+    with cliente:
+        resposta = cliente.postar_json("https://x.invalid/api", {"filtro": {"a": 1}})
+        with pytest.raises(AcessoProibido):
+            cliente.postar_json("https://x.invalid/p", {})
+    assert resposta.json() == {"ok": True}
+    assert json.loads(pedidos[1].content) == {"filtro": {"a": 1}}
+    assert pedidos[1].headers["content-type"] == "application/json"

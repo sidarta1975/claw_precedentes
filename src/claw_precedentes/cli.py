@@ -19,12 +19,15 @@ from claw_precedentes.coleta.http import (
 )
 from claw_precedentes.config import Config, carregar_config
 from claw_precedentes.fontes import (
+    pangea,
     stf_repercussao_geral,
     stf_sumulas,
     stf_sumulas_vinculantes,
     stj_sumulas_pdf,
     stm_sumulas,
     tjmg_sumulas,
+    tjrj_iac,
+    tjrj_irdr,
     tjrs_iac,
     tjrs_irdr,
     tjsp_iac,
@@ -185,6 +188,8 @@ FONTES_STF: dict[str, Any] = {
     tjsp_iac.FONTE_ID: tjsp_iac,
     tjrs_irdr.FONTE_ID: tjrs_irdr,
     tjmg_sumulas.FONTE_ID: tjmg_sumulas,
+    tjrj_irdr.FONTE_ID: tjrj_irdr,
+    tjrj_iac.FONTE_ID: tjrj_iac,
     tjrs_iac.FONTE_ID: tjrs_iac,
     trf4_sumulas.FONTE_ID: trf4_sumulas,
     trf4_irdr.FONTE_ID: trf4_irdr,
@@ -292,6 +297,36 @@ def _marcar_erro_extracao(args: argparse.Namespace) -> int:
     return 0
 
 
+def _coletar_pangea(args: argparse.Namespace) -> int:
+    config_pangea = pangea.ConfigPangea(args.orgao.upper(), args.especie.upper())
+    config = carregar_config()
+    configurar_log(config)
+    try:
+        with ClienteHttp(config) as cliente:
+            if args.inspecionar:
+                relatorio = pangea.inspecionar(cliente, config_pangea)
+                print(json.dumps(relatorio, ensure_ascii=False, indent=2))
+                return 0
+            _preparar_banco(config)
+            conexao = abrir(config.pasta_dados / NOME_BANCO)
+            try:
+                resultado = pangea.coletar(conexao, config.pasta_dados, cliente, config_pangea)
+            finally:
+                conexao.close()
+    except (AcessoProibido, FalhaDeAcesso) as erro:
+        print(mensagem_de_acesso(erro, config_pangea.tribunal), file=sys.stderr)
+        return SAIDA_FONTE_PULADA
+    pasta = config.pasta_dados / "relatorios"
+    pasta.mkdir(parents=True, exist_ok=True)
+    destino = pasta / f"coleta_{resultado['execucao_id']}.json"
+    destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for chave, valor in sorted(resultado["contagens"].items()):
+        print(f"{chave}: {valor}")
+    print(f"divergencias: {len(resultado['divergencias'])}")
+    print(f"relatório: {destino}")
+    return 0
+
+
 def montar_parser() -> argparse.ArgumentParser:
     """Monta o parser com os subcomandos disponíveis."""
     parser = argparse.ArgumentParser(prog="claw_precedentes")
@@ -313,6 +348,13 @@ def montar_parser() -> argparse.ArgumentParser:
     p_erro.add_argument("versao_errada", type=int, help="id da versão errada")
     p_erro.add_argument("versao_correta", type=int, help="id da versão que a corrige")
     p_erro.set_defaults(funcao=_marcar_erro_extracao)
+    p_pangea = sub.add_parser(
+        "coletar-pangea", help="coleta um órgão e uma espécie pelo Pangea do TRT4"
+    )
+    p_pangea.add_argument("orgao", help="órgão no Pangea, por exemplo TRT2")
+    p_pangea.add_argument("especie", choices=sorted(pangea.ESPECIES), help="espécie no Pangea")
+    p_pangea.add_argument("--inspecionar", action="store_true", help="só lê, sem gravar")
+    p_pangea.set_defaults(funcao=_coletar_pangea)
     p_coletar = sub.add_parser("coletar", help="coleta uma fonte")
     fontes = p_coletar.add_subparsers(dest="fonte", required=True)
     p_stj = fontes.add_parser(stj.FONTE_ID, help="STJ dados abertos: precedentes qualificados")
@@ -349,6 +391,8 @@ def montar_parser() -> argparse.ArgumentParser:
         tjrs_irdr.FONTE_ID: "TJRS: IRDR pela página de temas admitidos",
         tjrs_iac.FONTE_ID: "TJRS: IAC pela página de temas admitidos",
         tjmg_sumulas.FONTE_ID: "TJMG: súmulas pelo PDF oficial com todos os enunciados",
+        tjrj_irdr.FONTE_ID: "TJRJ: IRDR pela API do Portal do Conhecimento",
+        tjrj_iac.FONTE_ID: "TJRJ: IAC pela API do Portal do Conhecimento",
         trf4_sumulas.FONTE_ID: "TRF4: súmulas pela página oficial",
         trf4_irdr.FONTE_ID: "TRF4: IRDR pela lista oficial",
         trf4_iac.FONTE_ID: "TRF4: IAC pela lista oficial",

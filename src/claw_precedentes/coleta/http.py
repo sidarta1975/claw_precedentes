@@ -12,6 +12,8 @@ import random
 import ssl
 import time
 from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
 from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
@@ -33,6 +35,16 @@ def contexto_tls() -> ssl.SSLContext:
     contexto.check_hostname = True
     contexto.verify_mode = ssl.CERT_REQUIRED
     return contexto
+
+
+@dataclass(frozen=True)
+class CorpoJson:
+    """Corpo de POST enviado como JSON (``postar_json``)."""
+
+    conteudo: dict[str, Any]
+
+
+Corpo = dict[str, str] | CorpoJson
 
 
 class AcessoProibido(RuntimeError):
@@ -118,7 +130,7 @@ class ClienteHttp:
         except (TypeError, ValueError):
             return 0.0
 
-    def _tentar(self, url: str, dados: dict[str, str] | None = None) -> httpx.Response:
+    def _tentar(self, url: str, dados: Corpo | None = None) -> httpx.Response:
         dominio = urlsplit(url).netloc
         tentativas = max(1, self._config.tentativas)
         ultimo_erro = ""
@@ -130,6 +142,8 @@ class ClienteHttp:
             try:
                 if dados is None:
                     resposta = cliente.get(url)
+                elif isinstance(dados, CorpoJson):
+                    resposta = cliente.post(url, json=dados.conteudo)
                 else:
                     resposta = cliente.post(url, data=dados)
             except httpx.TransportError as erro:
@@ -183,7 +197,11 @@ class ClienteHttp:
         """POST de formulário, com as mesmas regras do GET (robots, intervalo, desafio)."""
         return self._pedir(url, dados)
 
-    def _pedir(self, url: str, dados: dict[str, str] | None) -> httpx.Response:
+    def postar_json(self, url: str, conteudo: dict[str, Any]) -> httpx.Response:
+        """POST com corpo JSON, com as mesmas regras do GET (robots, intervalo, desafio)."""
+        return self._pedir(url, CorpoJson(conteudo))
+
+    def _pedir(self, url: str, dados: Corpo | None) -> httpx.Response:
         for _ in range(MAX_REDIRECIONAMENTOS + 1):
             robots = self._robots_do(url)
             bloqueio = self._bloqueios.get(urlsplit(url).netloc)
