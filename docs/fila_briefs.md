@@ -19,7 +19,7 @@ Ordem alterada pelo dono em 2026-12-01: 027, 028 e 030 antes de retomar o 018. P
 | 13 | 022 | Onda 8: TRTs de pequeno porte | feito (309 enunciados de 8 TRTs pelo Pangea; TRT13 e TRT22 bloqueados por robots.txt; TRT16 como pendência técnica) |
 | 14 | 023 | Onda 9: TREs e TJMs | feito (9 súmulas do TJMMG; 27 TREs e TJMSP bloqueados por robots.txt; TJMRS como pendência técnica) |
 | 15 | 024 | STF: temas sem tese | feito (163 temas pela página de cada tema; LIGACAO com os saltos) |
-| 16 | 025 | STF: controle concentrado | pendente |
+| 16 | 025 | STF: controle concentrado | feito: SEM_COLETA_AUTOMATICA (sem lista oficial fora de /processos; cobertura pelo Pangea/BNP) |
 | 17 | 029 | Exportação canônica e para o pandora_96 | pendente |
 | 18 | 031 | Classificação por IA offline | pendente |
 | — | 026 | Nova tentativa única: TST e TSE | aguardando: não antes de 07/12/2026 |
