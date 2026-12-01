@@ -1,6 +1,6 @@
 # ESTADO ATUAL — claw_precedentes
 
-**Versão:** 3 · **Data:** 2026-11-30 · **Medido em:** 2026-11-30
+**Versão:** 4 · **Data:** 2026-12-01 · **Medido em:** 2026-12-01
 
 ## 1. O que o software faz
 
@@ -11,9 +11,13 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | Peça | Onde está | Estado | Medição |
 |---|---|---|---|
 | Plano versão 4 | `docs/plano_claw_precedentes_v4_2026-11-28.md` | aguardando deliberação do comitê | — |
-| Briefs 001 a 009 | `docs/briefs/` | executados (007 encerrado na fase 1) | 203 testes, GATE VERDE |
+| Briefs 001 a 017, 027, 028 e 030 | `docs/briefs/` | executados (007 encerrado na fase 1; 018 em execução) | 329 testes, GATE VERDE |
 | Banco append-only | `src/claw_precedentes/banco/` | pronto | — |
-| Contrato do identificador | `docs/contrato_identificador_v1.md` | versão 1 | — |
+| Contrato do identificador | `docs/contrato_identificador_v1.md` | versão 1.1 | — |
+| Memória dos sites (brief 027) | `registro.py`: `conferir_estrutura`, `fechar_memoria` | pronto em todas as fontes | 2 rodadas reais, 0 eventos falsos |
+| Comando `situacao` (brief 028) | `src/claw_precedentes/situacao.py` | pronto, só leitura | JSON em `dados/relatorios/` |
+| Cópia de segurança (brief 028) | `src/claw_precedentes/copia.py`; `copia-seguranca`, `restaurar-copia` | pronto; recusa sem `destino_copia` | prova real em pasta temporária: 9.804 arquivos conferidos |
+| `coletar todas` e coleta semanal (brief 030) | `cli.py`; `scripts/coleta_semanal.sh`; `config/launchd/…plist.exemplo` | pronto; LaunchAgent não instalado (instalação do dono) | rodada real: 48 fontes, 0 falhas, 1h04min |
 | Repositório | `github.com/sidarta1975/claw_precedentes` | `main` igual a `origin/main` | — |
 
 ### Acervo coletado (coletas reais de 2026-11-30)
@@ -87,7 +91,8 @@ Fila de briefs em `docs/fila_briefs.md` (briefs 013 a 033), processada em modo a
 ## 7. Pendências
 
 - Decisões do dono listadas no anexo B do plano (2026-11-28).
-- Destino da cópia de segurança (2026-11-28).
+- Destino da cópia de segurança (2026-11-28): definir `destino_copia` em `config/config.toml`; o teste real de restauração no destino aguarda isso (2026-12-01).
+- Instalação do LaunchAgent da coleta semanal: comandos no relatório do brief 030 (2026-12-01).
 - Tabela de situação do STJ e lista de valores de `tipoPrecedente`: preencher depois da primeira coleta real (2026-11-29).
 - Súmulas do STJ: sem fonte automática; caminhos sem contornar o bloqueio são pedido ao STJ ou Pangea/BNP (2026-11-30).
 - Nova tentativa única dos repetitivos do TST e releitura única do `robots.txt` do TSE, juntas, em outro dia a decidir pelo dono (2026-11-30).
