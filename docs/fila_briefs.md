@@ -4,12 +4,12 @@ Processada pelo Claude Code em modo automático (`AGENTS`, seção 7). Comando d
 
 | Ordem | Brief | Assunto | Situação |
 |---|---|---|---|
-| 1 | 013 | Onda 1: TNU | feito (questões de ordem: parado, padrão item 3) |
-| 2 | 014 | Onda 1: TJSP | feito (Turma de Uniformização: parado, padrão item 3) |
+| 1 | 013 | Onda 1: TNU | feito (questões de ordem coletadas na retomada) |
+| 2 | 014 | Onda 1: TJSP | feito (Turma de Uniformização coletada na retomada; 16 versões marcadas REVISAO_HUMANA) |
 | 3 | 015 | Onda 2: TRF3, TRF4 e TRF1 | feito (TRF4 coletado; TRF3 e TRF1 sem coleta automática) |
-| 4 | 016 | Onda 3: TRT2, TRT15, TRT1, TRT3 e TRT4 | feito em parte (TRT4 e súmulas do TRT15 coletados; TRT1 sem coleta; parado: como recortar as páginas irregulares do TRT2 e do TRT3 e as teses do TRT15 que só existem dentro dos PDFs das resoluções?) |
-| 5 | 017 | Onda 4: TJRJ, TJMG, TJRS e TJPR | feito em parte (súmulas do TJMG e IRDR/IAC do TJRS coletados; TJRJ e súmulas do TJRS sem coleta automática; parado: como recortar a página de IRDR do TJPR, em texto corrido?) |
-| 6 | 018 | Onda 5: TRF6, TRF5, TRF2 e TRUs | pendente |
+| 4 | 016 | Onda 3: TRT2, TRT15, TRT1, TRT3 e TRT4 | feito (TRT4 e súmulas do TRT15 por página oficial; TRT1, TRT2, TRT3, teses do TRT15 e IRDR/IAC pelo Pangea) |
+| 5 | 017 | Onda 4: TJRJ, TJMG, TJRS e TJPR | feito (TJRJ IRDR/IAC; TJMG súmulas; TJRS IRDR/IAC; TJPR IRDR por regra própria; pendentes: súmulas do TJRJ, do TJPR e do TJRS, IRDR/IAC do TJMG) |
+| 6 | 018 | Onda 5: TRF6, TRF5, TRF2 e TRUs | em execução |
 | 7 | 019 | Onda 6: TJs de médio porte | pendente |
 | 8 | 020 | Onda 7: TRTs de médio porte | pendente |
 | 9 | 021 | Onda 8: TJs de pequeno porte | pendente |
@@ -28,8 +28,4 @@ Processada pelo Claude Code em modo automático (`AGENTS`, seção 7). Comando d
 
 ## Paradas em aberto
 
-- TRT2, TRT3 e teses do TRT15 (brief 016): páginas com estrutura que varia por item (TRT2, TRT3) e teses só dentro de PDFs de resoluções (TRT15). Guardar o bloco inteiro, esperar o Pangea/BNP ou aprovar regra própria por site?
-- TJPR IRDR (brief 017): página em texto corrido (situação, questão e decisão no mesmo bloco). Guardar o bloco inteiro, esperar o Pangea/BNP ou aprovar regra própria?
-- IRDR e IAC de TRTs no `precedentesWeb` (JSF com sessão), do TJMG no RUPE (JSF) ou em painel Power BI: usar o Pangea do TRT4 (`pangea.trt4.jus.br`)? Assunto do brief 032.
-
-- Enunciados de turmas recursais e de uniformização: contrato do identificador para `ENUNCIADO` por órgão (padrão, item 3). Decisão do dono.
+Nenhuma (decisões do dono de 2026-12-01 aplicadas; ver `docs/execucao/execucao_retomada_paradas_2026-12-01.md`).

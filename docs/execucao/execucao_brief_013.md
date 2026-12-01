@@ -209,3 +209,8 @@ Usei expressão regular e `html.unescape` sobre o original guardado em `dados/`.
 - **Questões de ordem da TNU:** aguardando a decisão do dono sobre `ENUNCIADO` por órgão (padrão, item 3).
 - **Conferência no Pangea/BNP:** quando houver credencial (brief 032).
 - **Commit de código:** o `scripts/fechar_tarefa.sh 013` recusou fechar só os arquivos da TNU, porque os do TJSP (brief 014) já estavam na árvore. Para não contornar a recusa, o código dos briefs 013 e 014 vai num único commit, com o número 014. Os documentos deste brief têm commit próprio.
+
+
+## Retomada (2026-12-01)
+
+As paradas deste brief foram resolvidas pelas decisões do dono de 2026-12-01. Ver `docs/execucao/execucao_retomada_paradas_2026-12-01.md`.

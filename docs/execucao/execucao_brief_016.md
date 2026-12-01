@@ -191,3 +191,8 @@ GATE VERDE
 
 - **TRT2, TRT3 e teses do TRT15:** resposta do dono às paradas.
 - **IRDR e IAC do TRT4, TRT2 e TRT15:** Pangea/BNP ou decisão do dono.
+
+
+## Retomada (2026-12-01)
+
+As paradas deste brief foram resolvidas pelas decisões do dono de 2026-12-01. Ver `docs/execucao/execucao_retomada_paradas_2026-12-01.md`.

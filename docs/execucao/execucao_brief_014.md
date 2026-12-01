@@ -233,3 +233,8 @@ Nenhum erro, nenhum salto.
 - **Enunciados da Turma de Uniformização do TJSP:** aguardando a decisão do dono sobre `ENUNCIADO` por órgão.
 - **Incidentes inadmitidos e pendentes:** estão só numa "tabela em PDF" e não foram coletados. A lista coletada é a de admitidos.
 - **Conferência no Pangea/BNP:** brief 032.
+
+
+## Retomada (2026-12-01)
+
+As paradas deste brief foram resolvidas pelas decisões do dono de 2026-12-01. Ver `docs/execucao/execucao_retomada_paradas_2026-12-01.md`.

@@ -120,3 +120,8 @@ GATE VERDE
 - **TJPR IRDR:** resposta do dono.
 - **IRDR e IAC do TJMG, súmulas e IAC do TJPR, e o TJRJ inteiro:** Pangea/BNP (brief 032) ou nova decisão.
 - **Súmulas do TJRS:** o PDF de 2020 está em área proibida pelo `robots.txt`.
+
+
+## Retomada (2026-12-01)
+
+As paradas deste brief foram resolvidas pelas decisões do dono de 2026-12-01. Ver `docs/execucao/execucao_retomada_paradas_2026-12-01.md`.

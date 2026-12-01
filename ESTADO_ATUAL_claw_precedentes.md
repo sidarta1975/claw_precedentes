@@ -45,17 +45,20 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TRF1 | todos | `www.trf1.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt proíbe) |
 | TRT4 | súmulas | página oficial | 142 (35 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TRT4 | teses jurídicas prevalecentes | página oficial | 9 | 0 | `CERTIFICADO_COM_RESSALVAS` |
-| TRT1 | todos | `www.trt1.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt 403) |
-| TRT2 | súmulas e teses | página oficial | — | — | parado: recorte por item (brief 016) |
+| TRT1 | súmulas, teses, IRDR, IAC | Pangea do TRT4 (portal com robots.txt 403) | 69, 13, 37, 3 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRT2 | súmulas, teses, IRDR, IAC | Pangea do TRT4 | 80, 25, 46, 10 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TRT15 | súmulas | PDF oficial (versão compilada 15/06/2026) | 146 (25 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
-| TRT15 | IRDR, IAC | `pje.trt15.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt 403) |
-| TRT3 | súmulas e teses | páginas oficiais | — | — | parado: estrutura varia por item (brief 016) |
+| TRT3 | súmulas, teses, IRDR, IAC | Pangea do TRT4 | 73, 23, 52, 1 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRT4 | IRDR, IAC | Pangea do TRT4 | 42, 4 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRT15 | teses, IRDR, IAC | Pangea do TRT4 | 10, 27, 1 | 2 | `CERTIFICADO_COM_RESSALVAS` |
+| TNU | questões de ordem (`ENUNCIADO:QO`) | lista oficial | 59 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJSP | súmulas da Turma de Uniformização (`ENUNCIADO:TURMAUNIF`) | PDF oficial | 10 (3 revogadas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJMG | súmulas | PDF oficial (nov/2026) | 93 (10 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJRS | IRDR | página de temas admitidos | 38 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJRS | IAC | página de temas admitidos | 6 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJRS | súmulas | PDF em /static/ | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt) |
-| TJRJ | todos | `www.tjrj.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (certificado TLS não verificável) |
-| TJPR | IRDR | página de IRDR admitidos | — | — | parado: texto corrido (brief 017) |
+| TJRJ | IRDR, IAC | API do Portal do Conhecimento | 56, 10 | 3 | `CERTIFICADO_COM_RESSALVAS` |
+| TJPR | IRDR | página de IRDR admitidos (regra tjpr_v1) | 61 (8 sem texto) | 0 | `CERTIFICADO_COM_RESSALVAS` |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
@@ -88,7 +91,7 @@ Fila de briefs em `docs/fila_briefs.md` (briefs 013 a 033), processada em modo a
 - Tabela de situação do STJ e lista de valores de `tipoPrecedente`: preencher depois da primeira coleta real (2026-11-29).
 - Súmulas do STJ: sem fonte automática; caminhos sem contornar o bloqueio são pedido ao STJ ou Pangea/BNP (2026-11-30).
 - Nova tentativa única dos repetitivos do TST e releitura única do `robots.txt` do TSE, juntas, em outro dia a decidir pelo dono (2026-11-30).
-- Enunciados de turmas (questões de ordem da TNU, Turma de Uniformização do TJSP): parados até a decisão sobre `ENUNCIADO` por órgão (2026-12-01).
+- Exportação (brief 029): ignorar versões marcadas com REVISAO_HUMANA "erro de extração corrigido" (2026-12-01).
 - Súmulas do STM: conferir as 18 com o Pangea/BNP (2026-12-01).
 - Súmulas do TSE: cobertas pelo Pangea/BNP até haver fonte oficial permitida (2026-11-30).
 - Escolha definitiva entre os dois `Temas.csv` do STJ: hoje usa o mais recente; confirmar com `--inspecionar` (2026-11-29).
