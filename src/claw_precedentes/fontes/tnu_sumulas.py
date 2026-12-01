@@ -169,16 +169,16 @@ def separar_nota(enunciado: str) -> tuple[str, str | None]:
     return aparar_pontas(enunciado[:inicio]), aparar_pontas(enunciado[inicio:])
 
 
-def ler_lista(html: str) -> list[ItemLista]:
-    """Linhas da lista oficial, na ordem da página."""
+def ler_lista(html: str, rotulo_lista: re.Pattern[str] = _ROTULO_LISTA) -> list[ItemLista]:
+    """Linhas da lista oficial, na ordem da página (``rotulo_lista`` acha o número)."""
     itens: list[ItemLista] = []
     for celulas in _linhas(html):
         if len(celulas) != 2:
             continue
         rotulo, *publicacao = _BR.split(celulas[0])
-        achado = _ROTULO_LISTA.search(_texto(rotulo))
+        achado = rotulo_lista.search(_texto(rotulo))
         if achado is None:
-            raise FonteInvalida(f"linha da lista sem 'SÚMULA <n>': {_texto(rotulo)[:80]!r}")
+            raise FonteInvalida(f"linha da lista sem número: {_texto(rotulo)[:80]!r}")
         itens.append(
             ItemLista(
                 int(achado.group(1)),
@@ -187,7 +187,7 @@ def ler_lista(html: str) -> list[ItemLista]:
             )
         )
     if not itens:
-        raise FonteInvalida("lista sem nenhuma súmula")
+        raise FonteInvalida("lista sem nenhum item")
     return itens
 
 

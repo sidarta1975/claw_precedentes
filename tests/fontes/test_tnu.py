@@ -288,3 +288,23 @@ def test_conversao_de_especie_tnu() -> None:
     assert tema.legal_case_type == "tese"
     assert tema.precedent_hierarchy is None
     assert tema.motivo == "nível inexistente na escala do pandora_96"
+
+
+def test_questoes_de_ordem(ambiente: Ambiente) -> None:
+    from claw_precedentes.fontes import tnu_questoes_ordem as qo
+
+    conexao, pasta, site, cliente = ambiente
+    site.paginas[qo.URL_LISTA] = (_ler("questoes.html"), LATIN1)
+    resultado = qo.coletar(conexao, pasta, cliente, HOJE)
+    assert resultado["contagens"]["itens_lidos"] == 2
+    caminho, campos = conexao.execute(
+        "SELECT caminho_txt, campos_fonte_json FROM versao_enunciado"
+        " WHERE external_id = 'TNU:ENUNCIADO:QO:2'"
+    ).fetchone()
+    assert (pasta / caminho).read_text(encoding="utf-8") == "Texto inventado dois (PUIL/STJ)."
+    assert json.loads(campos)["nota_julgamento"].startswith("Aprovada, a alteração")
+    assert _coleta(conexao, "TNU:ENUNCIADO:QO:2")["situacao_convertida"] == "alterado"
+    assert qo.separar_nota("Texto. (Aprovada na sessão).") == ("Texto.", "(Aprovada na sessão).")
+    assert qo.separar_nota("Sem nota.") == ("Sem nota.", None)
+    segunda = qo.coletar(conexao, pasta, cliente, HOJE)
+    assert segunda["contagens"].get("versoes_novas", 0) == 0
