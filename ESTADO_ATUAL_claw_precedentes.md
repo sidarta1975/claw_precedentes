@@ -11,7 +11,7 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | Peça | Onde está | Estado | Medição |
 |---|---|---|---|
 | Plano versão 4 | `docs/plano_claw_precedentes_v4_2026-11-28.md` | aguardando deliberação do comitê | — |
-| Briefs 001 a 017, 027, 028 e 030 | `docs/briefs/` | executados (007 encerrado na fase 1; 018 em execução) | 329 testes, GATE VERDE |
+| Briefs 001 a 018, 027, 028 e 030 | `docs/briefs/` | executados (007 encerrado na fase 1; 018 com parada no TRF2) | 358 testes, GATE VERDE |
 | Banco append-only | `src/claw_precedentes/banco/` | pronto | — |
 | Contrato do identificador | `docs/contrato_identificador_v1.md` | versão 1.1 | — |
 | Memória dos sites (brief 027) | `registro.py`: `conferir_estrutura`, `fechar_memoria` | pronto em todas as fontes | 2 rodadas reais, 0 eventos falsos |
@@ -63,6 +63,16 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TJRS | súmulas | PDF em /static/ | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt) |
 | TJRJ | IRDR, IAC | API do Portal do Conhecimento | 56, 10 | 3 | `CERTIFICADO_COM_RESSALVAS` |
 | TJPR | IRDR | página de IRDR admitidos (regra tjpr_v1) | 61 (8 sem texto) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRF6 | IRDR | tabela do NUGEPNAC (identificador: número do processo) | 2 | — | `CERTIFICADO_COM_RESSALVAS` |
+| TRF6 | IAC | tabela do NUGEPNAC (numeração oficial) | 5 | 1 | `CERTIFICADO_COM_RESSALVAS` |
+| TRF5 | IRDR | PDF de levantamento (regra trf5_v1; número do processo) | 33 | — | `CERTIFICADO_COM_RESSALVAS` |
+| TRF5 | IAC | PDF de levantamento (regra trf5_v1) | 3 (1 sem texto) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRF2 | súmulas | página oficial | 62 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRF2 | IRDR, IAC | PDFs de controle | — | — | parada do brief 018 (campos fora de ordem no PDF) |
+| TRU2 | súmulas | página do TRF2 | 65 (4 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRU5 | teses | página do JEF/TRF5 (número do processo) | 156 | — | `CERTIFICADO_COM_RESSALVAS` |
+| TRU6 | teses | página de teses e representativos do TRF6 | 19 (1 suspensa) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TRU1, TRU3, TRU4 | súmulas e teses | sites do TRF1, TRF3 e TRF4 | — | — | `SEM_COLETA_AUTOMATICA` em 2026-12-01 (robots.txt, sem resposta, robots.txt) |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
@@ -96,6 +106,8 @@ Fila de briefs em `docs/fila_briefs.md` (briefs 013 a 033), processada em modo a
 - Tabela de situação do STJ e lista de valores de `tipoPrecedente`: preencher depois da primeira coleta real (2026-11-29).
 - Súmulas do STJ: sem fonte automática; caminhos sem contornar o bloqueio são pedido ao STJ ou Pangea/BNP (2026-11-30).
 - Nova tentativa única dos repetitivos do TST e releitura única do `robots.txt` do TSE, juntas, em outro dia a decidir pelo dono (2026-11-30).
+- Parada do brief 018: IRDR e IAC do TRF2 (regra por posição, tabela sem texto ou Pangea/BNP) (2026-12-01).
+- Representativos de controvérsia da TRU6 e enunciados das Turmas Recursais da 6ª Região: fora do escopo do brief 018 (2026-12-01).
 - Exportação (brief 029): ignorar versões marcadas com REVISAO_HUMANA "erro de extração corrigido" (2026-12-01).
 - Súmulas do STM: conferir as 18 com o Pangea/BNP (2026-12-01).
 - Súmulas do TSE: cobertas pelo Pangea/BNP até haver fonte oficial permitida (2026-11-30).

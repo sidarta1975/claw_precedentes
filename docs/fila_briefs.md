@@ -12,7 +12,7 @@ Ordem alterada pelo dono em 2026-12-01: 027, 028 e 030 antes de retomar o 018. P
 | 6 | 027 | Memória dos sites: desaparecimento e mudança de página | feito (3 rodadas reais sem evento falso; código de 027, 028 e 030 em ab79da9) |
 | 7 | 028 | Comando de situação e cópia de segurança | feito (prova real em pasta temporária); restauração no destino definitivo aguardando: destino_copia definido pelo dono |
 | 8 | 030 | Execução periódica | feito (rodada real 1h04min, 0 falhas); instalação do LaunchAgent é do dono |
-| 9 | 018 | Onda 5: TRF6, TRF5, TRF2 e TRUs | em execução (levantamento parcial; TRF6 decidido em 2026-12-01: identificador pelo número do processo, só dígitos) |
+| 9 | 018 | Onda 5: TRF6, TRF5, TRF2 e TRUs | feito, com parada: TRF2 IRDR/IAC (PDF com campos fora de ordem — regra por posição, só a tabela sem texto, ou esperar o Pangea/BNP?); coletados TRF6 IRDR/IAC, TRF5 IRDR/IAC, súmulas do TRF2 e da TRU2, teses da TRU5 e da TRU6 |
 | 10 | 019 | Onda 6: TJs de médio porte | pendente |
 | 11 | 020 | Onda 7: TRTs de médio porte | pendente |
 | 12 | 021 | Onda 8: TJs de pequeno porte | pendente |
@@ -28,4 +28,4 @@ Ordem alterada pelo dono em 2026-12-01: 027, 028 e 030 antes de retomar o 018. P
 
 ## Paradas em aberto
 
-Nenhuma.
+- **018, IRDR e IAC do TRF2:** os PDFs de controle (uma página cada) saem do `pypdf` com os campos de temas diferentes fora de ordem. Opções: (a) aprovar regra de extração por posição; (b) coletar só a tabela de IRDR suscitados, sem texto; (c) esperar o Pangea/BNP (brief 032). Detalhes em `docs/execucao/execucao_brief_018.md`.
