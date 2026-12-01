@@ -1,5 +1,5 @@
 {
-  "versao": "1.2",
+  "versao": "1.3",
   "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 018; registro do que o banco não guarda",
   "padrao_coletado": "CERTIFICADO_COM_RESSALVAS",
   "observacao": "CERTIFICADO exige conferência com o Pangea/BNP do CNJ (brief 032); até lá toda fonte coletada fica CERTIFICADO_COM_RESSALVAS",
@@ -12,6 +12,12 @@
     {"tribunal": "TRF1", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe todos os robôs fora dos buscadores", "verificado_em": "2026-12-01"},
     {"tribunal": "TJRS", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "PDF em /static/, proibido pelo robots.txt", "verificado_em": "2026-12-01"},
     {"tribunal": "TRF6", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "o portal não tem página de súmulas do tribunal (só teses e súmulas da TRU6)", "verificado_em": "2026-12-01"},
-    {"tribunal": "TRF5", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "o link 'Súmulas' do portal volta para a página de legislação; nenhuma lista de súmulas nas páginas de jurisprudência e legislação", "verificado_em": "2026-12-01"}
+    {"tribunal": "TRF5", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "o link 'Súmulas' do portal volta para a página de legislação; nenhuma lista de súmulas nas páginas de jurisprudência e legislação", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRF2", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "parada do brief 018: os PDFs de controle (uma página cada) entregam pelo pypdf os campos de temas diferentes fora de ordem; separar exigiria leitura por posição, fora das regras aprovadas", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRU1", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "fica no site do TRF1, cujo robots.txt proíbe todos os robôs fora dos buscadores", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRU3", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "fica no site do TRF3, sem resposta (tempo esgotado)", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRU4", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "página cojef_sumulas_TRU proibida pelo robots.txt do TRF4", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRU5", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "o portal do JEF da 5ª Região só publica teses fixadas da TRU (o link 'Súmulas' leva às súmulas do STF)", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRU6", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "a página 'Teses, Súmulas e Representativos' só traz teses e representativos", "verificado_em": "2026-12-01"}
   ]
 }

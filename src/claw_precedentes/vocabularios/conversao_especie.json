@@ -1,6 +1,6 @@
 {
-  "versao": "1.7",
-  "origem": "claw_precedentes, plano v4 seção 7.2, brief 003 e brief 010 (TST: PRECEDENTE_NORMATIVO, IAC, IRDR) brief 012 (STM: SUMULA) brief 013 (TNU: TEMA_REPETITIVO) brief 014 (TJ: SUMULA) e brief 015 (TRF: SUMULA sem nível, pelo padrão de coleta item 5) brief 016 (TRT: SUMULA e TESE sem nível) e retomada de 2026-12-01 (ENUNCIADO de TNU e TJ, sem nível)",
+  "versao": "1.8",
+  "origem": "claw_precedentes, plano v4 seção 7.2, brief 003 e brief 010 (TST: PRECEDENTE_NORMATIVO, IAC, IRDR) brief 012 (STM: SUMULA) brief 013 (TNU: TEMA_REPETITIVO) brief 014 (TJ: SUMULA) e brief 015 (TRF: SUMULA sem nível, pelo padrão de coleta item 5) brief 016 (TRT: SUMULA e TESE sem nível) e retomada de 2026-12-01 (ENUNCIADO de TNU e TJ, sem nível) e brief 018 (TESE de TRU, sem nível, como autoriza o brief)",
   "familias": [
     "STF",
     "STJ",
@@ -279,6 +279,13 @@
       "especie": "ENUNCIADO",
       "familia": "TJ",
       "legal_case_type": "enunciado",
+      "precedent_hierarchy": null,
+      "motivo": "nível inexistente na escala do pandora_96"
+    },
+    {
+      "especie": "TESE",
+      "familia": "TRU",
+      "legal_case_type": "tese",
       "precedent_hierarchy": null,
       "motivo": "nível inexistente na escala do pandora_96"
     }
