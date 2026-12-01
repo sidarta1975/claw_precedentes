@@ -6,7 +6,14 @@ cabeçalho ("Súmula" / "Teor") é ignorada. Usada pela TJSC e por outros tribun
 estrutura.
 
 Texto (``html_v1`` + pontas): a segunda célula inteira. A marca entre parênteses sai do
-número e vira a situação; sem marca, vale a frase fixa de "sem marca" da fonte.
+número e vira a situação; sem marca, vale a frase fixa de "sem marca" da fonte. Linhas sem
+texto na primeira célula (separadores) são ignoradas.
+
+Duas opções por fonte, desligadas por padrão:
+- ``rotulo_primeira_linha``: o número vem da primeira linha da primeira célula; as demais
+  linhas (julgamento, publicação) vão para ``dados_rotulo``;
+- ``corte_linha_em_branco``: o texto vai até a primeira linha em branco da segunda célula; o
+  resto (referência do incidente de origem) vai para ``depois_do_texto``.
 """
 
 from __future__ import annotations
@@ -57,6 +64,8 @@ class ConfigTabela:
     url: str
     descricao: str
     sem_marca: str
+    rotulo_primeira_linha: bool = False
+    corte_linha_em_branco: bool = False
 
 
 @dataclass(frozen=True)
@@ -69,15 +78,21 @@ class Linha:
     marca: str | None
     texto: str
     link: str | None
+    dados_rotulo: str = ""
+    depois_do_texto: str = ""
 
 
 def _rotulo(fragmento: str) -> str:
     return re.sub(r"\s+", " ", texto_html_v1(fragmento)).strip()
 
 
-def ler_pagina(fonte: str) -> tuple[list[Linha], list[tuple[int, str, str]]]:
+def ler_pagina(
+    fonte: str, config: ConfigTabela | None = None
+) -> tuple[list[Linha], list[tuple[int, str, str]]]:
     """Súmulas da tabela e linhas rejeitadas (posição, motivo, conteúdo)."""
-    tabelas = [t for t in _TABELA.findall(fonte) if _NUMERO.match(_primeira(t))]
+    primeira_linha = config is not None and config.rotulo_primeira_linha
+    corte = config is not None and config.corte_linha_em_branco
+    tabelas = [t for t in _TABELA.findall(fonte) if _NUMERO.match(_primeira(t, primeira_linha))]
     if len(tabelas) != 1:
         raise FonteInvalida(f"esperada 1 tabela de súmulas, achadas {len(tabelas)}")
     linhas: list[Linha] = []
@@ -86,11 +101,16 @@ def ler_pagina(fonte: str) -> tuple[list[Linha], list[tuple[int, str, str]]]:
         celulas = _CELULA.findall(bruta)
         if not celulas:
             continue
-        rotulo = _rotulo(celulas[0])
-        if rotulo.lower() in ("súmula", "súmulas", "número"):
+        rotulo, dados_rotulo = _rotulo_e_dados(celulas[0], primeira_linha)
+        if not rotulo or rotulo.lower() in ("súmula", "súmulas", "número"):
             continue
         achado = _NUMERO.match(rotulo)
         texto = aparar_pontas(texto_html_v1(celulas[1])) if len(celulas) == 2 else ""
+        depois = ""
+        if corte and texto:
+            partes = re.split(r"\n[ \t\xa0]*\n", texto, maxsplit=1)
+            texto = aparar_pontas(partes[0])
+            depois = aparar_pontas(partes[1]) if len(partes) > 1 else ""
         if achado is None or len(celulas) != 2 or not texto:
             conteudo = "\n".join(_rotulo(c) for c in celulas)
             rejeitadas.append((posicao, f"linha fora do padrão: {rotulo!r}", conteudo))
@@ -104,6 +124,8 @@ def ler_pagina(fonte: str) -> tuple[list[Linha], list[tuple[int, str, str]]]:
                 achado.group(2).strip() if achado.group(2) else None,
                 texto,
                 link.group(1) if link else None,
+                dados_rotulo,
+                depois,
             )
         )
     if not linhas:
@@ -111,11 +133,21 @@ def ler_pagina(fonte: str) -> tuple[list[Linha], list[tuple[int, str, str]]]:
     return linhas, rejeitadas
 
 
-def _primeira(tabela: str) -> str:
+def _rotulo_e_dados(fragmento: str, primeira_linha: bool) -> tuple[str, str]:
+    if not primeira_linha:
+        return _rotulo(fragmento), ""
+    linhas = [aparar_pontas(x) for x in texto_html_v1(fragmento).split("\n")]
+    linhas = [x for x in linhas if x]
+    if not linhas:
+        return "", ""
+    return re.sub(r"\s+", " ", linhas[0]), "\n".join(linhas[1:])
+
+
+def _primeira(tabela: str, primeira_linha: bool = False) -> str:
     for bruta in _LINHA.findall(tabela):
         celulas = _CELULA.findall(bruta)
         if celulas:
-            rotulo = _rotulo(celulas[0])
+            rotulo, _ = _rotulo_e_dados(celulas[0], primeira_linha)
             if _NUMERO.match(rotulo):
                 return rotulo
     return ""
@@ -177,7 +209,7 @@ def coletar(
         resposta = _obter(cliente, config.url)
         captura = guardar(conexao, pasta_dados, config.fonte_id, config.url, resposta, exec_id)
         conexao.commit()
-        linhas, rejeitadas = ler_pagina(resposta.text)
+        linhas, rejeitadas = ler_pagina(resposta.text, config)
         registro.conferir_estrutura(
             conexao,
             config.fonte_id,
@@ -225,6 +257,8 @@ def coletar(
                 "rotulo": linha.rotulo,
                 "marca_situacao": linha.marca,
                 "link": linha.link,
+                "dados_rotulo": linha.dados_rotulo or None,
+                "depois_do_texto": linha.depois_do_texto or None,
                 "posicao_na_tabela": linha.posicao,
                 "url_pagina": config.url,
                 "metodo_texto": METODO_TEXTO,
@@ -273,7 +307,7 @@ def coletar(
 
 def inspecionar(cliente: ClienteHttp, config: ConfigTabela) -> dict[str, Any]:
     """Lê a tabela e mostra totais e três súmulas, sem gravar no banco."""
-    linhas, rejeitadas = ler_pagina(_obter(cliente, config.url).text)
+    linhas, rejeitadas = ler_pagina(_obter(cliente, config.url).text, config)
     numeros = {linha.numero for linha in linhas}
     maior = max(numeros)
     return {

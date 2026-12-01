@@ -109,3 +109,22 @@ def test_desafio_e_inspecionar(ambiente: Ambiente) -> None:
     with pytest.raises(AcessoBloqueado):
         tjsc_sumulas.coletar(conexao, pasta, cliente, HOJE)
     assert conexao.execute("SELECT COUNT(*) FROM enunciado").fetchone()[0] == 0
+
+
+def test_tjms_rotulo_e_corte(ambiente: Ambiente) -> None:
+    from claw_precedentes.fontes import tjms_sumulas
+
+    conexao, pasta, site, cliente = ambiente
+    pagina = (Path(__file__).parents[1] / "fixtures" / "tjms" / "sumulas.html").read_text(
+        encoding="utf-8"
+    )
+    linhas, rejeitadas = tabela_sumulas.ler_pagina(pagina, tjms_sumulas.CONFIG)
+    assert rejeitadas == []
+    assert [(x.numero, x.texto) for x in linhas] == [
+        (1, "Verbete inventado um."),
+        (3, "Verbete inventado três."),
+    ]
+    assert linhas[0].dados_rotulo == "Julgamento 06/06/1990\nDJMS 08/06/1990, p. 1"
+    assert linhas[0].depois_do_texto == "Incidente de Uniformização inventado n. 01/89."
+    with pytest.raises(tabela_sumulas.FonteInvalida):  # sem a opção, o rótulo não casa
+        tabela_sumulas.ler_pagina(pagina, tjsc_sumulas.CONFIG)
