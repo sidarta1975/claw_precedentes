@@ -1,6 +1,6 @@
 {
-  "versao": "1.4",
-  "origem": "claw_precedentes, plano v4 seção 7.2, brief 003 e brief 010 (TST: PRECEDENTE_NORMATIVO, IAC, IRDR) brief 012 (STM: SUMULA) brief 013 (TNU: TEMA_REPETITIVO) e brief 014 (TJ: SUMULA)",
+  "versao": "1.5",
+  "origem": "claw_precedentes, plano v4 seção 7.2, brief 003 e brief 010 (TST: PRECEDENTE_NORMATIVO, IAC, IRDR) brief 012 (STM: SUMULA) brief 013 (TNU: TEMA_REPETITIVO) brief 014 (TJ: SUMULA) e brief 015 (TRF: SUMULA sem nível, pelo padrão de coleta item 5)",
   "familias": [
     "STF",
     "STJ",
@@ -210,7 +210,7 @@
       "familia": "TRF",
       "legal_case_type": "sumula",
       "precedent_hierarchy": null,
-      "motivo": "nível pendente de decisão do dono (anexo B do plano)"
+      "motivo": "nível inexistente na escala do pandora_96"
     },
     {
       "especie": "PRECEDENTE_NORMATIVO",
