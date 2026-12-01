@@ -57,6 +57,7 @@ from claw_precedentes.fontes import (
     trf6_irdr,
     trt4_sumulas,
     trt4_teses,
+    trt6_teses,
     trt15_sumulas,
     tru2_sumulas,
     tru5_teses,
@@ -243,6 +244,7 @@ FONTES_STF: dict[str, Any] = {
     trt4_sumulas.FONTE_ID: trt4_sumulas,
     trt4_teses.FONTE_ID: trt4_teses,
     trt15_sumulas.FONTE_ID: trt15_sumulas,
+    trt6_teses.FONTE_ID: trt6_teses,
 }
 CONTAGENS_STF = (
     "enunciados_novos",
@@ -504,6 +506,32 @@ ORDEM_TODAS: tuple[str, ...] = (
     "tjms-sumulas",
     "tjms-irdr",
     "tjms-iac",
+    "pangea:TRT9:SUM",
+    "pangea:TRT9:TJP",
+    "pangea:TRT9:IRDR",
+    "pangea:TRT9:IAC",
+    "pangea:TRT5:SUM",
+    "pangea:TRT5:IRDR",
+    "pangea:TRT5:IAC",
+    "pangea:TRT12:SUM",
+    "pangea:TRT12:IRDR",
+    "pangea:TRT12:IAC",
+    "pangea:TRT6:IRDR",
+    "pangea:TRT18:SUM",
+    "pangea:TRT18:TJP",
+    "pangea:TRT18:IRDR",
+    "pangea:TRT18:IAC",
+    "pangea:TRT10:SUM",
+    "pangea:TRT10:IRDR",
+    "pangea:TRT10:IAC",
+    "pangea:TRT7:SUM",
+    "pangea:TRT7:TJP",
+    "pangea:TRT7:IRDR",
+    "pangea:TRT7:IAC",
+    "pangea:TRT8:SUM",
+    "pangea:TRT8:IRDR",
+    "pangea:TRT8:IAC",
+    "trt6-teses",
 )
 FORA_DE_TODAS: dict[str, str] = {
     "tst-repetitivos": "nova tentativa única só pelo brief 026, por decisão do dono",
@@ -665,6 +693,7 @@ def montar_parser() -> argparse.ArgumentParser:
         trt4_sumulas.FONTE_ID: "TRT4: súmulas pela página oficial",
         trt4_teses.FONTE_ID: "TRT4: teses jurídicas prevalecentes pela página oficial",
         trt15_sumulas.FONTE_ID: "TRT15: súmulas pelo PDF oficial (versão compilada)",
+        trt6_teses.FONTE_ID: "TRT6: teses prevalecentes pela página oficial",
     }
     for fonte_id, ajuda in ajudas.items():
         p_stf = fontes.add_parser(fonte_id, help=ajuda)

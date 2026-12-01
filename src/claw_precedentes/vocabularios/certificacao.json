@@ -1,6 +1,6 @@
 {
-  "versao": "1.4",
-  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 019; registro do que o banco não guarda",
+  "versao": "1.5",
+  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 020; registro do que o banco não guarda",
   "padrao_coletado": "CERTIFICADO_COM_RESSALVAS",
   "observacao": "CERTIFICADO exige conferência com o Pangea/BNP do CNJ (brief 032); até lá toda fonte coletada fica CERTIFICADO_COM_RESSALVAS",
   "sem_coleta": [
@@ -29,6 +29,11 @@
     {"tribunal": "TJMT", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "portal do NUGEPNAC é aplicativo JavaScript com API GraphQL; pendência técnica", "verificado_em": "2026-12-01"},
     {"tribunal": "TJMT", "tipo": "SUMULA", "nivel": "NAO_ENCONTRADO", "motivo": "só há súmulas do Conselho da Magistratura (órgão administrativo)", "verificado_em": "2026-12-01"},
     {"tribunal": "TJPA", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "portal montado por JavaScript, sem links no HTML; robots.txt cai a conexão; pendência técnica", "verificado_em": "2026-12-01"},
-    {"tribunal": "TJMA", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "páginas de detalhe dos temas trazem só o título; questão e tese não estão no HTML", "verificado_em": "2026-12-01"}
+    {"tribunal": "TJMA", "tipo": "IRDR, IAC", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "páginas de detalhe dos temas trazem só o título; questão e tese não estão no HTML", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRT06", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "página oficial irregular (títulos fora do padrão e súmulas repetidas por redação antiga) e ausentes no Pangea; aguarda o Pangea (decisão 2b do dono)", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRT05, TRT06, TRT08, TRT10, TRT12", "tipo": "TESE", "nivel": "NAO_ENCONTRADO", "motivo": "sem teses prevalecentes no Pangea nem página oficial encontrada (TRT06 tem página: coletada)", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRT05", "tipo": "página oficial", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "portal responde HTTP 403; coletado só pelo Pangea", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRT10", "tipo": "página oficial", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe; coletado só pelo Pangea", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRT06", "tipo": "IAC", "nivel": "NAO_ENCONTRADO", "motivo": "sem IAC no Pangea", "verificado_em": "2026-12-01"}
   ]
 }
