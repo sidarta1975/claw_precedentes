@@ -31,6 +31,8 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TST | precedentes normativos | idem | 120 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TST | IRR, IAC e IRDR | páginas do NUGEPAC | — | — | `SEM_COLETA_AUTOMATICA` em 2026-11-30 (bloqueio após 37 pedidos); nova tentativa única prevista |
 | TSE | súmulas | página oficial e PDF em `www.tse.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-11-30 (`robots.txt` responde 403, Akamai); releitura única prevista |
+| STM | súmulas | página oficial (`www.stm.jus.br/processos/sumulas`) | 18 (6 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` (selo "Expirado"; conferir com Pangea/BNP) |
+| STM | temas repetitivos, IRDR, IAC | — | — | — | não encontrados em fonte permitida (`jurisprudencia.stm.jus.br` proíbe tudo) |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
@@ -40,7 +42,7 @@ Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos 
 |---|---|---|
 | TST: súmulas, OJs, precedentes normativos e repetitivos | 010 | fechado em 2026-11-30 (a28d0c8); repetitivos bloqueados |
 | TSE: súmulas | 011 | encerrado na fase 1 em 2026-11-30, sem código (`robots.txt` 403) |
-| STM: súmulas e precedentes | 012 | fase 1 em 2026-11-30 |
+| STM: súmulas e precedentes | 012 | fechado em 2026-12-01; 18 súmulas, repetitivos não encontrados |
 
 ## 4. Parado
 
@@ -67,6 +69,7 @@ Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos 
 - Tabela de situação do STJ e lista de valores de `tipoPrecedente`: preencher depois da primeira coleta real (2026-11-29).
 - Súmulas do STJ: sem fonte automática; caminhos sem contornar o bloqueio são pedido ao STJ ou Pangea/BNP (2026-11-30).
 - Nova tentativa única dos repetitivos do TST e releitura única do `robots.txt` do TSE, juntas, em outro dia a decidir pelo dono (2026-11-30).
+- Súmulas do STM: conferir as 18 com o Pangea/BNP (2026-12-01).
 - Súmulas do TSE: cobertas pelo Pangea/BNP até haver fonte oficial permitida (2026-11-30).
 - Escolha definitiva entre os dois `Temas.csv` do STJ: hoje usa o mais recente; confirmar com `--inspecionar` (2026-11-29).
 
