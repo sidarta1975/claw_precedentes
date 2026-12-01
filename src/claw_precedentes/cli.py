@@ -23,6 +23,7 @@ from claw_precedentes.fontes import (
     stf_sumulas,
     stf_sumulas_vinculantes,
     stj_sumulas_pdf,
+    stm_sumulas,
     tst_orientacoes_jurisprudenciais,
     tst_precedentes_normativos,
     tst_repetitivos,
@@ -162,6 +163,7 @@ FONTES_STF: dict[str, Any] = {
     tst_orientacoes_jurisprudenciais.FONTE_ID: tst_orientacoes_jurisprudenciais,
     tst_precedentes_normativos.FONTE_ID: tst_precedentes_normativos,
     tst_repetitivos.FONTE_ID: tst_repetitivos,
+    stm_sumulas.FONTE_ID: stm_sumulas,
 }
 CONTAGENS_STF = (
     "enunciados_novos",
@@ -284,6 +286,7 @@ def montar_parser() -> argparse.ArgumentParser:
         tst_orientacoes_jurisprudenciais.FONTE_ID: "TST: OJs por órgão pelo Livro (RTF)",
         tst_precedentes_normativos.FONTE_ID: "TST: precedentes normativos pelo Livro (RTF)",
         tst_repetitivos.FONTE_ID: "TST: IRR, IAC e IRDR pelas tabelas oficiais",
+        stm_sumulas.FONTE_ID: "STM: súmulas pela página oficial",
     }
     for fonte_id, ajuda in ajudas.items():
         p_stf = fontes.add_parser(fonte_id, help=ajuda)

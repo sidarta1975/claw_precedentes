@@ -1,6 +1,6 @@
 {
-  "versao": "1.5",
-  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30; marcas do rótulo do PDF de enunciados de súmulas do STJ (VerbetesSTJ.pdf) em 2026-11-30; STF: marcas das listas oficiais de súmulas e súmulas vinculantes e listas de teses de repercussão geral em 2026-11-30; TST: Livro de Súmulas, OJs e PNs (RTF de 26/09/2025), tabelas de IRR, IAC e IRDR do portal do TST em 2026-11-30",
+  "versao": "1.6",
+  "origem": "claw_precedentes; valores literais da coluna situacao do Temas.csv do STJ em 2026-11-30; marcas do rótulo do PDF de enunciados de súmulas do STJ (VerbetesSTJ.pdf) em 2026-11-30; STF: marcas das listas oficiais de súmulas e súmulas vinculantes e listas de teses de repercussão geral em 2026-11-30; TST: Livro de Súmulas, OJs e PNs (RTF de 26/09/2025), tabelas de IRR, IAC e IRDR do portal do TST em 2026-11-30; STM: marca do cabeçalho da página oficial de súmulas em 2026-11-30",
   "observacao": "null = a situação não diz se há tese em vigor (controvérsia ligada a tema, sem processo, prejudicada, pedido de suspensão sem tese); fica sem precedent_status",
   "familias": {
     "STJ": {
@@ -55,6 +55,10 @@
       "Acórdão de Afetação Publicado Decisão de Afetação do Relator publicada em 11/11/2026 (Art. 298, §2°, c/c Art. 284 do RITST)": "afetado",
       "Concluso ao Relator em 29/8/2024 Despacho do Relator de 29/8/2024 (art. 982 do CPC) Acórdão publicado - EDs pendentes Incluído na sessão do Tribunal Pleno de 27/5/2026 Tese de julgamento suspensa na sessão do Tribunal Pleno de 27/05/2026 Certidão de Julgamento 27/5/2026": "suspenso",
       "Concluso ao Relator em 26/3/2024 Despacho do Relator de 22/4/2024 (art. 982 do CPC)": "afetado"
+    },
+    "STM": {
+      "Sem marca de situação na página do STM": "vigente",
+      "Cancelada": "cancelado"
     }
   },
   "observacao_prefixos": "prefixos: quando o literal exato não está em familias, vale o prefixo mais longo que começa a situação (sem parêntese inicial, sem diferença de maiúsculas e espaços); raizes_situacao: parêntese que começa por uma raiz e não casa nenhum prefixo é situação fora da tabela (QUEBRA_COLETA)",

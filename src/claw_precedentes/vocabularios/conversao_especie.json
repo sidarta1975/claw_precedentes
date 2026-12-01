@@ -1,6 +1,6 @@
 {
-  "versao": "1.1",
-  "origem": "claw_precedentes, plano v4 seção 7.2, brief 003 e brief 010 (TST: PRECEDENTE_NORMATIVO, IAC, IRDR)",
+  "versao": "1.2",
+  "origem": "claw_precedentes, plano v4 seção 7.2, brief 003 e brief 010 (TST: PRECEDENTE_NORMATIVO, IAC, IRDR) e brief 012 (STM: SUMULA)",
   "familias": [
     "STF",
     "STJ",
@@ -230,6 +230,13 @@
       "especie": "IRDR",
       "familia": "TST",
       "legal_case_type": "irdr",
+      "precedent_hierarchy": null,
+      "motivo": "nível inexistente na escala do pandora_96"
+    },
+    {
+      "especie": "SUMULA",
+      "familia": "STM",
+      "legal_case_type": "sumula",
       "precedent_hierarchy": null,
       "motivo": "nível inexistente na escala do pandora_96"
     }
