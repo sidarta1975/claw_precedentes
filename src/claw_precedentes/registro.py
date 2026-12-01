@@ -8,8 +8,10 @@ texto exatamente como veio da fonte.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -240,6 +242,7 @@ def registrar_sem_texto(
     situacao: str | None = None,
 ) -> ResultadoRegistro:
     """Enunciado que a fonte mostra sem texto: ``COLETA`` com ``sem_texto``, sem versão."""
+    _anotar_presenca(execucao_id, enunciado.external_id)
     resultado = ResultadoRegistro()
     ext = enunciado.external_id
     if mais_recente(conexao, "enunciado", "external_id", ext) is None:
@@ -304,6 +307,7 @@ def registrar_versao(
     situacao: str | None = None,
 ) -> ResultadoRegistro:
     """Registra o texto e a situação de um enunciado, sem nunca sobrescrever."""
+    _anotar_presenca(execucao_id, enunciado.external_id)
     resultado = ResultadoRegistro()
     sha = impressao(padronizar(texto))
     ext = enunciado.external_id
@@ -431,3 +435,183 @@ def marcar_erro_de_extracao(
         external_id=linhas[versao_errada],
     )
     return True
+
+
+# --- Memória dos sites (brief 027) ------------------------------------------------------
+
+LIMITE_QUEDA = 0.10
+_MEMORIA: dict[str, dict[str, Any]] = {}
+
+
+class ColetaSuspensa(RuntimeError):
+    """A estrutura da fonte mudou e os itens caíram mais que o limite: nada é gravado."""
+
+
+def _anotar_presenca(execucao_id: str, external_id: str) -> None:
+    _MEMORIA.setdefault(execucao_id, {}).setdefault("presentes", set()).add(external_id)
+
+
+def impressao_estrutura(estrutura: Iterable[str]) -> str:
+    """Impressão digital da estrutura lida (conjunto de rótulos e campos, sem texto)."""
+    corpo = "\n".join(sorted(set(estrutura)))
+    return "sha256:" + hashlib.sha256(corpo.encode("utf-8")).hexdigest()
+
+
+def _ultima_memoria(conexao: sqlite3.Connection, fonte_id: str) -> dict[str, Any] | None:
+    linha = conexao.execute(
+        "SELECT contagens_json FROM execucao_evento WHERE fonte_id = ? AND fase = 'CONCLUIDA'"
+        " AND json_extract(contagens_json, '$.memoria') IS NOT NULL ORDER BY id DESC LIMIT 1",
+        (fonte_id,),
+    ).fetchone()
+    if linha is None:
+        return None
+    memoria: dict[str, Any] = json.loads(linha[0])["memoria"]
+    return memoria
+
+
+def _ja_existe(
+    conexao: sqlite3.Connection, tipo: str, fonte_id: str, chave: str, valor: str
+) -> bool:
+    return (
+        conexao.execute(
+            "SELECT 1 FROM evento WHERE tipo_evento = ? AND fonte_id = ?"
+            f" AND json_extract(dados_json, '$.{chave}') = ? LIMIT 1",
+            (tipo, fonte_id, valor),
+        ).fetchone()
+        is not None
+    )
+
+
+def conferir_estrutura(
+    conexao: sqlite3.Connection,
+    fonte_id: str,
+    execucao_id: str,
+    estrutura: Iterable[str],
+    itens: int,
+    captura_id: int | None = None,
+    cancelados_avisados: int = 0,
+    parte: str = "",
+) -> None:
+    """Compara a estrutura e o total de itens com a última coleta concluída, antes de gravar.
+
+    ``parte`` separa as listas de uma mesma fonte (por exemplo uma por tipo de tema).
+    Estrutura diferente grava ``MUDANCA_PAGINA`` (uma vez por estrutura nova). Se, além disso,
+    os itens caírem mais de ``LIMITE_QUEDA`` (descontados os cancelamentos avisados pela
+    fonte), grava ``QUEBRA_COLETA`` com ``suspensao`` e levanta ``ColetaSuspensa``.
+    """
+    rotulos = sorted(set(estrutura))
+    nova = impressao_estrutura(rotulos)
+    partes = _MEMORIA.setdefault(execucao_id, {}).setdefault("partes", {})
+    partes[parte] = {"estrutura": nova, "itens": itens}
+    memoria = _ultima_memoria(conexao, fonte_id)
+    anterior = ((memoria or {}).get("partes") or {}).get(parte)
+    if anterior is None or not anterior.get("estrutura") or anterior["estrutura"] == nova:
+        return
+    if not _ja_existe(conexao, "MUDANCA_PAGINA", fonte_id, "estrutura_nova", nova):
+        gravar_evento(
+            conexao,
+            "MUDANCA_PAGINA",
+            {
+                "parte": parte,
+                "estrutura_anterior": anterior["estrutura"],
+                "estrutura_nova": nova,
+                "rotulos_novos": rotulos,
+                "itens_anteriores": anterior.get("itens"),
+                "itens": itens,
+            },
+            execucao_id,
+            fonte_id=fonte_id,
+            captura_id=captura_id,
+        )
+    itens_anteriores = int(anterior.get("itens") or 0)
+    queda = itens_anteriores - itens - cancelados_avisados
+    if itens_anteriores and queda > LIMITE_QUEDA * itens_anteriores:
+        motivo = (
+            f"estrutura mudou e os itens caíram de {itens_anteriores} para {itens}: coleta suspensa"
+        )
+        if not _ja_existe(conexao, "QUEBRA_COLETA", fonte_id, "estrutura_suspensa", nova):
+            gravar_evento(
+                conexao,
+                "QUEBRA_COLETA",
+                {"motivo": motivo, "suspensao": True, "parte": parte, "estrutura_suspensa": nova},
+                execucao_id,
+                fonte_id=fonte_id,
+                captura_id=captura_id,
+            )
+        conexao.commit()
+        raise ColetaSuspensa(motivo)
+    conexao.commit()
+
+
+def _estado_presenca(conexao: sqlite3.Connection, fonte_id: str) -> dict[str, str]:
+    estado: dict[str, str] = {}
+    for external_id, tipo in conexao.execute(
+        "SELECT external_id, tipo_evento FROM evento WHERE fonte_id = ?"
+        " AND tipo_evento IN ('DESAPARECIMENTO', 'REAPARECIMENTO') ORDER BY id",
+        (fonte_id,),
+    ):
+        estado[str(external_id)] = str(tipo)
+    return estado
+
+
+def fechar_memoria(
+    conexao: sqlite3.Connection, execucao_id: str, fonte_id: str | None
+) -> dict[str, Any] | None:
+    """Grava ``DESAPARECIMENTO`` e ``REAPARECIMENTO`` da execução concluída; devolve a memória.
+
+    Compara os enunciados registrados nesta execução com os da última coleta concluída da
+    mesma fonte. Sem enunciado registrado (fonte só de conferência), não avalia presença.
+    """
+    memoria = _MEMORIA.pop(execucao_id, {})
+    presentes: set[str] = memoria.get("presentes", set())
+    resultado: dict[str, Any] = {
+        "partes": memoria.get("partes", {}),
+        "presentes": sorted(presentes) or None,
+        "desaparecimentos": 0,
+        "reaparecimentos": 0,
+    }
+    if fonte_id is None or not presentes:
+        return resultado
+    anterior = _ultima_memoria(conexao, fonte_id)
+    estado = _estado_presenca(conexao, fonte_id)
+    capturas = [
+        int(i)
+        for (i,) in conexao.execute(
+            "SELECT id FROM captura WHERE execucao_id = ? ORDER BY id", (execucao_id,)
+        )
+    ]
+    for external_id in sorted(presentes):
+        if estado.get(external_id) == "DESAPARECIMENTO":
+            gravar_evento(
+                conexao,
+                "REAPARECIMENTO",
+                {"capturas_atuais": capturas},
+                execucao_id,
+                external_id=external_id,
+                fonte_id=fonte_id,
+            )
+            resultado["reaparecimentos"] += 1
+    anteriores = set((anterior or {}).get("presentes") or [])
+    for external_id in sorted(anteriores - presentes):
+        if estado.get(external_id) == "DESAPARECIMENTO":
+            continue
+        ultima = conexao.execute(
+            "SELECT max(captura_id) FROM evento WHERE external_id = ? AND fonte_id = ?"
+            " AND captura_id IS NOT NULL",
+            (external_id, fonte_id),
+        ).fetchone()[0]
+        gravar_evento(
+            conexao,
+            "DESAPARECIMENTO",
+            {"captura_anterior": ultima, "capturas_atuais": capturas},
+            execucao_id,
+            external_id=external_id,
+            fonte_id=fonte_id,
+        )
+        resultado["desaparecimentos"] += 1
+    return resultado
+
+
+def descartar_memoria(execucao_id: str) -> None:
+    """Esquece a memória de uma execução que falhou (coleta com erro não conta)."""
+    _MEMORIA.pop(execucao_id, None)

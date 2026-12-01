@@ -243,6 +243,14 @@ def coletar(
         )
         conexao.commit()
         temas, rejeitadas = ler_lista(resposta.text)
+        registro.conferir_estrutura(
+            conexao,
+            config.fonte_id,
+            exec_id,
+            {f"rotulo:{r}" for t in temas for r, _ in t.campos},
+            len(temas) + len(rejeitadas),
+            captura.id,
+        )
         for posicao, motivo, conteudo in rejeitadas:
             contagens["itens_com_erro"] += 1
             if registro.registrar_rejeicao(

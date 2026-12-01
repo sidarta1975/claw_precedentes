@@ -180,6 +180,14 @@ def coletar(
         captura = guardar(conexao, pasta_dados, FONTE_ID, url_pdf, documento, exec_id)
         conexao.commit()
         sumulas = ler_pdf(textos_das_paginas(captura.conteudo))
+        registro.conferir_estrutura(
+            conexao,
+            FONTE_ID,
+            exec_id,
+            {"pdf:rotulo-sequencial"},
+            len(sumulas),
+            captura.id,
+        )
         for sumula in sumulas:
             situacoes[sumula.situacao] += 1
             external_id = formar(TRIBUNAL, ESPECIE, str(sumula.numero))

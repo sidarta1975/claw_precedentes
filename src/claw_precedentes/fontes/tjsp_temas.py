@@ -287,6 +287,14 @@ def coletar(
         )
         conexao.commit()
         itens = ler_lista(resposta.text, config)
+        registro.conferir_estrutura(
+            conexao,
+            config.fonte_id,
+            exec_id,
+            {"lista:DetalheTema"},
+            len(itens),
+            captura_lista.id,
+        )
         unicos: dict[int, ItemLista] = {}
         for item in itens:
             if item.numero in unicos:

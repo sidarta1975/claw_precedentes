@@ -402,6 +402,14 @@ def coletar(
         captura = guardar(conexao, pasta_dados, FONTE_ID, URL_PAGINA, resposta, exec_id)
         conexao.commit()
         leitura = ler_pagina(resposta.text)
+        registro.conferir_estrutura(
+            conexao,
+            FONTE_ID,
+            exec_id,
+            {"html:articleBody"},
+            len(leitura.sumulas) + len(leitura.rejeitados),
+            captura.id,
+        )
         for sumula in leitura.sumulas:
             situacoes[sumula.situacao] += 1
             external_id = formar(TRIBUNAL, ESPECIE, str(sumula.numero))

@@ -188,6 +188,14 @@ def coletar(
         captura = guardar(conexao, pasta_dados, FONTE_ID, URL_PDF, resposta, exec_id)
         conexao.commit()
         leitura = ler_pdf(textos_das_paginas(captura.conteudo))
+        registro.conferir_estrutura(
+            conexao,
+            FONTE_ID,
+            exec_id,
+            {"pdf:rotulo-sumula"},
+            len(leitura.sumulas),
+            captura.id,
+        )
         vistos: set[int] = set()
         for sumula in leitura.sumulas:
             if sumula.numero in vistos:

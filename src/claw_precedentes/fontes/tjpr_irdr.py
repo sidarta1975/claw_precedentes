@@ -179,7 +179,16 @@ def coletar(
         resposta = _obter(cliente)
         captura = guardar(conexao, pasta_dados, FONTE_ID, URL_PAGINA, resposta, exec_id)
         conexao.commit()
-        for posicao, item in enumerate(ler_pagina(resposta.text), start=1):
+        lidos = ler_pagina(resposta.text)
+        registro.conferir_estrutura(
+            conexao,
+            FONTE_ID,
+            exec_id,
+            {f"rotulo:{r}" for i in lidos for r in i.campos},
+            len(lidos),
+            captura.id,
+        )
+        for posicao, item in enumerate(lidos, start=1):
             if item.numero in vistos:
                 contagens["itens_com_erro"] += 1
                 impressao = hashlib.sha256("\n".join(item.bloco).encode("utf-8")).hexdigest()

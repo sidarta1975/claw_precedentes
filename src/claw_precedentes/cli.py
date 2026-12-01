@@ -97,6 +97,9 @@ def _coletar_stj(args: argparse.Namespace) -> int:
     except (AcessoProibido, FalhaDeAcesso) as erro:
         print(mensagem_de_acesso(erro), file=sys.stderr)
         return SAIDA_FONTE_PULADA
+    except registro.ColetaSuspensa as erro:
+        print(f"coleta suspensa (brief 027): {erro}", file=sys.stderr)
+        return SAIDA_FONTE_PULADA
 
 
 def _executar_coleta_stj(args: argparse.Namespace) -> int:
@@ -137,6 +140,9 @@ def _coletar_stj_sumulas_pdf(args: argparse.Namespace) -> int:
         return _executar_coleta_stj_sumulas_pdf(args)
     except (AcessoProibido, FalhaDeAcesso) as erro:
         print(mensagem_de_acesso(erro), file=sys.stderr)
+        return SAIDA_FONTE_PULADA
+    except registro.ColetaSuspensa as erro:
+        print(f"coleta suspensa (brief 027): {erro}", file=sys.stderr)
         return SAIDA_FONTE_PULADA
 
 
@@ -221,6 +227,9 @@ def _coletar_stf(args: argparse.Namespace) -> int:
     except (AcessoProibido, FalhaDeAcesso) as erro:
         tribunal = getattr(FONTES_STF[args.fonte], "TRIBUNAL", "STF")
         print(mensagem_de_acesso(erro, tribunal), file=sys.stderr)
+        return SAIDA_FONTE_PULADA
+    except registro.ColetaSuspensa as erro:
+        print(f"coleta suspensa (brief 027): {erro}", file=sys.stderr)
         return SAIDA_FONTE_PULADA
 
 
@@ -322,6 +331,9 @@ def _coletar_pangea(args: argparse.Namespace) -> int:
     except (AcessoProibido, FalhaDeAcesso) as erro:
         print(mensagem_de_acesso(erro, config_pangea.tribunal), file=sys.stderr)
         return SAIDA_FONTE_PULADA
+    except registro.ColetaSuspensa as erro:
+        print(f"coleta suspensa (brief 027): {erro}", file=sys.stderr)
+        return SAIDA_FONTE_PULADA
     pasta = config.pasta_dados / "relatorios"
     pasta.mkdir(parents=True, exist_ok=True)
     destino = pasta / f"coleta_{resultado['execucao_id']}.json"
@@ -329,6 +341,171 @@ def _coletar_pangea(args: argparse.Namespace) -> int:
     for chave, valor in sorted(resultado["contagens"].items()):
         print(f"{chave}: {valor}")
     print(f"divergencias: {len(resultado['divergencias'])}")
+    print(f"relatório: {destino}")
+    return 0
+
+
+def _situacao(args: argparse.Namespace) -> int:
+    from datetime import UTC, datetime
+
+    from claw_precedentes import situacao
+
+    config = carregar_config()
+    banco = config.pasta_dados / NOME_BANCO
+    if not banco.exists():
+        print(f"banco não encontrado: {banco}", file=sys.stderr)
+        return 1
+    conexao = situacao.abrir_leitura(banco)
+    try:
+        dados = situacao.situacao(conexao)
+    finally:
+        conexao.close()
+    pasta = config.pasta_dados / "relatorios"
+    pasta.mkdir(parents=True, exist_ok=True)
+    destino = pasta / f"situacao_{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}.json"
+    destino.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for linha in situacao.resumo(dados):
+        print(linha)
+    print(f"relatório: {destino}")
+    return 0
+
+
+def _copia_seguranca(args: argparse.Namespace) -> int:
+    from claw_precedentes import copia
+
+    config = carregar_config()
+    try:
+        saida = copia.copiar(config.pasta_dados, config.destino_copia)
+    except copia.CopiaRecusada as erro:
+        print(f"cópia recusada: {erro}", file=sys.stderr)
+        return 2
+    print(f"cópia: {saida}")
+    return 0
+
+
+def _restaurar_copia(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from claw_precedentes import copia
+
+    config = carregar_config()
+    try:
+        resultado = copia.restaurar(Path(args.arquivo), Path(args.pasta), config.pasta_dados)
+    except copia.CopiaRecusada as erro:
+        print(f"restauração recusada: {erro}", file=sys.stderr)
+        return 2
+    print(f"pasta: {resultado.pasta}")
+    print(f"arquivos conferidos: {resultado.arquivos}")
+    print(f"integrity_check: {resultado.integridade}")
+    print(f"contagens: {json.dumps(resultado.contagens, ensure_ascii=False)}")
+    for problema in resultado.problemas:
+        print(f"PROBLEMA: {problema}")
+    print("restauração conferida" if resultado.ok else "restauração com problemas")
+    return 0 if resultado.ok else 1
+
+
+ORDEM_TODAS: tuple[str, ...] = (
+    "stf-sumulas-vinculantes",
+    "stf-sumulas",
+    "stf-repercussao-geral",
+    "stj-precedentes-qualificados",
+    "stj-sumulas-pdf",
+    "tst-sumulas",
+    "tst-ojs",
+    "tst-precedentes-normativos",
+    "stm-sumulas",
+    "tnu-sumulas",
+    "tnu-temas",
+    "tnu-questoes-ordem",
+    "tjsp-sumulas",
+    "tjsp-irdr",
+    "tjsp-iac",
+    "tjsp-turma-uniformizacao",
+    "trf4-sumulas",
+    "trf4-irdr",
+    "trf4-iac",
+    "trt4-sumulas",
+    "trt4-teses",
+    "trt15-sumulas",
+    "pangea:TRT1:SUM",
+    "pangea:TRT1:TJP",
+    "pangea:TRT1:IRDR",
+    "pangea:TRT1:IAC",
+    "pangea:TRT2:SUM",
+    "pangea:TRT2:TJP",
+    "pangea:TRT2:IRDR",
+    "pangea:TRT2:IAC",
+    "pangea:TRT3:SUM",
+    "pangea:TRT3:TJP",
+    "pangea:TRT3:IRDR",
+    "pangea:TRT3:IAC",
+    "pangea:TRT4:IRDR",
+    "pangea:TRT4:IAC",
+    "pangea:TRT4:SUM",
+    "pangea:TRT4:TJP",
+    "pangea:TRT15:TJP",
+    "pangea:TRT15:IRDR",
+    "pangea:TRT15:IAC",
+    "pangea:TRT15:SUM",
+    "tjrj-irdr",
+    "tjrj-iac",
+    "tjmg-sumulas",
+    "tjrs-irdr",
+    "tjrs-iac",
+    "tjpr-irdr",
+)
+FORA_DE_TODAS: dict[str, str] = {
+    "tst-repetitivos": "nova tentativa única só pelo brief 026, por decisão do dono",
+}
+
+
+def _argumentos_de(nome: str) -> list[str]:
+    if nome.startswith("pangea:"):
+        _, orgao, especie = nome.split(":")
+        return ["coletar-pangea", orgao, especie]
+    return ["coletar", nome]
+
+
+def _coletar_todas(args: argparse.Namespace) -> int:
+    import time
+    from datetime import UTC, datetime
+
+    config = carregar_config()
+    configurar_log(config)
+    inicio = time.monotonic()
+    inicio_utc = datetime.now(UTC)
+    resultados: list[dict[str, Any]] = []
+    for nome in ORDEM_TODAS:
+        comeco = time.monotonic()
+        erro: str | None = None
+        try:
+            codigo = main(_argumentos_de(nome))
+        except (Exception, SystemExit) as falha:  # a falha de uma fonte não para as outras
+            codigo, erro = 1, f"{type(falha).__name__}: {falha}"
+        resultados.append(
+            {
+                "fonte": nome,
+                "codigo": codigo,
+                "segundos": round(time.monotonic() - comeco, 1),
+                "erro": erro,
+            }
+        )
+    resumo = {
+        "inicio": inicio_utc.isoformat(timespec="seconds"),
+        "fim": datetime.now(UTC).isoformat(timespec="seconds"),
+        "segundos_total": round(time.monotonic() - inicio, 1),
+        "fora": FORA_DE_TODAS,
+        "fontes": resultados,
+    }
+    pasta = config.pasta_dados / "relatorios"
+    pasta.mkdir(parents=True, exist_ok=True)
+    destino = pasta / f"coletar_todas_{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}.json"
+    destino.write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    falhas = [r for r in resultados if r["codigo"] != 0]
+    print(f"fontes: {len(resultados)}; com falha ou puladas: {len(falhas)}")
+    for r in falhas:
+        print(f"  {r['fonte']}: código {r['codigo']} {r['erro'] or ''}")
+    print(f"tempo total: {resumo['segundos_total']} s")
     print(f"relatório: {destino}")
     return 0
 
@@ -361,6 +538,16 @@ def montar_parser() -> argparse.ArgumentParser:
     p_pangea.add_argument("especie", choices=sorted(pangea.ESPECIES), help="espécie no Pangea")
     p_pangea.add_argument("--inspecionar", action="store_true", help="só lê, sem gravar")
     p_pangea.set_defaults(funcao=_coletar_pangea)
+    p_situacao = sub.add_parser("situacao", help="mostra a situação do banco (só leitura)")
+    p_situacao.set_defaults(funcao=_situacao)
+    p_copia = sub.add_parser("copia-seguranca", help="copia banco, capturas e textos")
+    p_copia.set_defaults(funcao=_copia_seguranca)
+    p_restaurar = sub.add_parser(
+        "restaurar-copia", help="restaura uma cópia numa pasta nova e confere tudo"
+    )
+    p_restaurar.add_argument("arquivo", help="arquivo .tar.gz da cópia")
+    p_restaurar.add_argument("pasta", help="pasta nova ou vazia, fora de dados/")
+    p_restaurar.set_defaults(funcao=_restaurar_copia)
     p_coletar = sub.add_parser("coletar", help="coleta uma fonte")
     fontes = p_coletar.add_subparsers(dest="fonte", required=True)
     p_stj = fontes.add_parser(stj.FONTE_ID, help="STJ dados abertos: precedentes qualificados")
@@ -380,6 +567,8 @@ def montar_parser() -> argparse.ArgumentParser:
         help="só lê o PDF e mostra estrutura, total e exemplos, sem gravar no banco",
     )
     p_sumulas.set_defaults(funcao=_coletar_stj_sumulas_pdf)
+    p_todas = fontes.add_parser("todas", help="todas as fontes, em sequência e isoladas")
+    p_todas.set_defaults(funcao=_coletar_todas)
     ajudas = {
         stf_sumulas_vinculantes.FONTE_ID: "STF: súmulas vinculantes pela página oficial",
         stf_sumulas.FONTE_ID: "STF: súmulas pela página oficial",

@@ -1,0 +1,15 @@
+{
+  "versao": "1.0",
+  "origem": "claw_precedentes, plano v4 (níveis) e relatórios dos briefs 007 a 018; registro do que o banco não guarda",
+  "padrao_coletado": "CERTIFICADO_COM_RESSALVAS",
+  "observacao": "CERTIFICADO exige conferência com o Pangea/BNP do CNJ (brief 032); até lá toda fonte coletada fica CERTIFICADO_COM_RESSALVAS",
+  "sem_coleta": [
+    {"tribunal": "STJ", "tipo": "SUMULA (página oficial)", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "desafio anti-robô (Cloudflare); coletadas pelo PDF oficial", "verificado_em": "2026-11-30"},
+    {"tribunal": "TST", "tipo": "IRR, IAC, IRDR", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "portal bloqueou após 37 pedidos; nova tentativa única no brief 026", "verificado_em": "2026-11-30"},
+    {"tribunal": "TSE", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt responde 403 (Akamai)", "verificado_em": "2026-11-30"},
+    {"tribunal": "STM", "tipo": "TEMA_REPETITIVO", "nivel": "NAO_ENCONTRADO", "motivo": "não encontrado em fonte permitida", "verificado_em": "2026-11-30"},
+    {"tribunal": "TRF3", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "tempo esgotado no robots.txt e na página inicial", "verificado_em": "2026-12-01"},
+    {"tribunal": "TRF1", "tipo": "todos", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "robots.txt proíbe todos os robôs fora dos buscadores", "verificado_em": "2026-12-01"},
+    {"tribunal": "TJRS", "tipo": "SUMULA", "nivel": "SEM_COLETA_AUTOMATICA", "motivo": "PDF em /static/, proibido pelo robots.txt", "verificado_em": "2026-12-01"}
+  ]
+}

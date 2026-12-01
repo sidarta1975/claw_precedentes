@@ -252,6 +252,14 @@ def coletar(
         captura = guardar(conexao, pasta_dados, FONTE_ID, URL_PDF, resposta, exec_id)
         paginas = remover_rodapes(textos_das_paginas(captura.conteudo))
         itens, rejeicoes, antes = ler_itens(paginas)
+        registro.conferir_estrutura(
+            conexao,
+            FONTE_ID,
+            exec_id,
+            {"pdf:rotulo-sumula", *(f"orgao:{i.orgao}" for i in itens)},
+            len(itens) + len(rejeicoes),
+            captura.id,
+        )
         vistos: dict[str, int] = {}
         for item in itens:
             contagens["itens_lidos"] += 1

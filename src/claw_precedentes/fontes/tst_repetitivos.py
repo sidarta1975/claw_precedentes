@@ -301,6 +301,15 @@ def coletar(
             resposta = _obter(cliente, tabela.url)
             captura = guardar(conexao, pasta_dados, FONTE_ID, tabela.url, resposta, exec_id)
             lidas[tabela.especie] = (ler_tabela(resposta.text, tabela.url), captura.id)
+            registro.conferir_estrutura(
+                conexao,
+                FONTE_ID,
+                exec_id,
+                {f"coluna:{c}" for linha in lidas[tabela.especie][0] for c in linha.celulas},
+                len(lidas[tabela.especie][0]),
+                captura.id,
+                parte=tabela.especie,
+            )
         resposta = _obter(cliente, URL_VINCULANTES)
         guardar(conexao, pasta_dados, FONTE_ID, URL_VINCULANTES, resposta, exec_id)
         conexao.commit()

@@ -145,7 +145,16 @@ def coletar(
         resposta = _obter(cliente)
         captura = guardar(conexao, pasta_dados, FONTE_ID, URL_PDF, resposta, exec_id)
         conexao.commit()
-        for sumula in ler_pdf(textos_das_paginas(captura.conteudo)):
+        lidas = ler_pdf(textos_das_paginas(captura.conteudo))
+        registro.conferir_estrutura(
+            conexao,
+            FONTE_ID,
+            exec_id,
+            {"pdf:rotulo-sumula-tu"},
+            len(lidas),
+            captura.id,
+        )
+        for sumula in lidas:
             if sumula.numero in vistos:
                 contagens["itens_com_erro"] += 1
                 continue

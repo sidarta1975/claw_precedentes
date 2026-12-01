@@ -283,6 +283,18 @@ def coletar(
         paginas = _paginas(cliente)
         if not any(leitura.tabelas for _, _, leitura in paginas):
             raise FonteInvalida("coleção sem nenhuma tabela de tema")
+        registro.conferir_estrutura(
+            conexao,
+            FONTE_ID,
+            exec_id,
+            {
+                f"rotulo:{r}"
+                for _, _, leitura in paginas
+                for t in leitura.temas
+                for r in t.rotulados
+            },
+            sum(leitura.tabelas for _, _, leitura in paginas),
+        )
         for indice_pagina, (url, resposta, leitura) in enumerate(paginas):
             captura = guardar(conexao, pasta_dados, FONTE_ID, url, resposta, exec_id)
             conexao.commit()

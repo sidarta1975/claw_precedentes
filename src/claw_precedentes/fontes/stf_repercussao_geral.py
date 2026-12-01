@@ -141,6 +141,15 @@ def coletar(
             resposta = _obter(cliente, URL_DADOS, {"tipo": tipo})
             captura = guardar(conexao, pasta_dados, FONTE_ID, url_da_lista(tipo), resposta, exec_id)
             itens = ler_lista(captura.conteudo.decode("utf-8"))
+            registro.conferir_estrutura(
+                conexao,
+                FONTE_ID,
+                exec_id,
+                {f"campo:{k}" for item in itens for k in item},
+                len(itens),
+                captura.id,
+                parte=tipo,
+            )
             contagens[f"itens_{tipo}"] = len(itens)
             for item in itens:
                 numero = str(item["numeroTema"])

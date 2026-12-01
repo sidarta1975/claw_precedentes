@@ -25,6 +25,7 @@ class Config:
     tentativas: int
     nivel_log: str
     intervalo_por_dominio: dict[str, tuple[float, float]] = field(default_factory=dict)
+    destino_copia: Path | None = None
 
     def intervalo_de(self, dominio: str) -> tuple[float, float]:
         """(mínimo, máximo) em segundos para o domínio; o geral quando não há um próprio."""
@@ -77,6 +78,12 @@ def validar(dados: dict[str, object], raiz: Path = RAIZ) -> Config:
     caminho = Path(pasta)
     if not caminho.is_absolute():
         caminho = raiz / caminho
+    destino = dados.get("destino_copia")
+    if destino is not None and (not isinstance(destino, str) or not destino.strip()):
+        raise ConfigInvalida("destino_copia deve ser um texto não vazio")
+    destino_copia = Path(destino) if isinstance(destino, str) else None
+    if destino_copia is not None and not destino_copia.is_absolute():
+        destino_copia = raiz / destino_copia
     return Config(
         pasta_dados=caminho,
         contato_robo=contato.strip(),
@@ -85,6 +92,7 @@ def validar(dados: dict[str, object], raiz: Path = RAIZ) -> Config:
         tentativas=tentativas,
         nivel_log=nivel.upper(),
         intervalo_por_dominio=_intervalos_por_dominio(dados),
+        destino_copia=destino_copia,
     )
 
 

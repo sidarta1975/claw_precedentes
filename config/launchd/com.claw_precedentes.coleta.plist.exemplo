@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Modelo de LaunchAgent da coleta semanal do claw_precedentes (brief 030).
+  Na instalação, troque os marcadores:
+    __PROJETO__  pasta do projeto (onde está pyproject.toml)
+    __UV_DIR__   pasta onde está o programa uv (veja com: dirname "$(command -v uv)")
+  Roda aos domingos às 3h. Se o computador estiver em repouso nessa hora, o macOS roda
+  quando ele acordar; se estiver desligado, a coleta daquela semana não roda.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.claw_precedentes.coleta</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__PROJETO__/scripts/coleta_semanal.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__PROJETO__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>__UV_DIR__:/usr/bin:/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>0</integer>
+    <key>Hour</key>
+    <integer>3</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__PROJETO__/dados/logs/coleta_semanal.log</string>
+  <key>StandardErrorPath</key>
+  <string>__PROJETO__/dados/logs/coleta_semanal.log</string>
+</dict>
+</plist>

@@ -232,6 +232,14 @@ def coletar(
         captura = guardar(conexao, pasta_dados, config.fonte_id, URL_PESQUISA, resposta, exec_id)
         conexao.commit()
         documentos = ler_resposta(resposta.json(), config)
+        registro.conferir_estrutura(
+            conexao,
+            config.fonte_id,
+            exec_id,
+            {f"campo:{k}" for d in documentos for k in d.bruto if k != "highlight"},
+            len(documentos),
+            captura.id,
+        )
         for posicao, documento in enumerate(documentos, start=1):
             contagens["documentos_lidos"] += 1
             try:

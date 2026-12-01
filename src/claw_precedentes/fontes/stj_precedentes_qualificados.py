@@ -25,7 +25,7 @@ from urllib.parse import urljoin
 
 import httpx
 
-from claw_precedentes import execucao
+from claw_precedentes import execucao, registro
 from claw_precedentes.banco.conexao import agora_utc, mais_recente
 from claw_precedentes.coleta.captura import guardar
 from claw_precedentes.coleta.http import AcessoProibido, ClienteHttp, FalhaDeAcesso
@@ -433,7 +433,11 @@ def coletar(
             codificacao,
             separador,
         )
-        _, linhas = ler_linhas(texto, separador)
+        cabecalho, iterador = ler_linhas(texto, separador)
+        linhas = list(iterador)
+        registro.conferir_estrutura(
+            conexao, FONTE_ID, exec_id, {f"coluna:{c}" for c in cabecalho}, len(linhas), captura.id
+        )
         vistos: dict[str, int] = {}
         for linha in linhas:
             contagens["linhas_lidas"] += 1

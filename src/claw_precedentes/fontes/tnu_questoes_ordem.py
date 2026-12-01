@@ -114,7 +114,16 @@ def coletar(
         resposta = _obter(cliente)
         captura = guardar(conexao, pasta_dados, FONTE_ID, URL_LISTA, resposta, exec_id)
         conexao.commit()
-        for item in ler(resposta.text):
+        lidos = ler(resposta.text)
+        registro.conferir_estrutura(
+            conexao,
+            FONTE_ID,
+            exec_id,
+            {"lista:QO"},
+            len(lidos),
+            captura.id,
+        )
+        for item in lidos:
             if item.numero in vistos:
                 contagens["itens_com_erro"] += 1
                 continue

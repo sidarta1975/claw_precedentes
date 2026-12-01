@@ -6,6 +6,7 @@ import json
 import sqlite3
 import uuid
 from datetime import UTC, datetime
+from typing import Any
 
 from claw_precedentes.banco.conexao import agora_utc
 
@@ -16,7 +17,7 @@ def _gravar(
     fase: str,
     modulo: str,
     fonte_id: str | None,
-    contagens: dict[str, int] | None = None,
+    contagens: dict[str, Any] | None = None,
     ponto_retomada: str | None = None,
     erro: str | None = None,
 ) -> None:
@@ -61,7 +62,13 @@ def concluir(
     fonte_id: str | None,
     contagens: dict[str, int],
 ) -> None:
-    _gravar(conexao, execucao_id, "CONCLUIDA", modulo, fonte_id, contagens)
+    """Grava a conclusão; em coleta, fecha a memória da fonte (brief 027) antes."""
+    dados: dict[str, Any] = dict(contagens)
+    if modulo == "coleta":
+        from claw_precedentes import registro
+
+        dados["memoria"] = registro.fechar_memoria(conexao, execucao_id, fonte_id)
+    _gravar(conexao, execucao_id, "CONCLUIDA", modulo, fonte_id, dados)
 
 
 def falhar(
@@ -73,4 +80,7 @@ def falhar(
     erro: str,
 ) -> None:
     conexao.rollback()
+    from claw_precedentes import registro
+
+    registro.descartar_memoria(execucao_id)
     _gravar(conexao, execucao_id, "ERRO", modulo, fonte_id, contagens, erro=erro)

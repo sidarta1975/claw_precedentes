@@ -142,7 +142,16 @@ def coletar(
         resposta = _obter(cliente, config.url)
         captura = guardar(conexao, pasta_dados, config.fonte_id, config.url, resposta, exec_id)
         conexao.commit()
-        for posicao, tema in enumerate(ler_resposta(resposta.json()), start=1):
+        lidos = ler_resposta(resposta.json())
+        registro.conferir_estrutura(
+            conexao,
+            config.fonte_id,
+            exec_id,
+            {f"campo:{k}" for t in lidos for k in t.bruto},
+            len(lidos),
+            captura.id,
+        )
+        for posicao, tema in enumerate(lidos, start=1):
             if tema.numero in vistos:
                 contagens["itens_com_erro"] += 1
                 impressao = hashlib.sha256(tema.texto.encode("utf-8")).hexdigest()

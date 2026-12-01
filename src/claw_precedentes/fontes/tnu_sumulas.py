@@ -297,6 +297,14 @@ def coletar(
         captura_lista = guardar(conexao, pasta_dados, FONTE_ID, URL_LISTA, resposta, exec_id)
         conexao.commit()
         itens = ler_lista(resposta.text)
+        registro.conferir_estrutura(
+            conexao,
+            FONTE_ID,
+            exec_id,
+            {"lista:SUMULA"},
+            len(itens),
+            captura_lista.id,
+        )
         unicos: dict[int, ItemLista] = {}
         for item in itens:
             if item.numero in unicos:

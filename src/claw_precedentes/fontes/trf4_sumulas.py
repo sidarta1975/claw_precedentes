@@ -157,7 +157,16 @@ def coletar(
         resposta = _obter(cliente)
         captura = guardar(conexao, pasta_dados, FONTE_ID, URL_PAGINA, resposta, exec_id)
         conexao.commit()
-        for sumula in ler_pagina(resposta.text):
+        lidas = ler_pagina(resposta.text)
+        registro.conferir_estrutura(
+            conexao,
+            FONTE_ID,
+            exec_id,
+            {"html:strong-SUMULA"},
+            len(lidas),
+            captura.id,
+        )
+        for sumula in lidas:
             if sumula.numero in vistos:
                 contagens["itens_com_erro"] += 1
                 if registro.registrar_rejeicao(

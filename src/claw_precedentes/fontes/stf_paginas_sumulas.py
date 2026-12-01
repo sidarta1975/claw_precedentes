@@ -254,6 +254,14 @@ def coletar(
             conexao, pasta_dados, config.fonte_id, config.url_lista, resposta, exec_id
         )
         itens = ler_lista(resposta.text, config)
+        registro.conferir_estrutura(
+            conexao,
+            config.fonte_id,
+            exec_id,
+            {"lista:sumula-item"},
+            len(itens),
+            captura_lista.id,
+        )
         unicos: dict[int, ItemLista] = {}
         repetidos: list[ItemLista] = []
         for item in itens:

@@ -329,6 +329,15 @@ def coletar(
         conexao.commit()
         revisao = revisao_do_rtf(captura.conteudo)
         leitura = ler_livro(texto_rtf_v1(captura.conteudo))
+        proprios = [i for i in leitura.itens if i.rotulo in config.rotulos]
+        registro.conferir_estrutura(
+            conexao,
+            config.fonte_id,
+            exec_id,
+            {f"rotulo:{i.rotulo}" for i in proprios},
+            len(proprios),
+            captura.id,
+        )
         numeros: dict[str, set[int]] = defaultdict(set)
         for item in leitura.itens:
             if item.rotulo not in config.rotulos:
