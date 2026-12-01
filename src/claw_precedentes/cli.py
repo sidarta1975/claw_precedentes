@@ -25,6 +25,7 @@ from claw_precedentes.fontes import (
     stf_sumulas_vinculantes,
     stj_sumulas_pdf,
     stm_sumulas,
+    tjba_sumulas,
     tjmg_sumulas,
     tjpr_irdr,
     tjrj_iac,
@@ -212,6 +213,7 @@ FONTES_STF: dict[str, Any] = {
     tjrj_iac.FONTE_ID: tjrj_iac,
     tjpr_irdr.FONTE_ID: tjpr_irdr,
     tjsc_sumulas.FONTE_ID: tjsc_sumulas,
+    tjba_sumulas.FONTE_ID: tjba_sumulas,
     tjrs_iac.FONTE_ID: tjrs_iac,
     trf4_sumulas.FONTE_ID: trf4_sumulas,
     trf4_irdr.FONTE_ID: trf4_irdr,
@@ -480,6 +482,7 @@ ORDEM_TODAS: tuple[str, ...] = (
     "tru5-teses",
     "tru6-teses",
     "tjsc-sumulas",
+    "tjba-sumulas",
 )
 FORA_DE_TODAS: dict[str, str] = {
     "tst-repetitivos": "nova tentativa única só pelo brief 026, por decisão do dono",
@@ -619,6 +622,7 @@ def montar_parser() -> argparse.ArgumentParser:
         tjrj_iac.FONTE_ID: "TJRJ: IAC pela API do Portal do Conhecimento",
         tjpr_irdr.FONTE_ID: "TJPR: IRDR pela página de IRDRs admitidos (regra tjpr_v1)",
         tjsc_sumulas.FONTE_ID: "TJSC: súmulas pela tabela da página oficial",
+        tjba_sumulas.FONTE_ID: "TJBA: súmulas pela página do NUGEPNAC",
         trf4_sumulas.FONTE_ID: "TRF4: súmulas pela página oficial",
         trf4_irdr.FONTE_ID: "TRF4: IRDR pela lista oficial",
         trf4_iac.FONTE_ID: "TRF4: IAC pela lista oficial",
