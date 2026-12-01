@@ -9,7 +9,7 @@ Processada pelo Claude Code em modo automático (`AGENTS`, seção 7). Comando d
 | 3 | 015 | Onda 2: TRF3, TRF4 e TRF1 | feito (TRF4 coletado; TRF3 e TRF1 sem coleta automática) |
 | 4 | 016 | Onda 3: TRT2, TRT15, TRT1, TRT3 e TRT4 | feito (TRT4 e súmulas do TRT15 por página oficial; TRT1, TRT2, TRT3, teses do TRT15 e IRDR/IAC pelo Pangea) |
 | 5 | 017 | Onda 4: TJRJ, TJMG, TJRS e TJPR | feito (TJRJ IRDR/IAC; TJMG súmulas; TJRS IRDR/IAC; TJPR IRDR por regra própria; pendentes: súmulas do TJRJ, do TJPR e do TJRS, IRDR/IAC do TJMG) |
-| 6 | 018 | Onda 5: TRF6, TRF5, TRF2 e TRUs | em execução |
+| 6 | 018 | Onda 5: TRF6, TRF5, TRF2 e TRUs | em execução (levantamento parcial; parado: identificador do IRDR do TRF6, que só tem número de processo) |
 | 7 | 019 | Onda 6: TJs de médio porte | pendente |
 | 8 | 020 | Onda 7: TRTs de médio porte | pendente |
 | 9 | 021 | Onda 8: TJs de pequeno porte | pendente |
@@ -28,4 +28,4 @@ Processada pelo Claude Code em modo automático (`AGENTS`, seção 7). Comando d
 
 ## Paradas em aberto
 
-Nenhuma (decisões do dono de 2026-12-01 aplicadas; ver `docs/execucao/execucao_retomada_paradas_2026-12-01.md`).
+- TRF6 (brief 018): IRDR sem numeração própria (só número do processo). Usar o número do processo, SN- com data de admissão ou esperar?
