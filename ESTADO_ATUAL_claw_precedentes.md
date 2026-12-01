@@ -33,6 +33,11 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TSE | súmulas | página oficial e PDF em `www.tse.jus.br` | — | — | `SEM_COLETA_AUTOMATICA` em 2026-11-30 (`robots.txt` responde 403, Akamai); releitura única prevista |
 | STM | súmulas | página oficial (`www.stm.jus.br/processos/sumulas`) | 18 (6 canceladas) | 0 | `CERTIFICADO_COM_RESSALVAS` (selo "Expirado"; conferir com Pangea/BNP) |
 | STM | temas repetitivos, IRDR, IAC | — | — | — | não encontrados em fonte permitida (`jurisprudencia.stm.jus.br` proíbe tudo) |
+| TNU | súmulas | lista e página de cada súmula (CJF) | 89 (11 canceladas, 4 alteradas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TNU | temas representativos | coleção oficial do CJF | 402 (382 com tese) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJSP | súmulas | PDF oficial (16/09/2025) | 165 (4 revogadas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJSP | IRDR | lista e páginas do NUGEPNAC | 64 | 0 | `CERTIFICADO_COM_RESSALVAS` |
+| TJSP | IAC | lista e páginas do NUGEPNAC | 6 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 
 Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos e 0 saltos.
 
@@ -65,6 +70,7 @@ Fila de briefs em `docs/fila_briefs.md` (briefs 013 a 033), processada em modo a
 - Tabela de situação do STJ e lista de valores de `tipoPrecedente`: preencher depois da primeira coleta real (2026-11-29).
 - Súmulas do STJ: sem fonte automática; caminhos sem contornar o bloqueio são pedido ao STJ ou Pangea/BNP (2026-11-30).
 - Nova tentativa única dos repetitivos do TST e releitura única do `robots.txt` do TSE, juntas, em outro dia a decidir pelo dono (2026-11-30).
+- Enunciados de turmas (questões de ordem da TNU, Turma de Uniformização do TJSP): parados até a decisão sobre `ENUNCIADO` por órgão (2026-12-01).
 - Súmulas do STM: conferir as 18 com o Pangea/BNP (2026-12-01).
 - Súmulas do TSE: cobertas pelo Pangea/BNP até haver fonte oficial permitida (2026-11-30).
 - Escolha definitiva entre os dois `Temas.csv` do STJ: hoje usa o mais recente; confirmar com `--inspecionar` (2026-11-29).

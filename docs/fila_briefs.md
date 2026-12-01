@@ -4,9 +4,9 @@ Processada pelo Claude Code em modo automático (`AGENTS`, seção 7). Comando d
 
 | Ordem | Brief | Assunto | Situação |
 |---|---|---|---|
-| 1 | 013 | Onda 1: TNU | pendente |
-| 2 | 014 | Onda 1: TJSP | pendente |
-| 3 | 015 | Onda 2: TRF3, TRF4 e TRF1 | pendente |
+| 1 | 013 | Onda 1: TNU | feito (questões de ordem: parado, padrão item 3) |
+| 2 | 014 | Onda 1: TJSP | feito (Turma de Uniformização: parado, padrão item 3) |
+| 3 | 015 | Onda 2: TRF3, TRF4 e TRF1 | em execução |
 | 4 | 016 | Onda 3: TRT2, TRT15, TRT1, TRT3 e TRT4 | pendente |
 | 5 | 017 | Onda 4: TJRJ, TJMG, TJRS e TJPR | pendente |
 | 6 | 018 | Onda 5: TRF6, TRF5, TRF2 e TRUs | pendente |
