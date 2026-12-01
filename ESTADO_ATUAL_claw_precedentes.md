@@ -11,7 +11,7 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | Peça | Onde está | Estado | Medição |
 |---|---|---|---|
 | Plano versão 4 | `docs/plano_claw_precedentes_v4_2026-11-28.md` | aguardando deliberação do comitê | — |
-| Briefs 001 a 023, 027, 028 e 030 | `docs/briefs/` | executados (007 encerrado na fase 1; 018 e 019 com parada: PDF em tabela) | 387 testes, GATE VERDE |
+| Briefs 001 a 024, 027, 028 e 030 | `docs/briefs/` | executados (007 encerrado na fase 1; 018 e 019 com parada: PDF em tabela) | 389 testes, GATE VERDE |
 | Banco append-only | `src/claw_precedentes/banco/` | pronto | — |
 | Contrato do identificador | `docs/contrato_identificador_v1.md` | versão 1.1 | — |
 | Memória dos sites (brief 027) | `registro.py`: `conferir_estrutura`, `fechar_memoria` | pronto em todas as fontes | 2 rodadas reais, 0 eventos falsos |
@@ -80,6 +80,7 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | TRT13, TRT22 | todos | — | — | — | `SEM_COLETA_AUTOMATICA` (robots.txt) |
 | TJMMG | súmulas | página oficial (regra tjmmg_v1) | 9 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TREs (27), TJMSP | — | — | — | — | `SEM_COLETA_AUTOMATICA` (robots.txt) |
+| STF | temas de repercussão geral sem tese | página de cada tema | 163 (QUESTAO) | ligados aos saltos | `CERTIFICADO_COM_RESSALVAS` |
 | TJSC | súmulas | tabela da página oficial | 68 (7 revogadas) | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJBA | súmulas | página do NUGEPNAC | 17 | 0 | `CERTIFICADO_COM_RESSALVAS` |
 | TJDFT | súmulas, IRDR, IAC | páginas oficiais (regra tjdft_v1) | 29, 22, 1 | 0 | `CERTIFICADO_COM_RESSALVAS` |
