@@ -38,11 +38,7 @@ Em todas as fontes, a segunda coleta gravou 0 enunciados, 0 versões, 0 eventos 
 
 ## 3. Em andamento
 
-| O quê | Brief | Situação |
-|---|---|---|
-| TST: súmulas, OJs, precedentes normativos e repetitivos | 010 | fechado em 2026-11-30 (a28d0c8); repetitivos bloqueados |
-| TSE: súmulas | 011 | encerrado na fase 1 em 2026-11-30, sem código (`robots.txt` 403) |
-| STM: súmulas e precedentes | 012 | fechado em 2026-12-01; 18 súmulas, repetitivos não encontrados |
+Fila de briefs em `docs/fila_briefs.md` (briefs 013 a 033), processada em modo automático pelo Claude Code (`AGENTS`, seção 7) com o padrão `docs/briefs/padrao_coleta_por_tribunal_2026-12-01.md` e o roteiro `docs/roteiro_tribunais_2026-12-01.md`.
 
 ## 4. Parado
 

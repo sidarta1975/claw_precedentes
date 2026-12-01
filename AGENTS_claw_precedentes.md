@@ -16,7 +16,7 @@ Define como o Claude App e o Claude Code agem neste projeto. O produto está des
 
 - **Claude App:** planeja, escreve briefs e documentos, mantém `CONTEXT` e `ESTADO_ATUAL`. Não edita código.
 - **Claude Code:** executa o brief, escreve código e testes, roda o gate uma vez no fim e, com o gate verde, fecha o brief rodando ele mesmo `scripts/fechar_tarefa.sh`. Nunca roda `git commit`, `merge`, `push`, `reset` ou `rebase` diretamente: um hook do projeto bloqueia (seção 8).
-- **Dono (Sidarta):** aprova a proposta de cada brief, cuida de tudo fora do repositório (segredos, remoto e credenciais, cópia de segurança, LaunchAgent).
+- **Dono (Sidarta):** decide só as paradas obrigatórias (seção 7) e o que estiver fora do repositório (segredos, remoto e credenciais, cópia de segurança, LaunchAgent). O resto o Claude Code decide dentro destas regras e registra no relatório.
 
 ## 3. Princípios
 
@@ -64,13 +64,33 @@ Cada regra tem teste automatizado. Brief que contrarie uma regra para e reporta,
 - O brief só cria ou altera os arquivos listados no Escopo. Arquivo fora da lista: parar e reportar.
 - Se o brief não bate com o repositório (arquivo que não existe, dependência não prevista): parar e reportar, nunca seguir pela interpretação mais razoável.
 
-## 7. Execução em 5 fases
+## 7. Execução em 5 fases, modo automático
 
-1. **Proposta.** Assinaturas das funções públicas com tipos, arquivos que serão criados, casos de borda e o que foi conferido nas fontes. Aguardar a aprovação do dono antes de escrever código.
-2. **Crítica.** Conferir a proposta contra este arquivo, o plano e o brief. Corrigir o que estiver errado, ou declarar "Nenhum problema. Prosseguindo."
+Os briefs são processados pela fila `docs/fila_briefs.md`, em ordem, sem esperar aprovação entre as fases.
+
+1. **Proposta.** Assinaturas das funções públicas com tipos, arquivos que serão criados, casos de borda e o que foi conferido nas fontes. Fica escrita no relatório; não se espera aprovação.
+2. **Crítica.** Conferir a proposta contra este arquivo, o plano, o roteiro (`docs/roteiro_tribunais_2026-12-01.md`), o padrão de coleta (`docs/briefs/padrao_coleta_por_tribunal_2026-12-01.md`) e o brief. Corrigir o que estiver errado, ou declarar "Nenhum problema. Prosseguindo."
 3. **Implementação.** Código completo, tipos, docstring de uma linha em toda função pública.
 4. **Testes.** Testes sem rede e sem dado real. Rede só por arquivo de exemplo sintético em `tests/fixtures/`.
-5. **Certificação.** Gate verde e lista de verificação do brief. Relatório em `docs/execucao/execucao_brief_NNN.md` com: arquivos criados, saída do gate e pendências. Terminar rodando o fechamento (seção 8): primeiro o código, depois `--documentos`, e informar ao dono os commits gerados.
+5. **Certificação.** Gate verde, coletas reais (primeira e segunda), lista de verificação do brief. Relatório em `docs/execucao/execucao_brief_NNN.md` com: arquivos criados, saída do gate, contagens, pendências e a seção **"Decisões tomadas sem o dono"**. Terminar rodando o fechamento (seção 8): primeiro o código, depois `--documentos`.
+
+### 7.1 Paradas obrigatórias
+
+O Claude Code só para e pergunta ao dono nestes casos:
+
+1. o total lido diverge do total informado pela fonte;
+2. duas fontes oficiais mostram textos diferentes para o mesmo enunciado (salvo diferença só de espaços);
+3. o texto exigiria ajuste fora das regras de extração aprovadas (`html_v1`, `pdf_pypdf_v1`, `rtf_v1`, corte de pontas, retirada da marca de situação);
+4. é preciso escolher nível na escala do `pandora_96` ou criar tipo de documento ou espécie;
+5. é preciso alterar documento canônico (`AGENTS`, plano, roteiro, padrão de coleta, contrato do identificador) além do que o próprio brief autoriza.
+
+Bloqueio de acesso **não** é parada: a fonte fica `SEM_COLETA_AUTOMATICA`, com a data e o motivo, e o trabalho segue.
+
+Numa parada, o Claude Code registra a pergunta no relatório e na fila, fecha o que já estiver pronto (outros tribunais ou tipos do mesmo brief) e passa ao próximo brief da fila.
+
+### 7.2 Fila
+
+`docs/fila_briefs.md` lista os briefs em ordem, com situação `pendente`, `em execução`, `feito`, `parado: <pergunta>` ou `aguardando: <condição>`. O Claude Code atualiza a fila no fechamento de documentos de cada brief. Brief com `aguardando` só roda quando a condição estiver cumprida. O comando do dono é: `Processe a fila de briefs.`
 
 ## 8. Git
 
