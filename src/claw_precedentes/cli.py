@@ -439,6 +439,79 @@ def _exportar(args: argparse.Namespace) -> int:
     return 0
 
 
+MODELO_IA = "qwen2.5:7b"
+PORTA_IA = 11435
+NUM_CTX_IA = 8192
+
+
+def _classificar(args: argparse.Namespace) -> int:
+    from datetime import UTC, datetime
+
+    from claw_precedentes import classificacao
+    from claw_precedentes.ia import porteiro
+    from claw_precedentes.ia.ollama import ProvedorOllama
+
+    config = carregar_config()
+    configurar_log(config)
+    _preparar_banco(config)
+    conexao = abrir(config.pasta_dados / NOME_BANCO)
+    provedor = ProvedorOllama(MODELO_IA, PORTA_IA, NUM_CTX_IA)
+    try:
+        todos = classificacao.alvos(conexao, config.pasta_dados)
+        if args.alcance == "amostra":
+            fila = classificacao.amostra(todos, args.tamanho)
+        else:
+            feitos = {
+                int(v)
+                for (v,) in conexao.execute(
+                    "SELECT versao_id FROM classificacao WHERE prompt_versao = ?",
+                    (classificacao.PROMPT_VERSAO,),
+                )
+            }
+            fila = [a for a in todos if a.versao_id not in feitos]
+        exec_id = execucao.iniciar(conexao, "classificacao", args.alcance)
+        contagens: dict[str, Any] = {"alvos": len(fila), "aceitas": 0, "rejeitadas": 0}
+        avisos: list[str] = []
+        resultados: list[dict[str, Any]] = []
+        for inicio in range(0, len(fila), args.lote):
+            decisao = porteiro.decidir(MODELO_IA, PORTA_IA)
+            if decisao.aviso:
+                avisos.append(decisao.aviso)
+            if not decisao.rodar:
+                contagens["parado_por"] = decisao.aviso
+                break
+            for alvo in fila[inicio : inicio + args.lote]:
+                resultado = classificacao.classificar(conexao, provedor, alvo, exec_id)
+                contagens["aceitas" if resultado else "rejeitadas"] += 1
+                resultados.append(
+                    {
+                        "external_id": alvo.external_id,
+                        "versao_id": alvo.versao_id,
+                        "legal_category_1": resultado.categoria_1 if resultado else None,
+                        "legal_category_2": resultado.categorias_2 if resultado else None,
+                        "confianca": resultado.confianca if resultado else None,
+                        "trecho": resultado.trecho if resultado else None,
+                        "texto": alvo.texto[:600],
+                    }
+                )
+        contagens["avisos_porteiro"] = avisos
+        execucao.concluir(conexao, exec_id, "classificacao", args.alcance, contagens)
+    finally:
+        provedor.fechar()
+        conexao.close()
+    pasta = config.pasta_dados / "relatorios"
+    pasta.mkdir(parents=True, exist_ok=True)
+    carimbo = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
+    destino = pasta / f"classificacao_{args.alcance}_{carimbo}.json"
+    destino.write_text(
+        json.dumps({"contagens": contagens, "itens": resultados}, ensure_ascii=False, indent=1),
+        encoding="utf-8",
+    )
+    print(json.dumps(contagens, ensure_ascii=False))
+    print(f"relatório: {destino}")
+    return 0
+
+
 def _copia_seguranca(args: argparse.Namespace) -> int:
     from claw_precedentes import copia
 
@@ -682,6 +755,13 @@ def montar_parser() -> argparse.ArgumentParser:
     p_exportar = sub.add_parser("exportar", help="gera exportação (só lê o banco)")
     p_exportar.add_argument("destino", choices=["canonico", "pandora-96"])
     p_exportar.set_defaults(funcao=_exportar)
+    p_classificar = sub.add_parser(
+        "classificar", help="classifica por IA local (porteiro antes de cada lote)"
+    )
+    p_classificar.add_argument("alcance", choices=["amostra", "acervo"])
+    p_classificar.add_argument("--tamanho", type=int, default=50)
+    p_classificar.add_argument("--lote", type=int, default=200)
+    p_classificar.set_defaults(funcao=_classificar)
     p_copia = sub.add_parser("copia-seguranca", help="copia banco, capturas e textos")
     p_copia.set_defaults(funcao=_copia_seguranca)
     p_restaurar = sub.add_parser(
