@@ -21,13 +21,14 @@ Ordem alterada pelo dono em 2026-12-01: 027, 028 e 030 antes de retomar o 018. P
 | 15 | 024 | STF: temas sem tese | feito (163 temas pela página de cada tema; LIGACAO com os saltos) |
 | 16 | 025 | STF: controle concentrado | feito: SEM_COLETA_AUTOMATICA (sem lista oficial fora de /processos; cobertura pelo Pangea/BNP) |
 | 17 | 029 | Exportação canônica e para o pandora_96 | feito, com parada: legal_case_type de CONTROVERSIA, PUIL e SIRDR do STJ (868 fora da exportação para o pandora_96) |
-| 18 | 031 | Classificação por IA offline | pendente |
+| 18 | 031 | Classificação por IA offline | parado: concordância de 62% (área) e 54% (público/privado) na amostra de 50, abaixo de 80%; acervo não classificado |
 | — | 026 | Nova tentativa única: TST e TSE | aguardando: não antes de 07/12/2026 |
 | — | 032 | Pangea/BNP do CNJ | aguardando: credencial de leitura do CNJ |
 | — | 033 | Sinais de terceiros | aguardando: decisão do dono sobre as fontes |
 
 ## Paradas em aberto
 
+- **031, concordância da IA abaixo de 80%:** (a) ajustar o prompt e repetir a amostra; (b) comparar modelos pelo brief 079 do pandora_96; (c) esperar o conjunto de referência do advogado. Detalhes em `docs/execucao/execucao_brief_031.md`.
 - **029, tipo de ato de CONTROVERSIA, PUIL e SIRDR do STJ:** o pandora_96 exige legal_case_type de lista fechada; (a) `tese` sem nível; (b) outro valor da lista; (c) só na exportação canônica. Detalhes em `docs/execucao/execucao_brief_029.md`.
 - **019, PDF em tabela de várias colunas (TJSC IRDR/IAC; TJES súmulas, IRDR e IAC; vale também para o TRF2 do 018):** o `pypdf` entrega as colunas em sequência, sem fronteira. Opções: (a) regra de extração por posição; (b) só número, processo e situação, sem texto; (c) esperar o Pangea/BNP. Detalhes em `docs/execucao/execucao_brief_019.md`.
 - **018, IRDR e IAC do TRF2:** os PDFs de controle (uma página cada) saem do `pypdf` com os campos de temas diferentes fora de ordem. Opções: (a) aprovar regra de extração por posição; (b) coletar só a tabela de IRDR suscitados, sem texto; (c) esperar o Pangea/BNP (brief 032). Detalhes em `docs/execucao/execucao_brief_018.md`.

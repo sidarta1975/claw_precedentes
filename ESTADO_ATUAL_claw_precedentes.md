@@ -11,11 +11,12 @@ Coleta temas e súmulas do STJ e súmulas vinculantes, súmulas e teses de reper
 | Peça | Onde está | Estado | Medição |
 |---|---|---|---|
 | Plano versão 4 | `docs/plano_claw_precedentes_v4_2026-11-28.md` | aguardando deliberação do comitê | — |
-| Briefs 001 a 025, 027 a 030 | `docs/briefs/` | executados (007 encerrado na fase 1; 018 e 019 com parada: PDF em tabela) | 389 testes, GATE VERDE |
+| Briefs 001 a 031 (exceto 026) | `docs/briefs/` | executados (007 encerrado na fase 1; 018 e 019 com parada: PDF em tabela) | 401 testes, GATE VERDE |
 | Banco append-only | `src/claw_precedentes/banco/` | pronto | — |
 | Contrato do identificador | `docs/contrato_identificador_v1.md` | versão 1.1 | — |
 | Memória dos sites (brief 027) | `registro.py`: `conferir_estrutura`, `fechar_memoria` | pronto em todas as fontes | 2 rodadas reais, 0 eventos falsos |
 | Comando `situacao` (brief 028) | `src/claw_precedentes/situacao.py` | pronto, só leitura | JSON em `dados/relatorios/` |
+| Classificação por IA (brief 031) | `classificacao.py`, `ia/`; `classificar amostra \| acervo` | pronto; parado na amostra (concordância 62%) | 48 classificações de amostra |
 | Exportação (brief 029) | `exportacao.py`; `exportar canonico`, `exportar pandora-96`; `docs/contrato_exportacao_v1.md` | pronto; importação real pelo pandora_96 aguarda os briefs 080 a 086 dele | 10.444 enunciados na canônica; 9.465 TXT para o pandora_96 |
 | Cópia de segurança (brief 028) | `src/claw_precedentes/copia.py`; `copia-seguranca`, `restaurar-copia` | pronto; recusa sem `destino_copia` | prova real em pasta temporária: 9.804 arquivos conferidos |
 | `coletar todas` e coleta semanal (brief 030) | `cli.py`; `scripts/coleta_semanal.sh`; `config/launchd/…plist.exemplo` | pronto; LaunchAgent não instalado (instalação do dono) | rodada real: 48 fontes, 0 falhas, 1h04min |
@@ -130,6 +131,7 @@ Fila de briefs em `docs/fila_briefs.md` (briefs 013 a 033), processada em modo a
 - Pendências técnicas do brief 021: TJAL, TJPI, TJRO, TJTO, TJRR, TJAC; TJAM IAC e súmulas (2026-12-01).
 - Pendências técnicas do brief 019: TJMT (GraphQL), TJPA (portal JS), TJBA IRDR/IAC (formulário), TJMA IRDR (texto fora do HTML), TJCE IRDR (imagem) (2026-12-01).
 - Representativos de controvérsia da TRU6 e enunciados das Turmas Recursais da 6ª Região: fora do escopo do brief 018 (2026-12-01).
+- Classificação (brief 031): parada por concordância abaixo de 80% na amostra (2026-12-01).
 - Exportação (brief 029): feita, ignorando versões com REVISAO_HUMANA; parada sobre o legal_case_type de CONTROVERSIA, PUIL e SIRDR do STJ (2026-12-01).
 - Súmulas do STM: conferir as 18 com o Pangea/BNP (2026-12-01).
 - Súmulas do TSE: cobertas pelo Pangea/BNP até haver fonte oficial permitida (2026-11-30).
